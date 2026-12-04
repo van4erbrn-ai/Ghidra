@@ -1,1636 +1,3078 @@
-===========================================================================
-SONY LIBSENCORE FULL ANALYSIS
-===========================================================================
-File: rootfs\lib\libsencore.so
-Size: 410296 bytes
+==============================================================================
+SONY FULL STATIC FIRMWARE CHECK
+==============================================================================
+Дата: 2026-12-05T03:41:34
+Файл: Z:\a7v\partitions_200\rootfs\lib\libsencore.so
+
+[1] FILE INFORMATION
+------------------------------------------------------------
+Размер: 410,296 bytes
+SHA256: eb36e752b06d968e9d73b611332649d42cd388fdb07a78e67ff532beb83f7a99
 ELF class: 64
-Machine: 183
-Architecture: AArch64
+Endian: little
+Machine: 183 (AArch64)
 Sections: 27
-Program headers: 7
+Segments: 7
 
-[1] PROGRAM HEADERS
-PH[0] type=1 flags=0x5 VA=0x0 OFFSET=0x0 SIZE=0x615F7
-PH[1] type=1 flags=0x6 VA=0x72540 OFFSET=0x62540 SIZE=0x157C
-PH[2] type=2 flags=0x6 VA=0x72BA8 OFFSET=0x62BA8 SIZE=0x280
-PH[3] type=4 flags=0x4 VA=0x1C8 OFFSET=0x1C8 SIZE=0x24
-PH[4] type=1685382480 flags=0x4 VA=0x5DDE8 OFFSET=0x5DDE8 SIZE=0x96C
-PH[5] type=1685382481 flags=0x6 VA=0x0 OFFSET=0x0 SIZE=0x0
-PH[6] type=1685382482 flags=0x4 VA=0x72540 OFFSET=0x62540 SIZE=0xAC0
+[2] LOAD SEGMENTS
+------------------------------------------------------------
+type=1 flags=0x5 VA=0x0 OFFSET=0x0 FILESIZE=0x615F7 MEMSIZE=0x615F7
+type=1 flags=0x6 VA=0x72540 OFFSET=0x62540 FILESIZE=0x157C MEMSIZE=0x1B60
+type=2 flags=0x6 VA=0x72BA8 OFFSET=0x62BA8 FILESIZE=0x280 MEMSIZE=0x280
+type=4 flags=0x4 VA=0x1C8 OFFSET=0x1C8 FILESIZE=0x24 MEMSIZE=0x24
+type=1685382480 flags=0x4 VA=0x5DDE8 OFFSET=0x5DDE8 FILESIZE=0x96C MEMSIZE=0x96C
+type=1685382481 flags=0x6 VA=0x0 OFFSET=0x0 FILESIZE=0x0 MEMSIZE=0x0
+type=1685382482 flags=0x4 VA=0x72540 OFFSET=0x62540 FILESIZE=0xAC0 MEMSIZE=0xAC0
 
-[2] ELF SECTIONS
-00                      VA=0x0 OFF=0x0 SIZE=0x0
-01 .note.gnu.build-id   VA=0x1C8 OFF=0x1C8 SIZE=0x24
-02 .gnu.hash            VA=0x1F0 OFF=0x1F0 SIZE=0xAB0
-03 .dynsym              VA=0xCA0 OFF=0xCA0 SIZE=0x2FD0
-04 .dynstr              VA=0x3C70 OFF=0x3C70 SIZE=0x3538
-05 .gnu.version         VA=0x71A8 OFF=0x71A8 SIZE=0x3FC
-06 .gnu.version_r       VA=0x75A8 OFF=0x75A8 SIZE=0x120
-07 .rela.dyn            VA=0x76C8 OFF=0x76C8 SIZE=0x1788
-08 .rela.plt            VA=0x8E50 OFF=0x8E50 SIZE=0x1998
-09 .init                VA=0xA7E8 OFF=0xA7E8 SIZE=0x14
-10 .plt                 VA=0xA800 OFF=0xA800 SIZE=0x1130
-11 .text                VA=0xB930 OFF=0xB930 SIZE=0xCAD0
-12 .fini                VA=0x18400 OFF=0x18400 SIZE=0x10
-13 .rodata              VA=0x18410 OFF=0x18410 SIZE=0x459D6
-14 .eh_frame_hdr        VA=0x5DDE8 OFF=0x5DDE8 SIZE=0x96C
-15 .eh_frame            VA=0x5E758 OFF=0x5E758 SIZE=0x2B10
-16 .gcc_except_table    VA=0x61268 OFF=0x61268 SIZE=0x38F
-17 .init_array          VA=0x72540 OFF=0x62540 SIZE=0x20
-18 .fini_array          VA=0x72560 OFF=0x62560 SIZE=0x8
-19 .data.rel.ro         VA=0x72568 OFF=0x62568 SIZE=0x640
-20 .dynamic             VA=0x72BA8 OFF=0x62BA8 SIZE=0x280
-21 .got                 VA=0x72E28 OFF=0x62E28 SIZE=0x1C0
-22 .got.plt             VA=0x72FE8 OFF=0x62FE8 SIZE=0x8A0
-23 .data                VA=0x73888 OFF=0x63888 SIZE=0x234
-24 .bss                 VA=0x73AC0 OFF=0x63ABC SIZE=0x5E0
-25 .comment             VA=0x0 OFF=0x63ABC SIZE=0x3C
-26 .shstrtab            VA=0x0 OFF=0x63AF8 SIZE=0xFC
+[3] ELF SECTIONS
+------------------------------------------------------------
+                     VA=0x0 OFFSET=0x0 SIZE=0x0 TYPE=0 FLAGS=0x0
+.note.gnu.build-id   VA=0x1C8 OFFSET=0x1C8 SIZE=0x24 TYPE=7 FLAGS=0x2
+.gnu.hash            VA=0x1F0 OFFSET=0x1F0 SIZE=0xAB0 TYPE=1879048182 FLAGS=0x2
+.dynsym              VA=0xCA0 OFFSET=0xCA0 SIZE=0x2FD0 TYPE=11 FLAGS=0x2
+.dynstr              VA=0x3C70 OFFSET=0x3C70 SIZE=0x3538 TYPE=3 FLAGS=0x2
+.gnu.version         VA=0x71A8 OFFSET=0x71A8 SIZE=0x3FC TYPE=1879048191 FLAGS=0x2
+.gnu.version_r       VA=0x75A8 OFFSET=0x75A8 SIZE=0x120 TYPE=1879048190 FLAGS=0x2
+.rela.dyn            VA=0x76C8 OFFSET=0x76C8 SIZE=0x1788 TYPE=4 FLAGS=0x2
+.rela.plt            VA=0x8E50 OFFSET=0x8E50 SIZE=0x1998 TYPE=4 FLAGS=0x42
+.init                VA=0xA7E8 OFFSET=0xA7E8 SIZE=0x14 TYPE=1 FLAGS=0x6
+.plt                 VA=0xA800 OFFSET=0xA800 SIZE=0x1130 TYPE=1 FLAGS=0x6
+.text                VA=0xB930 OFFSET=0xB930 SIZE=0xCAD0 TYPE=1 FLAGS=0x6
+.fini                VA=0x18400 OFFSET=0x18400 SIZE=0x10 TYPE=1 FLAGS=0x6
+.rodata              VA=0x18410 OFFSET=0x18410 SIZE=0x459D6 TYPE=1 FLAGS=0x2
+.eh_frame_hdr        VA=0x5DDE8 OFFSET=0x5DDE8 SIZE=0x96C TYPE=1 FLAGS=0x2
+.eh_frame            VA=0x5E758 OFFSET=0x5E758 SIZE=0x2B10 TYPE=1 FLAGS=0x2
+.gcc_except_table    VA=0x61268 OFFSET=0x61268 SIZE=0x38F TYPE=1 FLAGS=0x2
+.init_array          VA=0x72540 OFFSET=0x62540 SIZE=0x20 TYPE=14 FLAGS=0x3
+.fini_array          VA=0x72560 OFFSET=0x62560 SIZE=0x8 TYPE=15 FLAGS=0x3
+.data.rel.ro         VA=0x72568 OFFSET=0x62568 SIZE=0x640 TYPE=1 FLAGS=0x3
+.dynamic             VA=0x72BA8 OFFSET=0x62BA8 SIZE=0x280 TYPE=6 FLAGS=0x3
+.got                 VA=0x72E28 OFFSET=0x62E28 SIZE=0x1C0 TYPE=1 FLAGS=0x3
+.got.plt             VA=0x72FE8 OFFSET=0x62FE8 SIZE=0x8A0 TYPE=1 FLAGS=0x3
+.data                VA=0x73888 OFFSET=0x63888 SIZE=0x234 TYPE=1 FLAGS=0x3
+.bss                 VA=0x73AC0 OFFSET=0x63ABC SIZE=0x5E0 TYPE=8 FLAGS=0x3
+.comment             VA=0x0 OFFSET=0x63ABC SIZE=0x3C TYPE=1 FLAGS=0x30
+.shstrtab            VA=0x0 OFFSET=0x63AF8 SIZE=0xFC TYPE=3 FLAGS=0x0
 
-[3] DYNAMIC SYMBOLS
-SEN_SSL_GenerateRandomData                              VA=0x17F48 SIZE=0x38
-SEN_SSL_DecryptData_Using_RSA_PublicKey                 VA=0x18100 SIZE=0x2DC
-_Z7xxstep2PhS_S_PiS0_S_                                 VA=0x17B38 SIZE=0x1B4
-_Z7xxjump2PhS_iS_PiPcmS_                                VA=0x17CEC SIZE=0x25C
-SEN_SSL_GenerateDigestData                              VA=0x17F80 SIZE=0x180
-_Z7xxkick2PhS_S_Pm                                      VA=0x178DC SIZE=0x88
-_Z9CmdDecodePtPh                                        VA=0x17560 SIZE=0x34
-_Z6xxhop2PhPcmP8pubKeyIdmhS_Pa                          VA=0x17964 SIZE=0x1D4
-NinThread                                               VA=0xC838 SIZE=0xB74
+[4] IMPORTANT SYMBOLS
+------------------------------------------------------------
+_ZN8DeviceIo12MappedMemory15getMappedMemoryEv | VA=0x16EF0 SIZE=0x20 TABLE=.dynsym
+_Z12SenserIfStopR20InitiationDispatcher | VA=0xE370 SIZE=0x50 TABLE=.dynsym
+SEN_SSL_GenerateRandomData | VA=0x17F48 SIZE=0x38 TABLE=.dynsym
+_ZNK10MemoryData5BeginEv | VA=0xE724 SIZE=0x8 TABLE=.dynsym
+_ZN29SubsystemCommunicationCommand9DoExecuteEP12SenserPacket | VA=0x1109C SIZE=0x1DC TABLE=.dynsym
+_ZN8DeviceIo12MappedMemoryD1Ev | VA=0x16EB4 SIZE=0x3C TABLE=.dynsym
+_ZN10MemoryDataC1EPFiPhmEPvmPFvS3_E | VA=0xEC64 SIZE=0x20 TABLE=.dynsym
+_Z5xxhopPhS_ | VA=0x17594 SIZE=0xB4 TABLE=.dynsym
+_ZN10MemoryDataD0Ev | VA=0xE920 SIZE=0x28 TABLE=.dynsym
+SEN_SSL_DecryptData_Using_RSA_PublicKey | VA=0x18100 SIZE=0x2DC TABLE=.dynsym
+_ZN19WorkerThreadManagerD0Ev | VA=0xD4CC SIZE=0x8 TABLE=.dynsym
+_ZNK10MemoryData5GetIoEv | VA=0xE83C SIZE=0x8 TABLE=.dynsym
+_Z6xxstepPhS_i | VA=0x17648 SIZE=0x18C TABLE=.dynsym
+_ZN19WorkerThreadManager14getReceiveFuncEv | VA=0xD3AC SIZE=0xC TABLE=.dynsym
+_ZTV10MemoryData | VA=0x72890 SIZE=0x78 TABLE=.dynsym
+_ZN19WorkerThreadManager16setup_attributesEP14pthread_attr_t | VA=0xD534 SIZE=0xA8 TABLE=.dynsym
+_Z15SenserIfRcvPhysPhm | VA=0xE4C8 SIZE=0x30 TABLE=.dynsym
+_ZTI23InconcurrentCommandTypeI29SubsystemCommunicationCommandE | VA=0x72B20 SIZE=0x28 TABLE=.dynsym
+_Z12SenserIfSendPhm | VA=0xE3EC SIZE=0x5C TABLE=.dynsym
+_ZN8DeviceIo12MappedMemoryD2Ev | VA=0x16EB4 SIZE=0x3C TABLE=.dynsym
+_ZN29SubsystemCommunicationCommand16TransactionStartEPK12SenserPacketPKvS4_ | VA=0x11350 SIZE=0x838 TABLE=.dynsym
+_ZN10MemoryDataD1Ev | VA=0xE7B0 SIZE=0x24 TABLE=.dynsym
+_Z6xxjumpPhS_ | VA=0x17518 SIZE=0x48 TABLE=.dynsym
+_ZN10MemoryData7ReleaseEv | VA=0xE774 SIZE=0x3C TABLE=.dynsym
+_ZN19WorkerThreadManager10onCompleteEii | VA=0xD3C4 SIZE=0xF4 TABLE=.dynsym
+_ZN19WorkerThreadManagerD1Ev | VA=0xD4C0 SIZE=0x4 TABLE=.dynsym
+_ZN19WorkerThreadManager12registHaspIdEi | VA=0xD4C4 SIZE=0x8 TABLE=.dynsym
+_ZN23InconcurrentCommandTypeI29SubsystemCommunicationCommandE8resourceE | VA=0x73DD0 SIZE=0x38 TABLE=.dynsym
+_Z7xxstep2PhS_S_PiS0_S_ | VA=0x17B38 SIZE=0x1B4 TABLE=.dynsym
+_ZTI19WorkerThreadManager | VA=0x725E8 SIZE=0x28 TABLE=.dynsym
+_ZNK10MemoryData11GetCapacityEv | VA=0xE764 SIZE=0x10 TABLE=.dynsym
+_ZN19WorkerThreadManager4joinEv | VA=0xD4FC SIZE=0x38 TABLE=.dynsym
+_ZN10MemoryDataD2Ev | VA=0xE7B0 SIZE=0x24 TABLE=.dynsym
+_Z13SenserIfStartR20InitiationDispatcherPFvvE20usb_port_selection_t | VA=0xE304 SIZE=0x6C TABLE=.dynsym
+_Z7xxjump2PhS_iS_PiPcmS_ | VA=0x17CEC SIZE=0x25C TABLE=.dynsym
+_ZNK10MemoryData7GetSizeEv | VA=0xE72C SIZE=0x38 TABLE=.dynsym
+SEN_SSL_GenerateDigestData | VA=0x17F80 SIZE=0x180 TABLE=.dynsym
+_Z17SenserIfSndPhysCPPhm | VA=0xE4F8 SIZE=0x104 TABLE=.dynsym
+_ZN19WorkerThreadManagerD2Ev | VA=0xD4C0 SIZE=0x4 TABLE=.dynsym
+_ZN10MemoryData5resetEv | VA=0xE830 SIZE=0xC TABLE=.dynsym
+_ZN19WorkerThreadManager6cancelEv | VA=0xD4D4 SIZE=0x28 TABLE=.dynsym
+_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev | VA=0x11B88 SIZE=0x1C TABLE=.dynsym
+adjCodeLevel | VA=0x74058 SIZE=0x1 TABLE=.dynsym
+_ZN10MemoryData9GetBufferEv | VA=0xE7D4 SIZE=0x8 TABLE=.dynsym
+_ZTS10MemoryData | VA=0x18F8C SIZE=0xD TABLE=.dynsym
+_ZN10MemoryDataC2EPFiPhmEPvmPFvS3_E | VA=0xEC64 SIZE=0x20 TABLE=.dynsym
+_ZN19WorkerThreadManager11getSendFuncEv | VA=0xD3B8 SIZE=0xC TABLE=.dynsym
+_ZN8DeviceIo12MappedMemoryC2ERKS_lmii | VA=0x16E1C SIZE=0x98 TABLE=.dynsym
+_ZN3Usb24onCompleteAuthenticationEv | VA=0xDE3C SIZE=0x28 TABLE=.dynsym
+_ZN19WorkerThreadManager11run_workersEv | VA=0xD6E0 SIZE=0x94 TABLE=.dynsym
+_Z7xxkick2PhS_S_Pm | VA=0x178DC SIZE=0x88 TABLE=.dynsym
+_ZNK10MemoryData9IsHealthyEv | VA=0xEA30 SIZE=0x44 TABLE=.dynsym
+_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED2Ev | VA=0x11B88 SIZE=0x1C TABLE=.dynsym
+_Z15SenserIfReceivePhm | VA=0xE448 SIZE=0x7C TABLE=.dynsym
+_ZN29SubsystemCommunicationCommandD0Ev | VA=0x11328 SIZE=0x28 TABLE=.dynsym
+_Z17SenserIfRcvPhysCPPhm | VA=0xE5FC SIZE=0x110 TABLE=.dynsym
+_ZN8DeviceIo12MappedMemoryC1ERKS_lmii | VA=0x16E1C SIZE=0x98 TABLE=.dynsym
+_ZTV19WorkerThreadManager | VA=0x72610 SIZE=0x48 TABLE=.dynsym
+_ZN10MemoryData11ResetBufferEPvmm | VA=0xE844 SIZE=0x14 TABLE=.dynsym
+_ZN10MemoryData7AdvanceEm | VA=0xE81C SIZE=0x14 TABLE=.dynsym
+_ZTI10MemoryData | VA=0x726F0 SIZE=0x18 TABLE=.dynsym
+_Z19SenserIfRegSenEndCBPv | VA=0xE70C SIZE=0x10 TABLE=.dynsym
+_ZN19WorkerThreadManager20start_authenticationEPFvvE | VA=0xD6BC SIZE=0x24 TABLE=.dynsym
+_ZN29SubsystemCommunicationCommandD1Ev | VA=0x11278 SIZE=0xB0 TABLE=.dynsym
+_ZTS19WorkerThreadManager | VA=0x18A2A SIZE=0x16 TABLE=.dynsym
+_Z6xxkickPhS_S_Pm | VA=0x177D4 SIZE=0x108 TABLE=.dynsym
+_Z15SenserIfSndPhysPhm | VA=0xE4C4 SIZE=0x4 TABLE=.dynsym
+_Z9CmdDecodePtPh | VA=0x17560 SIZE=0x34 TABLE=.dynsym
+_ZN19WorkerThreadManager10run_workerEiPFPvS0_ES0_ | VA=0xD5DC SIZE=0xE0 TABLE=.dynsym
+_ZTV29SubsystemCommunicationCommand | VA=0x72B80 SIZE=0x28 TABLE=.dynsym
+_Z6xxhop2PhPcmP8pubKeyIdmhS_Pa | VA=0x17964 SIZE=0x1D4 TABLE=.dynsym
+_ZNK19WorkerThreadManager12getProductIdEv | VA=0xD4B8 SIZE=0x8 TABLE=.dynsym
+_ZTS23InconcurrentCommandTypeI29SubsystemCommunicationCommandE | VA=0x19866 SIZE=0x3B TABLE=.dynsym
+NinThread | VA=0xC838 SIZE=0xB74 TABLE=.dynsym
+_Z15SenserIfRestartv | VA=0xE3C0 SIZE=0x2C TABLE=.dynsym
+_ZTS29SubsystemCommunicationCommand | VA=0x198A1 SIZE=0x20 TABLE=.dynsym
+_ZN29SubsystemCommunicationCommandD2Ev | VA=0x11278 SIZE=0xB0 TABLE=.dynsym
+_ZNK10MemoryData13GetBufferSizeEv | VA=0xE7DC SIZE=0x40 TABLE=.dynsym
+_ZTI29SubsystemCommunicationCommand | VA=0x72B48 SIZE=0x38 TABLE=.dynsym
 
-[4] IMPORTANT FUNCTION ADDRESSES
-xxkick2: VA=0x178DC SIZE=0x88
-xxhop2: VA=0x17964 SIZE=0x1D4
-xxstep2: VA=0x17B38 SIZE=0x1B4
-xxjump2: VA=0x17CEC SIZE=0x25C
-SEN_SSL_GenerateRandomData: VA=0x17F48 SIZE=0x38
-SEN_SSL_GenerateDigestData: VA=0x17F80 SIZE=0x180
-SEN_SSL_DecryptData_Using_RSA_PublicKey: VA=0x18100 SIZE=0x2DC
-NinThread: VA=0xC838 SIZE=0xB74
-CmdDecode: VA=0x17560 SIZE=0x34
+[5] IMPORTS AND RELOCATIONS
+------------------------------------------------------------
+.rela.dyn      GOT/VA=0x72540 _Znam
+.rela.dyn      GOT/VA=0x72548 _Znam
+.rela.dyn      GOT/VA=0x72550 _Znam
+.rela.dyn      GOT/VA=0x72558 _Znam
+.rela.dyn      GOT/VA=0x72560 _Znam
+.rela.dyn      GOT/VA=0x72568 _Znam
+.rela.dyn      GOT/VA=0x72570 _Znam
+.rela.dyn      GOT/VA=0x72578 _Znam
+.rela.dyn      GOT/VA=0x72580 _Znam
+.rela.dyn      GOT/VA=0x72588 _Znam
+.rela.dyn      GOT/VA=0x72590 _Znam
+.rela.dyn      GOT/VA=0x72598 _Znam
+.rela.dyn      GOT/VA=0x725A0 _Znam
+.rela.dyn      GOT/VA=0x725A8 _Znam
+.rela.dyn      GOT/VA=0x725B0 _Znam
+.rela.dyn      GOT/VA=0x725C0 _Znam
+.rela.dyn      GOT/VA=0x73888 _Znam
+.rela.dyn      GOT/VA=0x73A80 _Znam
+.rela.dyn      GOT/VA=0x73AA0 _Znam
+.rela.dyn      GOT/VA=0x725D8 closedir
+.rela.dyn      GOT/VA=0x72658 closedir
+.rela.dyn      GOT/VA=0x726C0 closedir
+.rela.dyn      GOT/VA=0x726D0 closedir
+.rela.dyn      GOT/VA=0x726E0 closedir
+.rela.dyn      GOT/VA=0x72B10 closedir
+.rela.dyn      GOT/VA=0x725E0 NumberOfBytesReceived
+.rela.dyn      GOT/VA=0x725E8 _Unwind_Resume
+.rela.dyn      GOT/VA=0x72668 _Unwind_Resume
+.rela.dyn      GOT/VA=0x72708 _Unwind_Resume
+.rela.dyn      GOT/VA=0x72740 _Unwind_Resume
+.rela.dyn      GOT/VA=0x72B20 _Unwind_Resume
+.rela.dyn      GOT/VA=0x72B48 _Unwind_Resume
+.rela.dyn      GOT/VA=0x725F0 _ZN13DirectoryScanC2EPKc
+.rela.dyn      GOT/VA=0x72600 _ZNK14ReadDeviceData5GetIoEv
+.rela.dyn      GOT/VA=0x72618 _ZN3UsbD1Ev
+.rela.dyn      GOT/VA=0x72620 _ZN23InconcurrentCommandTypeI29SubsystemCommunicationCommandE8resourceE
+.rela.dyn      GOT/VA=0x72E40 _ZN23InconcurrentCommandTypeI29SubsystemCommunicationCommandE8resourceE
+.rela.dyn      GOT/VA=0x72628 _ZN8NoAction15DiscardRecvDataC1Ev
+.rela.dyn      GOT/VA=0x72630 pFunc_level_B
+.rela.dyn      GOT/VA=0x72638 _ZN8DeviceIo12MappedMemoryC2ERKS_lmii
+.rela.dyn      GOT/VA=0x72640 _Z12tlog_decoderP9StraceLog
+.rela.dyn      GOT/VA=0x72648 _ZTI14ReadDeviceData
+.rela.dyn      GOT/VA=0x72650 _ZN15WriteDeviceData7AdvanceEm
+.rela.dyn      GOT/VA=0x72660 senif_init
+.rela.dyn      GOT/VA=0x72670 _ZNK14ReadDeviceData11GetCapacityEv
+.rela.dyn      GOT/VA=0x72680 senser_stop
+.rela.dyn      GOT/VA=0x72698 _Z14cppdump_logrechPKcPhj
+.rela.dyn      GOT/VA=0x726A0 _ZNK8NoAction15DiscardRecvData7GetSizeEv
+.rela.dyn      GOT/VA=0x72FD0 _ZNK8NoAction15DiscardRecvData7GetSizeEv
+.rela.dyn      GOT/VA=0x726A8 _Z15ProductInfoFuncPK12SenserPacket
+.rela.dyn      GOT/VA=0x726B0 _ZN8NoActionD0Ev
+.rela.dyn      GOT/VA=0x726B8 _Z5xxhopPhS_
+.rela.dyn      GOT/VA=0x726C8 _ZN18DynamicLinkLibrary5closeEv
+.rela.dyn      GOT/VA=0x726D8 _ZN8DeviceIo6detachEv
+.rela.dyn      GOT/VA=0x726E8 _Z16tlog_create_filev
+.rela.dyn      GOT/VA=0x726F0 osal_unreg_msg_queue_cb
+.rela.dyn      GOT/VA=0x72778 osal_unreg_msg_queue_cb
+.rela.dyn      GOT/VA=0x72790 osal_unreg_msg_queue_cb
+.rela.dyn      GOT/VA=0x727A8 osal_unreg_msg_queue_cb
+.rela.dyn      GOT/VA=0x727C0 osal_unreg_msg_queue_cb
+.rela.dyn      GOT/VA=0x727D8 osal_unreg_msg_queue_cb
+.rela.dyn      GOT/VA=0x726F8 _ZN10MemoryDataC2EPFiPhmEPvmPFvS3_E
+.rela.dyn      GOT/VA=0x72700 _ZTS29SubsystemCommunicationCommand
+.rela.dyn      GOT/VA=0x72720 _ZTS29SubsystemCommunicationCommand
+.rela.dyn      GOT/VA=0x72758 _ZTS29SubsystemCommunicationCommand
+.rela.dyn      GOT/VA=0x72788 _ZTS29SubsystemCommunicationCommand
+.rela.dyn      GOT/VA=0x727F8 _ZTS29SubsystemCommunicationCommand
+.rela.dyn      GOT/VA=0x72710 _Z25UnloadSenserPluginModulesv
+.rela.dyn      GOT/VA=0x72730 _ZN24HostCommunicationCommandC2EPK12SenserPacketRK15CommandCodeType
+.rela.dyn      GOT/VA=0x72768 _ZN24HostCommunicationCommandC2EPK12SenserPacketRK15CommandCodeType
+.rela.dyn      GOT/VA=0x72748 _ZN24HostCommunicationCommandC1EPK12SenserPacketRK15CommandCodeType
+.rela.dyn      GOT/VA=0x72780 _Z8TestModePK12SenserPacket
+.rela.dyn      GOT/VA=0x72798 _ZN15WriteDeviceDataC2EPKcim
+.rela.dyn      GOT/VA=0x727A0 _Z15GetPluginModulePKcth
+.rela.dyn      GOT/VA=0x727B8 _Z15GetPluginModulePKcth
+.rela.dyn      GOT/VA=0x727D0 _Z15GetPluginModulePKcth
+.rela.dyn      GOT/VA=0x727E8 _Z15GetPluginModulePKcth
+.rela.dyn      GOT/VA=0x72870 _Z15GetPluginModulePKcth
+.rela.dyn      GOT/VA=0x72B60 _Z15GetPluginModulePKcth
+.rela.dyn      GOT/VA=0x727B0 _ZN18DynamicLinkLibrary4openEPKc
+.rela.dyn      GOT/VA=0x727C8 _ZN15DispatchCommandD2Ev
+.rela.dyn      GOT/VA=0x727E0 _Z6xxkickPhS_S_Pm
+.rela.dyn      GOT/VA=0x72810 EVP_DigestUpdate
+.rela.dyn      GOT/VA=0x72818 EVP_DigestUpdate
+.rela.dyn      GOT/VA=0x72820 EVP_DigestUpdate
+.rela.dyn      GOT/VA=0x72828 EVP_DigestUpdate
+.rela.dyn      GOT/VA=0x72830 EVP_DigestUpdate
+.rela.dyn      GOT/VA=0x72848 EVP_DigestUpdate
+.rela.dyn      GOT/VA=0x72850 EVP_DigestUpdate
+.rela.dyn      GOT/VA=0x72858 EVP_DigestUpdate
+.rela.dyn      GOT/VA=0x72860 EVP_DigestUpdate
+.rela.dyn      GOT/VA=0x72888 EVP_DigestUpdate
+.rela.dyn      GOT/VA=0x72838 _ZN14ReadDeviceDataC1EPKcim
+.rela.dyn      GOT/VA=0x72950 _ZN14ReadDeviceDataC1EPKcim
+.rela.dyn      GOT/VA=0x729C8 _ZN14ReadDeviceDataC1EPKcim
+.rela.dyn      GOT/VA=0x72A40 _ZN14ReadDeviceDataC1EPKcim
+.rela.dyn      GOT/VA=0x72840 sen_transfer
+.rela.dyn      GOT/VA=0x72958 sen_transfer
+.rela.dyn      GOT/VA=0x729D0 sen_transfer
+.rela.dyn      GOT/VA=0x72A48 sen_transfer
+.rela.dyn      GOT/VA=0x72898 _ZTVN8NoAction15DiscardRecvDataE
+.rela.dyn      GOT/VA=0x728A0 _ZN10MemoryData7ReleaseEv
+.rela.dyn      GOT/VA=0x728A8 pFunc
+.rela.dyn      GOT/VA=0x728B0 _ZN3Usb22finalize_usb_interfaceEv
+.rela.dyn      GOT/VA=0x728B8 _Z12SenserThreadPv
+.rela.dyn      GOT/VA=0x728C0 _Z9dmm_allocjPj
+.rela.dyn      GOT/VA=0x728C8 _ZN15DispatchCommandD1Ev
+.rela.dyn      GOT/VA=0x728D0 _ZNK15WriteDeviceData5GetIoEv
+.rela.dyn      GOT/VA=0x728D8 _ZN3Usb8InstanceEv
+.rela.dyn      GOT/VA=0x728E0 _ZN10MemoryData7AdvanceEm
+.rela.dyn      GOT/VA=0x728E8 _ZNK14ReadDeviceData9IsHealthyEv
+.rela.dyn      GOT/VA=0x728F0 _Z15tlog_set_pcdatePh
+.rela.dyn      GOT/VA=0x728F8 _ZTI10MemoryData
+.rela.dyn      GOT/VA=0x72900 _ZNK8DeviceIo5lseekEli
+.rela.dyn      GOT/VA=0x72910 _ZN8NoAction15DiscardRecvDataD2Ev
+.rela.dyn      GOT/VA=0x72918 _ZN3Usb22inactive_event_handlerE15__SENIF_EVENT_TPhmi
+.rela.dyn      GOT/VA=0x72920 Read_Hasp
+.rela.dyn      GOT/VA=0x72928 _ZN14ReadDeviceDataC2EPKcim
+.rela.dyn      GOT/VA=0x72930 _ZTI14IoEventHandler
+.rela.dyn      GOT/VA=0x72938 _ZTV15DispatchCommand
+.rela.dyn      GOT/VA=0x72940 __bss_end__
+.rela.dyn      GOT/VA=0x72948 _Z7xxjump2PhS_iS_PiPcmS_
+.rela.dyn      GOT/VA=0x72960 _ZN19WorkerThreadManager16setup_attributesEP14pthread_attr_t
+.rela.dyn      GOT/VA=0x72968 _ZNK15WriteDeviceData11GetCapacityEv
+.rela.dyn      GOT/VA=0x72970 NinThread
+.rela.dyn      GOT/VA=0x72978 _ZN8DeviceIo5fcntlEii
+.rela.dyn      GOT/VA=0x72988 _ZN19WorkerThreadManagerD1Ev
+.rela.dyn      GOT/VA=0x72990 _ZN29SubsystemCommunicationCommandD0Ev
+.rela.dyn      GOT/VA=0x72998 _Z12SendResponseP12SenserPacketP10PacketData
+.rela.dyn      GOT/VA=0x729A0 _ZTS19WorkerThreadManager
+.rela.dyn      GOT/VA=0x729A8 _Z17SenserIfSndPhysCPPhm
+.rela.dyn      GOT/VA=0x729B0 _ZN19WorkerThreadManager4joinEv
+.rela.dyn      GOT/VA=0x729B8 _Z12tlog_encoderP9StraceLog
+.rela.dyn      GOT/VA=0x729C0 senser_normal_mode_start
+.rela.dyn      GOT/VA=0x729D8 _ZN3Usb24connection_event_handlerE13__USBIF_EVENTP17usbif_event_parami
+.rela.dyn      GOT/VA=0x729E0 _ZN23__pthread_cleanup_classD2Ev
+.rela.dyn      GOT/VA=0x729E8 _ZNK10MemoryData7GetSizeEv
+.rela.dyn      GOT/VA=0x729F0 _Z5ParsePK12SenserPacket
+.rela.dyn      GOT/VA=0x72A00 _ZTS14IoEventHandler
+.rela.dyn      GOT/VA=0x72A08 atonx
+.rela.dyn      GOT/VA=0x72A10 _ZN18DynamicLinkLibrary13get_symbol_byEPKc
+.rela.dyn      GOT/VA=0x72A18 _ZTV24HostCommunicationCommand
+.rela.dyn      GOT/VA=0x72A20 _ZN6Thread6cancelEv
+.rela.dyn      GOT/VA=0x72A28 _ZNK14ReadDeviceData7GetSizeEv
+.rela.dyn      GOT/VA=0x72A30 fp_senEndNotify
+.rela.dyn      GOT/VA=0x72A38 _Z16tlog_update_fileiP10StraceData
+.rela.dyn      GOT/VA=0x72A50 SetSenserModeNormal
+.rela.dyn      GOT/VA=0x72A58 _ZN12Inconcurrent10resource_t4lockEPK12SenserPacket
+.rela.dyn      GOT/VA=0x72A60 _ZN20InitiationDispatcher13handle_eventsEv
+.rela.dyn      GOT/VA=0x72A68 _ZN10MemoryDataD0Ev
+.rela.dyn      GOT/VA=0x72A78 _ZN3Usb16no_event_handlerE13__USBIF_EVENTP17usbif_event_parami
+.rela.dyn      GOT/VA=0x72A80 _ZN3UsbD0Ev
+.rela.dyn      GOT/VA=0x72A88 terminal_change_function_is_disabled
+.rela.dyn      GOT/VA=0x72A90 _ZN10CoreModule9nin_startER13NinCooperator
+.rela.dyn      GOT/VA=0x72AA0 _ZN3Usb24initialize_usb_interfaceE20usb_port_selection_t
+.rela.dyn      GOT/VA=0x72AA8 _Z20tlog_get_serial_codePhi
+.rela.dyn      GOT/VA=0x72AB0 _ZTSN8NoAction15DiscardRecvDataE
+.rela.dyn      GOT/VA=0x72AB8 _ZN11ThreadMutexD1Ev
+.rela.dyn      GOT/VA=0x72AC8 _ZNK10MemoryData13GetBufferSizeEv
+.rela.dyn      GOT/VA=0x72AD0 _ZN19WorkerThreadManager6cancelEv
+.rela.dyn      GOT/VA=0x72AD8 _ZTV7Command
+.rela.dyn      GOT/VA=0x72AE0 _ZN15WriteDeviceData7ReleaseEv
+.rela.dyn      GOT/VA=0x72AF0 _ZN11ThreadMutexD2Ev
+.rela.dyn      GOT/VA=0x72AF8 _Z8dmm_freej
+.rela.dyn      GOT/VA=0x72B08 _ZNK8DeviceIo5ioctlEi
+.rela.dyn      GOT/VA=0x72B18 _Z6xxhop2PhPcmP8pubKeyIdmhS_Pa
+.rela.dyn      GOT/VA=0x72B28 _ZNK15WriteDeviceData9IsHealthyEv
+.rela.dyn      GOT/VA=0x72B38 _ZTS13NinCooperator
+.rela.dyn      GOT/VA=0x72B50 _ZTI15WriteDeviceData
+.rela.dyn      GOT/VA=0x72B70 _ZN8DeviceIo12MappedMemoryD2Ev
+.rela.dyn      GOT/VA=0x72B88 _ZN24HostCommunicationCommandD0Ev
+.rela.dyn      GOT/VA=0x72B90 _ZN4Blog8instanceEv
+.rela.dyn      GOT/VA=0x72B98 _Z17SenserIfRcvPhysCPPhm
+.rela.dyn      GOT/VA=0x72BA0 _ZNK3Usb10get_deviceEv
+.rela.dyn      GOT/VA=0x72E30 _ZTI8DeviceIo
+.rela.dyn      GOT/VA=0x72E38 _ZN19WorkerThreadManager14getReceiveFuncEv
+.rela.dyn      GOT/VA=0x72E48 _ZN19WorkerThreadManager20start_authenticationEPFvvE
+.rela.dyn      GOT/VA=0x72E50 _ZTV10MemoryData
+.rela.dyn      GOT/VA=0x72E58 sleep
+.rela.dyn      GOT/VA=0x72E60 _ZN3Usb5startEv
+.rela.dyn      GOT/VA=0x72E68 _Z11FreeOsalMsgjPv
+.rela.dyn      GOT/VA=0x72E70 mp_dmm_addr
+.rela.dyn      GOT/VA=0x72E78 osal_snd_msg
+.rela.dyn      GOT/VA=0x72E80 _ZNSt6vectorIhSaIhEED1Ev
+.rela.dyn      GOT/VA=0x72E88 _ZNK4Json17CharReaderBuilder13newCharReaderEv
+.rela.dyn      GOT/VA=0x72E90 _Z15SenserIfRcvPhysPhm
+.rela.dyn      GOT/VA=0x72E98 _ZTI12Inconcurrent
+.rela.dyn      GOT/VA=0x72EA0 _ZTS15DispatchCommand
+.rela.dyn      GOT/VA=0x72EA8 _ZTS10MemoryData
+.rela.dyn      GOT/VA=0x72EB0 _ZN8DeviceIo12MappedMemoryD1Ev
+.rela.dyn      GOT/VA=0x72EB8 _ZNSt8_Rb_treeIiSt4pairIKiP14IoEventHandlerESt10_Select1stIS4_ESt4lessIiESaIS4_EE4findERS1_
+.rela.dyn      GOT/VA=0x72EC0 _Z10cpp_logrechPKcj
+.rela.dyn      GOT/VA=0x72EC8 _ZN10CoreModule4openEv
+.rela.dyn      GOT/VA=0x72ED0 _ZN6Thread6createEPFPvS0_ES0_PK14pthread_attr_t
+.rela.dyn      GOT/VA=0x72ED8 _ZN3Usb12open_channelEv
+.rela.dyn      GOT/VA=0x72EE0 _ZN10MemoryData9GetBufferEv
+.rela.dyn      GOT/VA=0x72EE8 _Z10cpp_logrechPKcjjj
+.rela.dyn      GOT/VA=0x72EF0 _ZTS15WriteDeviceData
+.rela.dyn      GOT/VA=0x72EF8 _ZNK19WorkerThreadManager12getProductIdEv
+.rela.dyn      GOT/VA=0x72F00 _ZN15DispatchCommand9DoExecuteEP12SenserPacket
+.rela.dyn      GOT/VA=0x72F08 _ZTS3Usb
+.rela.dyn      GOT/VA=0x72F10 _ZN10CoreModule12stop_adjctrlEv
+.rela.dyn      GOT/VA=0x72F18 _bss_end__
+.rela.dyn      GOT/VA=0x72F20 _Z9CmdDecodePtPh
+.rela.dyn      GOT/VA=0x72F28 _ZN12Inconcurrent10resource_t6unlockEv
+.rela.dyn      GOT/VA=0x72F30 _ZN3Usb20usbif_event_handlersE
+.rela.dyn      GOT/VA=0x72F38 _ZN15WriteDeviceDataD0Ev
+.rela.dyn      GOT/VA=0x72F40 _Z16tlog_get_versionPhi
+.rela.dyn      GOT/VA=0x72F48 _ZTI24HostCommunicationCommand
+.rela.dyn      GOT/VA=0x72F50 _Z17AdjustControlFuncPK12SenserPacket
+.rela.dyn      GOT/VA=0x72F58 LoadSenserModeAdj
+.rela.dyn      GOT/VA=0x72F60 _ZTI10PacketData
+.rela.dyn      GOT/VA=0x72F68 _ZN19WorkerThreadManager11getSendFuncEv
+.rela.dyn      GOT/VA=0x72F70 _Z13tlog_get_destPhi
+.rela.dyn      GOT/VA=0x72F78 _ZN13DirectoryScanC1EPKc
+.rela.dyn      GOT/VA=0x72F80 _ZNSt6vectorIhSaIhEE17_M_default_appendEm
+.rela.dyn      GOT/VA=0x72F88 atox
+.rela.dyn      GOT/VA=0x72F90 _ZN10CoreModule14usb_mode_startER20InitiationDispatcher
+.rela.dyn      GOT/VA=0x72F98 _ZN3UsbD2Ev
+.rela.dyn      GOT/VA=0x72FA0 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm
+.rela.dyn      GOT/VA=0x72FA8 _ZN15WriteDeviceData9GetBufferEv
+.rela.dyn      GOT/VA=0x72FB0 _ZN15WriteDeviceDataC2EiPFiiEm
+.rela.dyn      GOT/VA=0x72FB8 _ZN10MemoryDataD2Ev
+.rela.dyn      GOT/VA=0x72FC0 osal_sig_sem
+.rela.dyn      GOT/VA=0x72FC8 osal_free_msg
+.rela.dyn      GOT/VA=0x72FD8 SEN_SSL_GenerateDigestData
+.rela.dyn      GOT/VA=0x72FE0 ptbl_senif
+.rela.dyn      GOT/VA=0x73900 fgetc
+.rela.dyn      GOT/VA=0x73910 _ZN20InitiationDispatcher14remove_handlerER14IoEventHandler
+.rela.dyn      GOT/VA=0x73990 _ZN20InitiationDispatcher14remove_handlerER14IoEventHandler
+.rela.dyn      GOT/VA=0x73920 _ZN19WorkerThreadManager10onCompleteEii
+.rela.dyn      GOT/VA=0x739A0 _ZN19WorkerThreadManager10onCompleteEii
+.rela.dyn      GOT/VA=0x73930 _ZNK8DeviceIo4sizeEv
+.rela.dyn      GOT/VA=0x73940 _ZNK8DeviceIo5fsyncEv
+.rela.dyn      GOT/VA=0x73980 _ZNK8DeviceIo5fsyncEv
+.rela.dyn      GOT/VA=0x739C0 _ZNK8DeviceIo5fsyncEv
+.rela.dyn      GOT/VA=0x73950 _ZNK15WriteDeviceData7GetSizeEv
+.rela.dyn      GOT/VA=0x73960 _ZN7Command7ExecuteEP12SenserPacket
+.rela.dyn      GOT/VA=0x739D8 _ZTI23InconcurrentCommandTypeI29SubsystemCommunicationCommandE
+.rela.dyn      GOT/VA=0x739E0 _ZNK14ReadDeviceData13GetBufferSizeEv
+.rela.dyn      GOT/VA=0x739E8 _ZN13DirectoryScan19find_next_directoryEv
+.rela.dyn      GOT/VA=0x739F0 _ZN3Usb24onCompleteAuthenticationEv
+.rela.dyn      GOT/VA=0x739F8 _ZN3Usb24onCompleteAuthenticationEv
+.rela.dyn      GOT/VA=0x73A00 _ZN3Usb24onCompleteAuthenticationEv
+.rela.dyn      GOT/VA=0x73A08 _ZN3Usb24onCompleteAuthenticationEv
+.rela.dyn      GOT/VA=0x73A10 _ZN3Usb24onCompleteAuthenticationEv
+.rela.dyn      GOT/VA=0x73A18 _ZN3Usb24onCompleteAuthenticationEv
+.rela.dyn      GOT/VA=0x73A20 _ZN3Usb24onCompleteAuthenticationEv
+.rela.dyn      GOT/VA=0x73A28 _ZN3Usb24onCompleteAuthenticationEv
+.rela.dyn      GOT/VA=0x73AB0 pthread_attr_setschedpolicy
+.rela.plt      GOT/VA=0x73000 memcpy
+.rela.plt      GOT/VA=0x73008 usbif_destroy
+.rela.plt      GOT/VA=0x73010 fread
+.rela.plt      GOT/VA=0x73018 _ZN8NoAction15DiscardRecvData7ReleaseEv
+.rela.plt      GOT/VA=0x73020 _ZNK3Usb4pushENS_10event_typeE
+.rela.plt      GOT/VA=0x73028 _ZN19WorkerThreadManager6cancelEv
+.rela.plt      GOT/VA=0x73030 _ZNK8NoAction15DiscardRecvData5GetIoEv
+.rela.plt      GOT/VA=0x73038 _ZTIN8NoAction15DiscardRecvDataE
+.rela.plt      GOT/VA=0x73040 _ZN18DynamicLinkLibrary14handle_dlerrorEv
+.rela.plt      GOT/VA=0x73048 _ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_
+.rela.plt      GOT/VA=0x73050 _ZN24HostCommunicationCommand9DoExecuteEP12SenserPacket
+.rela.plt      GOT/VA=0x73058 _Z6xxstepPhS_i
+.rela.plt      GOT/VA=0x73060 osal_wai_sem_tmo
+.rela.plt      GOT/VA=0x73068 osal_set_msg_src
+.rela.plt      GOT/VA=0x73070 pthread_join
+.rela.plt      GOT/VA=0x73078 _ZNK10MemoryData11GetCapacityEv
+.rela.plt      GOT/VA=0x73088 pipe
+.rela.plt      GOT/VA=0x73090 _ZN10CoreModule8nin_failEv
+.rela.plt      GOT/VA=0x73098 _Z15tlog_file_existv
+.rela.plt      GOT/VA=0x730A0 _ZNK8DeviceIo5writeEPKvm
+.rela.plt      GOT/VA=0x730A8 pthread_attr_setschedparam
+.rela.plt      GOT/VA=0x730B0 osal_snd_sync_direct
+.rela.plt      GOT/VA=0x730B8 isalnum
+.rela.plt      GOT/VA=0x730C0 _ZN14ReadDeviceDataD0Ev
+.rela.plt      GOT/VA=0x730C8 pthread_mutex_lock
+.rela.plt      GOT/VA=0x730D0 strlen
+.rela.plt      GOT/VA=0x730D8 __open_2
+.rela.plt      GOT/VA=0x730E0 __stack_chk_fail
+.rela.plt      GOT/VA=0x730E8 EVP_PKEY_verify_recover
+.rela.plt      GOT/VA=0x730F0 _ZNK8DeviceIo5ioctlEiPKv
+.rela.plt      GOT/VA=0x730F8 pthread_attr_setinheritsched
+.rela.plt      GOT/VA=0x73100 __strncat_chk
+.rela.plt      GOT/VA=0x73108 _ZNSt10unique_ptrI10PacketDataSt14default_deleteIS0_EED1Ev
+.rela.plt      GOT/VA=0x73110 Regist_HaspId
+.rela.plt      GOT/VA=0x73118 _ZN13PluginCommandD0Ev
+.rela.plt      GOT/VA=0x73120 _ZN4Json5ValueixEPKc
+.rela.plt      GOT/VA=0x73128 open
+.rela.plt      GOT/VA=0x73130 _ZTS10PacketData
+.rela.plt      GOT/VA=0x73138 strncat
+.rela.plt      GOT/VA=0x73140 _ZN4Json5ValueC1ENS_9ValueTypeE
+.rela.plt      GOT/VA=0x73148 _ZN15WriteDeviceDataD1Ev
+.rela.plt      GOT/VA=0x73150 _Z18ReceiveOsalMessageP26SubsystemCommunicationInfoPj
+.rela.plt      GOT/VA=0x73158 __stack_chk_guard
+.rela.plt      GOT/VA=0x73160 pthread_attr_init
+.rela.plt      GOT/VA=0x73168 fclose
+.rela.plt      GOT/VA=0x73170 sync
+.rela.plt      GOT/VA=0x73178 _ZN3Usb13close_channelEv
+.rela.plt      GOT/VA=0x73180 _ZTS7Command
+.rela.plt      GOT/VA=0x73188 memcmp
+.rela.plt      GOT/VA=0x73190 _ZN7CommandD2Ev
+.rela.plt      GOT/VA=0x73198 _ZN10MemoryData7ReleaseEv
+.rela.plt      GOT/VA=0x731A0 dlsym
+.rela.plt      GOT/VA=0x731A8 _ZN4Json5ValueD1Ev
+.rela.plt      GOT/VA=0x731B0 strtol
+.rela.plt      GOT/VA=0x731B8 __sprintf_chk
+.rela.plt      GOT/VA=0x731C0 _ZN29SubsystemCommunicationCommandD0Ev
+.rela.plt      GOT/VA=0x731C8 _ZSt20__throw_length_errorPKc
+.rela.plt      GOT/VA=0x731D0 EVP_PKEY_CTX_new
+.rela.plt      GOT/VA=0x731D8 _ZZN9__gnu_cxx6__stoaIlicJiEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_EN11_Save_errnoD2Ev
+.rela.plt      GOT/VA=0x731E0 free
+.rela.plt      GOT/VA=0x731E8 rand
+.rela.plt      GOT/VA=0x731F0 memset
+.rela.plt      GOT/VA=0x731F8 osal_snd_msg
+.rela.plt      GOT/VA=0x73200 pthread_mutex_unlock
+.rela.plt      GOT/VA=0x73208 dlerror
+.rela.plt      GOT/VA=0x73210 _Z13tlog_set_haspi
+.rela.plt      GOT/VA=0x73218 adjCodeLevel
+.rela.plt      GOT/VA=0x73220 __cxa_finalize
+.rela.plt      GOT/VA=0x73228 _ZN29SubsystemCommunicationCommand9DoExecuteEP12SenserPacket
+.rela.plt      GOT/VA=0x73230 __snprintf_chk
+.rela.plt      GOT/VA=0x73238 _ZN8NoActionD1Ev
+.rela.plt      GOT/VA=0x73240 _ZN10CoreModule4stopER20InitiationDispatcher
+.rela.plt      GOT/VA=0x73248 _ZN10MemoryDataD1Ev
+.rela.plt      GOT/VA=0x73250 _Z8dmm_freej
+.rela.plt      GOT/VA=0x73258 _ZNK4Json5Value9asCStringEv
+.rela.plt      GOT/VA=0x73260 _Z20tlog_get_serial_codePhi
+.rela.plt      GOT/VA=0x73268 _ZNK4Json17CharReaderBuilder13newCharReaderEv
+.rela.plt      GOT/VA=0x73270 _ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_
+.rela.plt      GOT/VA=0x73278 _ZSt24__throw_invalid_argumentPKc
+.rela.plt      GOT/VA=0x73280 srand
+.rela.plt      GOT/VA=0x73288 osal_rcv_msg_tmo
+.rela.plt      GOT/VA=0x73290 _ZN3Usb20active_event_handlerE15__SENIF_EVENT_TPhmi
+.rela.plt      GOT/VA=0x73298 itoh
+.rela.plt      GOT/VA=0x732A0 EVP_PKEY_free
+.rela.plt      GOT/VA=0x732A8 EVP_DigestFinal_ex
+.rela.plt      GOT/VA=0x732B0 __cxa_guard_release
+.rela.plt      GOT/VA=0x732B8 access
+.rela.plt      GOT/VA=0x732C0 pthread_mutex_init
+.rela.plt      GOT/VA=0x732C8 read
+.rela.plt      GOT/VA=0x732D0 _ZNK8NoAction15DiscardRecvData13GetBufferSizeEv
+.rela.plt      GOT/VA=0x732D8 _ZN4Blog8instanceEv
+.rela.plt      GOT/VA=0x732E0 _ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base
+.rela.plt      GOT/VA=0x732E8 _ZTS14ReadDeviceData
+.rela.plt      GOT/VA=0x732F0 _ZTVN10__cxxabiv117__class_type_infoE
+.rela.plt      GOT/VA=0x732F8 _ZSt19__throw_logic_errorPKc
+.rela.plt      GOT/VA=0x73300 _ZTV29SubsystemCommunicationCommand
+.rela.plt      GOT/VA=0x73308 osal_valloc_msg_wait
+.rela.plt      GOT/VA=0x73310 _ZN4Json17CharReaderBuilderD1Ev
+.rela.plt      GOT/VA=0x73318 _ZN8DeviceIo12MappedMemoryC1ERKS_lmii
+.rela.plt      GOT/VA=0x73320 _Z15SenserIfSndPhysPhm
+.rela.plt      GOT/VA=0x73328 pthread_attr_destroy
+.rela.plt      GOT/VA=0x73330 _end
+.rela.plt      GOT/VA=0x73338 _ZNK8DeviceIo4readEPvm
+.rela.plt      GOT/VA=0x73340 EVP_DigestInit_ex
+.rela.plt      GOT/VA=0x73348 ioctl
+.rela.plt      GOT/VA=0x73350 dlopen
+.rela.plt      GOT/VA=0x73358 remove
+.rela.plt      GOT/VA=0x73360 _ZN3UsbD0Ev
+.rela.plt      GOT/VA=0x73368 localtime
+.rela.plt      GOT/VA=0x73370 pthread_attr_setdetachstate
+.rela.plt      GOT/VA=0x73378 SEN_SSL_GenerateRandomData
+.rela.plt      GOT/VA=0x73380 atoi
+.rela.plt      GOT/VA=0x73388 mp_dmm_handle
+.rela.plt      GOT/VA=0x73390 usb_senif_pub
+.rela.plt      GOT/VA=0x73398 _ZN10PacketData5resetEv
+.rela.plt      GOT/VA=0x733A0 _ZNK8NoAction15DiscardRecvData9IsHealthyEv
+.rela.plt      GOT/VA=0x733A8 dlclose
+.rela.plt      GOT/VA=0x733B0 stm_system
+.rela.plt      GOT/VA=0x733B8 _Z12SenserIfStopR20InitiationDispatcher
+.rela.plt      GOT/VA=0x733C0 _ZN19WorkerThreadManagerD2Ev
+.rela.plt      GOT/VA=0x733C8 _ZN14ReadDeviceData7ReleaseEv
+.rela.plt      GOT/VA=0x733D0 getpid
+.rela.plt      GOT/VA=0x733D8 _ZN3Usb20senif_event_handlersE
+.rela.plt      GOT/VA=0x733E0 _Z10cpp_logrechPKcjj
+.rela.plt      GOT/VA=0x733E8 _ZTS12Inconcurrent
+.rela.plt      GOT/VA=0x733F0 _ZdlPv
+.rela.plt      GOT/VA=0x733F8 _Z12cleanup_funcI10PacketDataEvPv
+.rela.plt      GOT/VA=0x73400 GetSenserMode
+.rela.plt      GOT/VA=0x73408 testcmd_run_scenario
+.rela.plt      GOT/VA=0x73410 mmap
+.rela.plt      GOT/VA=0x73418 _ZN19WorkerThreadManager10run_workerEiPFPvS0_ES0_
+.rela.plt      GOT/VA=0x73420 _Znwm
+.rela.plt      GOT/VA=0x73428 strncmp
+.rela.plt      GOT/VA=0x73430 _ZNK15WriteDeviceData5BeginEv
+.rela.plt      GOT/VA=0x73438 _ZdlPvm
+.rela.plt      GOT/VA=0x73440 _ZTV10PacketData
+.rela.plt      GOT/VA=0x73448 readdir
+.rela.plt      GOT/VA=0x73450 strncpy
+.rela.plt      GOT/VA=0x73458 _ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED2Ev
+.rela.plt      GOT/VA=0x73460 _ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base
+.rela.plt      GOT/VA=0x73468 munmap
+.rela.plt      GOT/VA=0x73470 fsync
+.rela.plt      GOT/VA=0x73478 _ZTI7Command
+.rela.plt      GOT/VA=0x73480 opendir
+.rela.plt      GOT/VA=0x73488 testcmd_sndmsg
+.rela.plt      GOT/VA=0x73490 osal_dynamic_id
+.rela.plt      GOT/VA=0x73498 _ZN14ReadDeviceDataD1Ev
+.rela.plt      GOT/VA=0x734A0 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_
+.rela.plt      GOT/VA=0x734A8 EVP_MD_CTX_new
+.rela.plt      GOT/VA=0x734B0 __cxa_atexit
+.rela.plt      GOT/VA=0x734B8 EVP_PKEY_CTX_set_rsa_padding
+.rela.plt      GOT/VA=0x734C0 _ZTS23InconcurrentCommandTypeI29SubsystemCommunicationCommandE
+.rela.plt      GOT/VA=0x734C8 _ZNK15WriteDeviceData13GetBufferSizeEv
+.rela.plt      GOT/VA=0x734D0 _ZN13PluginCommand9DoExecuteEP12SenserPacket
+.rela.plt      GOT/VA=0x734D8 _ZN13PluginCommandD1Ev
+.rela.plt      GOT/VA=0x734E0 pthread_create
+.rela.plt      GOT/VA=0x734E8 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv
+.rela.plt      GOT/VA=0x734F0 _ZNSt10unique_ptrI10PacketDataSt14default_deleteIS0_EE5resetEPS0_
+.rela.plt      GOT/VA=0x734F8 logrec
+.rela.plt      GOT/VA=0x73500 _Z16tlog_set_apptypeh
+.rela.plt      GOT/VA=0x73508 usleep
+.rela.plt      GOT/VA=0x73510 _ZN10CoreModule17normal_mode_startER20InitiationDispatcherPFvvE
+.rela.plt      GOT/VA=0x73518 _Z7xxjump2PhS_iS_PiPcmS_
+.rela.plt      GOT/VA=0x73520 _Z23CleanupMassDataHandlersv
+.rela.plt      GOT/VA=0x73528 _Z12SenserIfSendPhm
+.rela.plt      GOT/VA=0x73530 memmove
+.rela.plt      GOT/VA=0x73538 _ZNSt6vectorIhSaIhEEC1EmRKS0_
+.rela.plt      GOT/VA=0x73540 time
+.rela.plt      GOT/VA=0x73548 _ZdaPv
+.rela.plt      GOT/VA=0x73550 _ZTV13PluginCommand
+.rela.plt      GOT/VA=0x73558 _ZTVN10__cxxabiv120__si_class_type_infoE
+.rela.plt      GOT/VA=0x73560 _ZN10PacketData11ResetBufferEPvmm
+.rela.plt      GOT/VA=0x73568 __errno_location
+.rela.plt      GOT/VA=0x73570 _Z6xxjumpPhS_
+.rela.plt      GOT/VA=0x73578 sched_yield
+.rela.plt      GOT/VA=0x73580 mkdir
+.rela.plt      GOT/VA=0x73588 pthread_setcancelstate
+.rela.plt      GOT/VA=0x73590 fopen
+.rela.plt      GOT/VA=0x73598 _ZNSt6vectorI11HandlerSlotSaIS0_EED2Ev
+.rela.plt      GOT/VA=0x735A0 _ZN8NoAction15DiscardRecvData6bufferE
+.rela.plt      GOT/VA=0x735A8 _ZNSt6vectorI11HandlerSlotSaIS0_EED1Ev
+.rela.plt      GOT/VA=0x735B0 _ZN8NoActionD2Ev
+.rela.plt      GOT/VA=0x735B8 close
+.rela.plt      GOT/VA=0x735C0 _ZZN9__gnu_cxx6__stoaIlicJiEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_EN11_Save_errnoD1Ev
+.rela.plt      GOT/VA=0x735C8 _ZSt20__throw_out_of_rangePKc
+.rela.plt      GOT/VA=0x735D0 _ZN4Blog5writeEP12LOGREC_PARAM
+.rela.plt      GOT/VA=0x735D8 _Z14tlog_read_fileP9StraceLog
+.rela.plt      GOT/VA=0x735E0 _ZN8NoAction15DiscardRecvDataC2Ev
+.rela.plt      GOT/VA=0x735E8 _Z19SenserIfRegSenEndCBPv
+.rela.plt      GOT/VA=0x735F0 _ZN15WriteDeviceDataD2Ev
+.rela.plt      GOT/VA=0x735F8 RAND_bytes
+.rela.plt      GOT/VA=0x73600 _Z19CreatePluginCommandPvtm
+.rela.plt      GOT/VA=0x73608 pthread_cancel
+.rela.plt      GOT/VA=0x73610 _ZTS13PluginCommand
+.rela.plt      GOT/VA=0x73618 __bss_start__
+.rela.plt      GOT/VA=0x73620 __xstat
+.rela.plt      GOT/VA=0x73628 _ZTS8DeviceIo
+.rela.plt      GOT/VA=0x73630 Backup_nread
+.rela.plt      GOT/VA=0x73638 _ZNK8DeviceIo4pollEsi
+.rela.plt      GOT/VA=0x73640 _ZN14ReadDeviceData9GetBufferEv
+.rela.plt      GOT/VA=0x73648 write
+.rela.plt      GOT/VA=0x73650 flock
+.rela.plt      GOT/VA=0x73658 malloc
+.rela.plt      GOT/VA=0x73660 _ZN3Usb4stopEPFv13__USBIF_EVENTP17usbif_event_paramiE
+.rela.plt      GOT/VA=0x73668 _ZN3Usb22inactive_event_handlerE15__SENIF_EVENT_TPhmi
+.rela.plt      GOT/VA=0x73670 abort
+.rela.plt      GOT/VA=0x73678 _ZN19WorkerThreadManager12registHaspIdEi
+.rela.plt      GOT/VA=0x73680 _ZN13DirectoryScanD1Ev
+.rela.plt      GOT/VA=0x73688 _ZN13DirectoryScanD2Ev
+.rela.plt      GOT/VA=0x73690 EVP_PKEY_CTX_free
+.rela.plt      GOT/VA=0x73698 pthread_mutex_destroy
+.rela.plt      GOT/VA=0x736A0 _ZNK15WriteDeviceData5GetIoEv
+.rela.plt      GOT/VA=0x736A8 _Z7xxstep2PhS_S_PiS0_S_
+.rela.plt      GOT/VA=0x736B0 _ZNK8NoAction15DiscardRecvData11GetCapacityEv
+.rela.plt      GOT/VA=0x736B8 _ZTI3Usb
+.rela.plt      GOT/VA=0x736C0 _ZTS8NoAction
+.rela.plt      GOT/VA=0x736C8 __gxx_personality_v0
+.rela.plt      GOT/VA=0x736D0 _ZN15WriteDeviceDataC1EPKcim
+.rela.plt      GOT/VA=0x736D8 htoi
+.rela.plt      GOT/VA=0x736E0 EVP_PKEY_verify_recover_init
+.rela.plt      GOT/VA=0x736E8 _Z13SenserIfStartR20InitiationDispatcherPFvvE20usb_port_selection_t
+.rela.plt      GOT/VA=0x736F0 __memcpy_chk
+.rela.plt      GOT/VA=0x736F8 _ZN8NoAction15DiscardRecvDataD1Ev
+.rela.plt      GOT/VA=0x73700 fgetc
+.rela.plt      GOT/VA=0x73708 osal_reg_sync_msg_queue_cb
+.rela.plt      GOT/VA=0x73710 _ZNSt6vectorIhSaIhEEC2EmRKS0_
+.rela.plt      GOT/VA=0x73718 EVP_sha256
+.rela.plt      GOT/VA=0x73720 StoreSenserMode
+.rela.plt      GOT/VA=0x73728 pthread_testcancel
+.rela.plt      GOT/VA=0x73730 _ZN15WriteDeviceDataC1EiPFiiEm
+.rela.plt      GOT/VA=0x73738 _ZN29SubsystemCommunicationCommand16TransactionStartEPK12SenserPacketPKvS4_
+.rela.plt      GOT/VA=0x73740 __end__
+.rela.plt      GOT/VA=0x73748 _ZTI15DispatchCommand
+.rela.plt      GOT/VA=0x73750 _ZN7CommandD0Ev
+.rela.plt      GOT/VA=0x73758 usbif_initialize
+.rela.plt      GOT/VA=0x73760 osal_snd_sync_msg
+.rela.plt      GOT/VA=0x73768 _ZNK14ReadDeviceData5BeginEv
+.rela.plt      GOT/VA=0x73770 pthread_self
+.rela.plt      GOT/VA=0x73778 poll
+.rela.plt      GOT/VA=0x73780 _ZTVN10__cxxabiv121__vmi_class_type_infoE
+.rela.plt      GOT/VA=0x73788 _ITM_deregisterTMCloneTable
+.rela.plt      GOT/VA=0x73790 fwrite
+.rela.plt      GOT/VA=0x73798 EVP_MD_CTX_free
+.rela.plt      GOT/VA=0x737A0 getpagesize
+.rela.plt      GOT/VA=0x737A8 _Z18FirmwareUpdateFuncPK12SenserPacket
+.rela.plt      GOT/VA=0x737B0 __cxa_guard_acquire
+.rela.plt      GOT/VA=0x737B8 PEM_read_PUBKEY
+.rela.plt      GOT/VA=0x737C0 _ZN4Json17CharReaderBuilderC1Ev
+.rela.plt      GOT/VA=0x737C8 pthread_attr_setscope
+.rela.plt      GOT/VA=0x737D0 _Z10ParseCheckPK12SenserPacket
+.rela.plt      GOT/VA=0x737D8 strnlen
+.rela.plt      GOT/VA=0x737E0 __printf_chk
+.rela.plt      GOT/VA=0x737E8 lseek
+.rela.plt      GOT/VA=0x737F0 fcntl
+.rela.plt      GOT/VA=0x737F8 __gmon_start__
+.rela.plt      GOT/VA=0x73800 __cxa_pure_virtual
+.rela.plt      GOT/VA=0x73808 _Z9SerializePFiPhmEPvm
+.rela.plt      GOT/VA=0x73810 _Z17tlog_set_userinfoPh
+.rela.plt      GOT/VA=0x73818 _ITM_registerTMCloneTable
+.rela.plt      GOT/VA=0x73820 osal_sig_sem
+.rela.plt      GOT/VA=0x73828 _ZN3Usb12handle_inputER20InitiationDispatcher
+.rela.plt      GOT/VA=0x73830 _ZNK10MemoryData9IsHealthyEv
+.rela.plt      GOT/VA=0x73838 EVP_DigestUpdate
+.rela.plt      GOT/VA=0x73840 fmemopen
+.rela.plt      GOT/VA=0x73848 _Z7xxkick2PhS_S_Pm
+.rela.plt      GOT/VA=0x73850 pthread_mutex_trylock
+.rela.plt      GOT/VA=0x73858 rmdir
+.rela.plt      GOT/VA=0x73860 _ZNSt8_Rb_treeIiSt4pairIKiP14IoEventHandlerESt10_Select1stIS4_ESt4lessIiESaIS4_EE24_M_get_insert_unique_posERS1_
+.rela.plt      GOT/VA=0x73870 _ZNK8NoAction15DiscardRecvData7GetSizeEv
+.rela.plt      GOT/VA=0x73878 _Z15tlog_write_fileP9StraceLog
+.rela.plt      GOT/VA=0x73880 _ZN8DeviceIo12MappedMemory15getMappedMemoryEv
 
-[5] RODATA INSPECTION
+[6] PLT MAPPING
+------------------------------------------------------------
+0xA820 -> GOT 0x73000 -> memcpy
+0xA830 -> GOT 0x73008 -> usbif_destroy
+0xA840 -> GOT 0x73010 -> fread
+0xA850 -> GOT 0x73018 -> _ZN8NoAction15DiscardRecvData7ReleaseEv
+0xA860 -> GOT 0x73020 -> _ZNK3Usb4pushENS_10event_typeE
+0xA870 -> GOT 0x73028 -> _ZN19WorkerThreadManager6cancelEv
+0xA880 -> GOT 0x73030 -> _ZNK8NoAction15DiscardRecvData5GetIoEv
+0xA890 -> GOT 0x73038 -> _ZTIN8NoAction15DiscardRecvDataE
+0xA8A0 -> GOT 0x73040 -> _ZN18DynamicLinkLibrary14handle_dlerrorEv
+0xA8B0 -> GOT 0x73048 -> _ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_
+0xA8C0 -> GOT 0x73050 -> _ZN24HostCommunicationCommand9DoExecuteEP12SenserPacket
+0xA8D0 -> GOT 0x73058 -> _Z6xxstepPhS_i
+0xA8E0 -> GOT 0x73060 -> osal_wai_sem_tmo
+0xA8F0 -> GOT 0x73068 -> osal_set_msg_src
+0xA900 -> GOT 0x73070 -> pthread_join
+0xA910 -> GOT 0x73078 -> _ZNK10MemoryData11GetCapacityEv
+0xA920 -> GOT 0x73088 -> pipe
+0xA930 -> GOT 0x73090 -> _ZN10CoreModule8nin_failEv
+0xA940 -> GOT 0x73098 -> _Z15tlog_file_existv
+0xA950 -> GOT 0x730A0 -> _ZNK8DeviceIo5writeEPKvm
+0xA960 -> GOT 0x730A8 -> pthread_attr_setschedparam
+0xA970 -> GOT 0x730B0 -> osal_snd_sync_direct
+0xA980 -> GOT 0x730B8 -> isalnum
+0xA990 -> GOT 0x730C0 -> _ZN14ReadDeviceDataD0Ev
+0xA9A0 -> GOT 0x730C8 -> pthread_mutex_lock
+0xA9B0 -> GOT 0x730D0 -> strlen
+0xA9C0 -> GOT 0x730D8 -> __open_2
+0xA9D0 -> GOT 0x730E0 -> __stack_chk_fail
+0xA9E0 -> GOT 0x730E8 -> EVP_PKEY_verify_recover
+0xA9F0 -> GOT 0x730F0 -> _ZNK8DeviceIo5ioctlEiPKv
+0xAA00 -> GOT 0x730F8 -> pthread_attr_setinheritsched
+0xAA10 -> GOT 0x73100 -> __strncat_chk
+0xAA20 -> GOT 0x73108 -> _ZNSt10unique_ptrI10PacketDataSt14default_deleteIS0_EED1Ev
+0xAA30 -> GOT 0x73110 -> Regist_HaspId
+0xAA40 -> GOT 0x73118 -> _ZN13PluginCommandD0Ev
+0xAA50 -> GOT 0x73120 -> _ZN4Json5ValueixEPKc
+0xAA60 -> GOT 0x73128 -> open
+0xAA70 -> GOT 0x73130 -> _ZTS10PacketData
+0xAA80 -> GOT 0x73138 -> strncat
+0xAA90 -> GOT 0x73140 -> _ZN4Json5ValueC1ENS_9ValueTypeE
+0xAAA0 -> GOT 0x73148 -> _ZN15WriteDeviceDataD1Ev
+0xAAB0 -> GOT 0x73150 -> _Z18ReceiveOsalMessageP26SubsystemCommunicationInfoPj
+0xAAC0 -> GOT 0x73158 -> __stack_chk_guard
+0xAAD0 -> GOT 0x73160 -> pthread_attr_init
+0xAAE0 -> GOT 0x73168 -> fclose
+0xAAF0 -> GOT 0x73170 -> sync
+0xAB00 -> GOT 0x73178 -> _ZN3Usb13close_channelEv
+0xAB10 -> GOT 0x73180 -> _ZTS7Command
+0xAB20 -> GOT 0x73188 -> memcmp
+0xAB30 -> GOT 0x73190 -> _ZN7CommandD2Ev
+0xAB40 -> GOT 0x73198 -> _ZN10MemoryData7ReleaseEv
+0xAB50 -> GOT 0x731A0 -> dlsym
+0xAB60 -> GOT 0x731A8 -> _ZN4Json5ValueD1Ev
+0xAB70 -> GOT 0x731B0 -> strtol
+0xAB80 -> GOT 0x731B8 -> __sprintf_chk
+0xAB90 -> GOT 0x731C0 -> _ZN29SubsystemCommunicationCommandD0Ev
+0xABA0 -> GOT 0x731C8 -> _ZSt20__throw_length_errorPKc
+0xABB0 -> GOT 0x731D0 -> EVP_PKEY_CTX_new
+0xABC0 -> GOT 0x731D8 -> _ZZN9__gnu_cxx6__stoaIlicJiEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_EN11_Save_errnoD2Ev
+0xABD0 -> GOT 0x731E0 -> free
+0xABE0 -> GOT 0x731E8 -> rand
+0xABF0 -> GOT 0x731F0 -> memset
+0xAC00 -> GOT 0x731F8 -> osal_snd_msg
+0xAC10 -> GOT 0x73200 -> pthread_mutex_unlock
+0xAC20 -> GOT 0x73208 -> dlerror
+0xAC30 -> GOT 0x73210 -> _Z13tlog_set_haspi
+0xAC40 -> GOT 0x73218 -> adjCodeLevel
+0xAC50 -> GOT 0x73220 -> __cxa_finalize
+0xAC60 -> GOT 0x73228 -> _ZN29SubsystemCommunicationCommand9DoExecuteEP12SenserPacket
+0xAC70 -> GOT 0x73230 -> __snprintf_chk
+0xAC80 -> GOT 0x73238 -> _ZN8NoActionD1Ev
+0xAC90 -> GOT 0x73240 -> _ZN10CoreModule4stopER20InitiationDispatcher
+0xACA0 -> GOT 0x73248 -> _ZN10MemoryDataD1Ev
+0xACB0 -> GOT 0x73250 -> _Z8dmm_freej
+0xACC0 -> GOT 0x73258 -> _ZNK4Json5Value9asCStringEv
+0xACD0 -> GOT 0x73260 -> _Z20tlog_get_serial_codePhi
+0xACE0 -> GOT 0x73268 -> _ZNK4Json17CharReaderBuilder13newCharReaderEv
+0xACF0 -> GOT 0x73270 -> _ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_
+0xAD00 -> GOT 0x73278 -> _ZSt24__throw_invalid_argumentPKc
+0xAD10 -> GOT 0x73280 -> srand
+0xAD20 -> GOT 0x73288 -> osal_rcv_msg_tmo
+0xAD30 -> GOT 0x73290 -> _ZN3Usb20active_event_handlerE15__SENIF_EVENT_TPhmi
+0xAD40 -> GOT 0x73298 -> itoh
+0xAD50 -> GOT 0x732A0 -> EVP_PKEY_free
+0xAD60 -> GOT 0x732A8 -> EVP_DigestFinal_ex
+0xAD70 -> GOT 0x732B0 -> __cxa_guard_release
+0xAD80 -> GOT 0x732B8 -> access
+0xAD90 -> GOT 0x732C0 -> pthread_mutex_init
+0xADA0 -> GOT 0x732C8 -> read
+0xADB0 -> GOT 0x732D0 -> _ZNK8NoAction15DiscardRecvData13GetBufferSizeEv
+0xADC0 -> GOT 0x732D8 -> _ZN4Blog8instanceEv
+0xADD0 -> GOT 0x732E0 -> _ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base
+0xADE0 -> GOT 0x732E8 -> _ZTS14ReadDeviceData
+0xADF0 -> GOT 0x732F0 -> _ZTVN10__cxxabiv117__class_type_infoE
+0xAE00 -> GOT 0x732F8 -> _ZSt19__throw_logic_errorPKc
+0xAE10 -> GOT 0x73300 -> _ZTV29SubsystemCommunicationCommand
+0xAE20 -> GOT 0x73308 -> osal_valloc_msg_wait
+0xAE30 -> GOT 0x73310 -> _ZN4Json17CharReaderBuilderD1Ev
+0xAE40 -> GOT 0x73318 -> _ZN8DeviceIo12MappedMemoryC1ERKS_lmii
+0xAE50 -> GOT 0x73320 -> _Z15SenserIfSndPhysPhm
+0xAE60 -> GOT 0x73328 -> pthread_attr_destroy
+0xAE70 -> GOT 0x73330 -> _end
+0xAE80 -> GOT 0x73338 -> _ZNK8DeviceIo4readEPvm
+0xAE90 -> GOT 0x73340 -> EVP_DigestInit_ex
+0xAEA0 -> GOT 0x73348 -> ioctl
+0xAEB0 -> GOT 0x73350 -> dlopen
+0xAEC0 -> GOT 0x73358 -> remove
+0xAED0 -> GOT 0x73360 -> _ZN3UsbD0Ev
+0xAEE0 -> GOT 0x73368 -> localtime
+0xAEF0 -> GOT 0x73370 -> pthread_attr_setdetachstate
+0xAF00 -> GOT 0x73378 -> SEN_SSL_GenerateRandomData
+0xAF10 -> GOT 0x73380 -> atoi
+0xAF20 -> GOT 0x73388 -> mp_dmm_handle
+0xAF30 -> GOT 0x73390 -> usb_senif_pub
+0xAF40 -> GOT 0x73398 -> _ZN10PacketData5resetEv
+0xAF50 -> GOT 0x733A0 -> _ZNK8NoAction15DiscardRecvData9IsHealthyEv
+0xAF60 -> GOT 0x733A8 -> dlclose
+0xAF70 -> GOT 0x733B0 -> stm_system
+0xAF80 -> GOT 0x733B8 -> _Z12SenserIfStopR20InitiationDispatcher
+0xAF90 -> GOT 0x733C0 -> _ZN19WorkerThreadManagerD2Ev
+0xAFA0 -> GOT 0x733C8 -> _ZN14ReadDeviceData7ReleaseEv
+0xAFB0 -> GOT 0x733D0 -> getpid
+0xAFC0 -> GOT 0x733D8 -> _ZN3Usb20senif_event_handlersE
+0xAFD0 -> GOT 0x733E0 -> _Z10cpp_logrechPKcjj
+0xAFE0 -> GOT 0x733E8 -> _ZTS12Inconcurrent
+0xAFF0 -> GOT 0x733F0 -> _ZdlPv
+0xB000 -> GOT 0x733F8 -> _Z12cleanup_funcI10PacketDataEvPv
+0xB010 -> GOT 0x73400 -> GetSenserMode
+0xB020 -> GOT 0x73408 -> testcmd_run_scenario
+0xB030 -> GOT 0x73410 -> mmap
+0xB040 -> GOT 0x73418 -> _ZN19WorkerThreadManager10run_workerEiPFPvS0_ES0_
+0xB050 -> GOT 0x73420 -> _Znwm
+0xB060 -> GOT 0x73428 -> strncmp
+0xB070 -> GOT 0x73430 -> _ZNK15WriteDeviceData5BeginEv
+0xB080 -> GOT 0x73438 -> _ZdlPvm
+0xB090 -> GOT 0x73440 -> _ZTV10PacketData
+0xB0A0 -> GOT 0x73448 -> readdir
+0xB0B0 -> GOT 0x73450 -> strncpy
+0xB0C0 -> GOT 0x73458 -> _ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED2Ev
+0xB0D0 -> GOT 0x73460 -> _ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base
+0xB0E0 -> GOT 0x73468 -> munmap
+0xB0F0 -> GOT 0x73470 -> fsync
+0xB100 -> GOT 0x73478 -> _ZTI7Command
+0xB110 -> GOT 0x73480 -> opendir
+0xB120 -> GOT 0x73488 -> testcmd_sndmsg
+0xB130 -> GOT 0x73490 -> osal_dynamic_id
+0xB140 -> GOT 0x73498 -> _ZN14ReadDeviceDataD1Ev
+0xB150 -> GOT 0x734A0 -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_
+0xB160 -> GOT 0x734A8 -> EVP_MD_CTX_new
+0xB170 -> GOT 0x734B0 -> __cxa_atexit
+0xB180 -> GOT 0x734B8 -> EVP_PKEY_CTX_set_rsa_padding
+0xB190 -> GOT 0x734C0 -> _ZTS23InconcurrentCommandTypeI29SubsystemCommunicationCommandE
+0xB1A0 -> GOT 0x734C8 -> _ZNK15WriteDeviceData13GetBufferSizeEv
+0xB1B0 -> GOT 0x734D0 -> _ZN13PluginCommand9DoExecuteEP12SenserPacket
+0xB1C0 -> GOT 0x734D8 -> _ZN13PluginCommandD1Ev
+0xB1D0 -> GOT 0x734E0 -> pthread_create
+0xB1E0 -> GOT 0x734E8 -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv
+0xB1F0 -> GOT 0x734F0 -> _ZNSt10unique_ptrI10PacketDataSt14default_deleteIS0_EE5resetEPS0_
+0xB200 -> GOT 0x734F8 -> logrec
+0xB210 -> GOT 0x73500 -> _Z16tlog_set_apptypeh
+0xB220 -> GOT 0x73508 -> usleep
+0xB230 -> GOT 0x73510 -> _ZN10CoreModule17normal_mode_startER20InitiationDispatcherPFvvE
+0xB240 -> GOT 0x73518 -> _Z7xxjump2PhS_iS_PiPcmS_
+0xB250 -> GOT 0x73520 -> _Z23CleanupMassDataHandlersv
+0xB260 -> GOT 0x73528 -> _Z12SenserIfSendPhm
+0xB270 -> GOT 0x73530 -> memmove
+0xB280 -> GOT 0x73538 -> _ZNSt6vectorIhSaIhEEC1EmRKS0_
+0xB290 -> GOT 0x73540 -> time
+0xB2A0 -> GOT 0x73548 -> _ZdaPv
+0xB2B0 -> GOT 0x73550 -> _ZTV13PluginCommand
+0xB2C0 -> GOT 0x73558 -> _ZTVN10__cxxabiv120__si_class_type_infoE
+0xB2D0 -> GOT 0x73560 -> _ZN10PacketData11ResetBufferEPvmm
+0xB2E0 -> GOT 0x73568 -> __errno_location
+0xB2F0 -> GOT 0x73570 -> _Z6xxjumpPhS_
+0xB300 -> GOT 0x73578 -> sched_yield
+0xB310 -> GOT 0x73580 -> mkdir
+0xB320 -> GOT 0x73588 -> pthread_setcancelstate
+0xB330 -> GOT 0x73590 -> fopen
+0xB340 -> GOT 0x73598 -> _ZNSt6vectorI11HandlerSlotSaIS0_EED2Ev
+0xB350 -> GOT 0x735A0 -> _ZN8NoAction15DiscardRecvData6bufferE
+0xB360 -> GOT 0x735A8 -> _ZNSt6vectorI11HandlerSlotSaIS0_EED1Ev
+0xB370 -> GOT 0x735B0 -> _ZN8NoActionD2Ev
+0xB380 -> GOT 0x735B8 -> close
+0xB390 -> GOT 0x735C0 -> _ZZN9__gnu_cxx6__stoaIlicJiEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_EN11_Save_errnoD1Ev
+0xB3A0 -> GOT 0x735C8 -> _ZSt20__throw_out_of_rangePKc
+0xB3B0 -> GOT 0x735D0 -> _ZN4Blog5writeEP12LOGREC_PARAM
+0xB3C0 -> GOT 0x735D8 -> _Z14tlog_read_fileP9StraceLog
+0xB3D0 -> GOT 0x735E0 -> _ZN8NoAction15DiscardRecvDataC2Ev
+0xB3E0 -> GOT 0x735E8 -> _Z19SenserIfRegSenEndCBPv
+0xB3F0 -> GOT 0x735F0 -> _ZN15WriteDeviceDataD2Ev
+0xB400 -> GOT 0x735F8 -> RAND_bytes
+0xB410 -> GOT 0x73600 -> _Z19CreatePluginCommandPvtm
+0xB420 -> GOT 0x73608 -> pthread_cancel
+0xB430 -> GOT 0x73610 -> _ZTS13PluginCommand
+0xB440 -> GOT 0x73618 -> __bss_start__
+0xB450 -> GOT 0x73620 -> __xstat
+0xB460 -> GOT 0x73628 -> _ZTS8DeviceIo
+0xB470 -> GOT 0x73630 -> Backup_nread
+0xB480 -> GOT 0x73638 -> _ZNK8DeviceIo4pollEsi
+0xB490 -> GOT 0x73640 -> _ZN14ReadDeviceData9GetBufferEv
+0xB4A0 -> GOT 0x73648 -> write
+0xB4B0 -> GOT 0x73650 -> flock
+0xB4C0 -> GOT 0x73658 -> malloc
+0xB4D0 -> GOT 0x73660 -> _ZN3Usb4stopEPFv13__USBIF_EVENTP17usbif_event_paramiE
+0xB4E0 -> GOT 0x73668 -> _ZN3Usb22inactive_event_handlerE15__SENIF_EVENT_TPhmi
+0xB4F0 -> GOT 0x73670 -> abort
+0xB500 -> GOT 0x73678 -> _ZN19WorkerThreadManager12registHaspIdEi
+0xB510 -> GOT 0x73680 -> _ZN13DirectoryScanD1Ev
+0xB520 -> GOT 0x73688 -> _ZN13DirectoryScanD2Ev
+0xB530 -> GOT 0x73690 -> EVP_PKEY_CTX_free
+0xB540 -> GOT 0x73698 -> pthread_mutex_destroy
+0xB550 -> GOT 0x736A0 -> _ZNK15WriteDeviceData5GetIoEv
+0xB560 -> GOT 0x736A8 -> _Z7xxstep2PhS_S_PiS0_S_
+0xB570 -> GOT 0x736B0 -> _ZNK8NoAction15DiscardRecvData11GetCapacityEv
+0xB580 -> GOT 0x736B8 -> _ZTI3Usb
+0xB590 -> GOT 0x736C0 -> _ZTS8NoAction
+0xB5A0 -> GOT 0x736C8 -> __gxx_personality_v0
+0xB5B0 -> GOT 0x736D0 -> _ZN15WriteDeviceDataC1EPKcim
+0xB5C0 -> GOT 0x736D8 -> htoi
+0xB5D0 -> GOT 0x736E0 -> EVP_PKEY_verify_recover_init
+0xB5E0 -> GOT 0x736E8 -> _Z13SenserIfStartR20InitiationDispatcherPFvvE20usb_port_selection_t
+0xB5F0 -> GOT 0x736F0 -> __memcpy_chk
+0xB600 -> GOT 0x736F8 -> _ZN8NoAction15DiscardRecvDataD1Ev
+0xB610 -> GOT 0x73700 -> fgetc
+0xB620 -> GOT 0x73708 -> osal_reg_sync_msg_queue_cb
+0xB630 -> GOT 0x73710 -> _ZNSt6vectorIhSaIhEEC2EmRKS0_
+0xB640 -> GOT 0x73718 -> EVP_sha256
+0xB650 -> GOT 0x73720 -> StoreSenserMode
+0xB660 -> GOT 0x73728 -> pthread_testcancel
+0xB670 -> GOT 0x73730 -> _ZN15WriteDeviceDataC1EiPFiiEm
+0xB680 -> GOT 0x73738 -> _ZN29SubsystemCommunicationCommand16TransactionStartEPK12SenserPacketPKvS4_
+0xB690 -> GOT 0x73740 -> __end__
+0xB6A0 -> GOT 0x73748 -> _ZTI15DispatchCommand
+0xB6B0 -> GOT 0x73750 -> _ZN7CommandD0Ev
+0xB6C0 -> GOT 0x73758 -> usbif_initialize
+0xB6D0 -> GOT 0x73760 -> osal_snd_sync_msg
+0xB6E0 -> GOT 0x73768 -> _ZNK14ReadDeviceData5BeginEv
+0xB6F0 -> GOT 0x73770 -> pthread_self
+0xB700 -> GOT 0x73778 -> poll
+0xB710 -> GOT 0x73780 -> _ZTVN10__cxxabiv121__vmi_class_type_infoE
+0xB720 -> GOT 0x73788 -> _ITM_deregisterTMCloneTable
+0xB730 -> GOT 0x73790 -> fwrite
+0xB740 -> GOT 0x73798 -> EVP_MD_CTX_free
+0xB750 -> GOT 0x737A0 -> getpagesize
+0xB760 -> GOT 0x737A8 -> _Z18FirmwareUpdateFuncPK12SenserPacket
+0xB770 -> GOT 0x737B0 -> __cxa_guard_acquire
+0xB780 -> GOT 0x737B8 -> PEM_read_PUBKEY
+0xB790 -> GOT 0x737C0 -> _ZN4Json17CharReaderBuilderC1Ev
+0xB7A0 -> GOT 0x737C8 -> pthread_attr_setscope
+0xB7B0 -> GOT 0x737D0 -> _Z10ParseCheckPK12SenserPacket
+0xB7C0 -> GOT 0x737D8 -> strnlen
+0xB7D0 -> GOT 0x737E0 -> __printf_chk
+0xB7E0 -> GOT 0x737E8 -> lseek
+0xB7F0 -> GOT 0x737F0 -> fcntl
+0xB800 -> GOT 0x737F8 -> __gmon_start__
+0xB810 -> GOT 0x73800 -> __cxa_pure_virtual
+0xB820 -> GOT 0x73808 -> _Z9SerializePFiPhmEPvm
+0xB830 -> GOT 0x73810 -> _Z17tlog_set_userinfoPh
+0xB840 -> GOT 0x73818 -> _ITM_registerTMCloneTable
+0xB850 -> GOT 0x73820 -> osal_sig_sem
+0xB860 -> GOT 0x73828 -> _ZN3Usb12handle_inputER20InitiationDispatcher
+0xB870 -> GOT 0x73830 -> _ZNK10MemoryData9IsHealthyEv
+0xB880 -> GOT 0x73838 -> EVP_DigestUpdate
+0xB890 -> GOT 0x73840 -> fmemopen
+0xB8A0 -> GOT 0x73848 -> _Z7xxkick2PhS_S_Pm
+0xB8B0 -> GOT 0x73850 -> pthread_mutex_trylock
+0xB8C0 -> GOT 0x73858 -> rmdir
+0xB8D0 -> GOT 0x73860 -> _ZNSt8_Rb_treeIiSt4pairIKiP14IoEventHandlerESt10_Select1stIS4_ESt4lessIiESaIS4_EE24_M_get_insert_unique_posERS1_
+0xB8E0 -> GOT 0x73870 -> _ZNK8NoAction15DiscardRecvData7GetSizeEv
+0xB8F0 -> GOT 0x73878 -> _Z15tlog_write_fileP9StraceLog
+0xB900 -> GOT 0x73880 -> _ZN8DeviceIo12MappedMemory15getMappedMemoryEv
 
-SEN_SSL_GenerateRandomData VA=0x17F48
-File offset: 0x17F48
-HEX: 1f 00 00 f1 24 18 40 fa 20 01 00 54 fd 7b bf a9 fd 03 00 91 49 cd ff 97 1f 00 00 71 fd 7b c1 a8 00 00 b0 52 00 d0 9f 1a c0 03 5f d6 40 00 80 52 00 00 b0 72 c0 03 5f d6 fd 7b b2 a9 fd 03 00 91 f3 53 01 a9 d4 02 00 f0 f7 63 03 a9 f8 03 01 aa 1f 03 00 f1 81 2e 47 f9 f9 6b 04 a9 f9 03 02 aa
-ASCII: ....$.@. ..T.{......I......q.{.....R......_.@..R...r.._..{.......S.......c............G..k......
+[7] INTERESTING STRINGS
+------------------------------------------------------------
+OFFSET=0x46BB: adjCodeLevel
+OFFSET=0x46D6: terminal_change_function_is_disabled
+OFFSET=0x477B: _ZN19WorkerThreadManager12registHaspIdEi
+OFFSET=0x47A4: Regist_HaspId
+OFFSET=0x49A4: _ZN19WorkerThreadManager20start_authenticationEPFvvE
+OFFSET=0x4BAC: _ZN3Usb16no_event_handlerE13__USBIF_EVENTP17usbif_event_parami
+OFFSET=0x4C83: _ZN3Usb14start_callbackE13__USBIF_EVENTP17usbif_event_parami
+OFFSET=0x4CC0: _ZN3Usb4stopEPFv13__USBIF_EVENTP17usbif_event_paramiE
+OFFSET=0x4D50: _ZN3Usb24connection_event_handlerE13__USBIF_EVENTP17usbif_event_parami
+OFFSET=0x4D97: _ZN3Usb13stop_callbackE13__USBIF_EVENTP17usbif_event_parami
+OFFSET=0x4DD3: _ZN3Usb19synch_stop_callbackE13__USBIF_EVENTP17usbif_event_parami
+OFFSET=0x4E15: _ZN3Usb20active_event_handlerE15__SENIF_EVENT_TPhmi
+OFFSET=0x4E49: _ZN3Usb22inactive_event_handlerE15__SENIF_EVENT_TPhmi
+OFFSET=0x4E7F: _ZN3Usb24onCompleteAuthenticationEv
+OFFSET=0x4F28: _ZN3Usb20senif_event_handlersE
+OFFSET=0x4F47: senif_init
+OFFSET=0x4F52: _ZN3Usb20usbif_event_handlersE
+OFFSET=0x4F71: usbif_initialize
+OFFSET=0x4F82: senif_destroy
+OFFSET=0x4F90: usbif_destroy
+OFFSET=0x620C: _ZN8DeviceIo12MappedMemoryC1ERKS_lmii
+OFFSET=0x6232: _ZN8DeviceIo12MappedMemoryD1Ev
+OFFSET=0x678C: ptbl_senif
+OFFSET=0x6797: usb_senif_pub
+OFFSET=0x6CF0: _ZN8DeviceIo12MappedMemoryC2ERKS_lmii
+OFFSET=0x6D16: _ZN8DeviceIo12MappedMemoryD2Ev
+OFFSET=0x6D35: _ZN8DeviceIo12MappedMemory15getMappedMemoryEv
+OFFSET=0x6F08: SEN_SSL_DecryptData_Using_RSA_PublicKey
+OFFSET=0x6F3B: EVP_sha256
+OFFSET=0x6FEF: EVP_PKEY_CTX_set_rsa_padding
+OFFSET=0x185AD: NIN_THREAD_END-%d
+OFFSET=0x185D1: NIN_THREAD_START-%d
+OFFSET=0x185E5: NIN_THREAD_HOP
+OFFSET=0x185F4: NIN_THREAD_HOP_ERR-%d
+OFFSET=0x1860A: NIN_THREAD_STEP
+OFFSET=0x1861A: NIN_THREAD_STEP_ERR-%d
+OFFSET=0x18631: NIN_THREAD_JUMP
+OFFSET=0x18641: NIN_THREAD_JUMP_ERR-%d
+OFFSET=0x18658: NIN_THREAD_KICK
+OFFSET=0x18668: NIN_THREAD_KICK_ERR_STATUS
+OFFSET=0x18683: NIN_THREAD_KICK_NO_ERROR
+OFFSET=0x1869C: NIN_THREAD_KICK_ERR-%d
+OFFSET=0x186B3: NIN_THREAD_ERR_UNKNOWN_CMD
+OFFSET=0x186EB: NIN_END-%d
+OFFSET=0x18714: /usr/share/data/key_C_public.json
+OFFSET=0x18814: /usr/share/data/key_B_public.json
+OFFSET=0x18914: /usr/share/data/key_A_public.json
+OFFSET=0x18A40: senif object is NULL
+OFFSET=0x18BAD: SENIF Event: invalid id
+OFFSET=0x18BD9: USB Event: COMPLETE_AUTHENTICATION
+OFFSET=0x18C13: senif init failed!
+OFFSET=0x18C26: usbif init failed!
+OFFSET=0x18C55: usbif open failed!
+OFFSET=0x195D3: Failed to MappedMemory.
+OFFSET=0x25D60: S_POWERSAVE_OFF
+OFFSET=0x2C7AF: @JET_RADIO_LAW
+OFFSET=0x2C7F7: @JET_VELOCIMETRY_START
+OFFSET=0x2C83F: @JET_VELOCIMETRY_STOP
+OFFSET=0x2C887: @JET_VELOCIMETRY_RESULT
+OFFSET=0x2C8CF: @JET_VELOCIMETRY_AUTO_TEST
+OFFSET=0x2C917: @JET_VELOCIMETRY_AUTO_RESULT
+OFFSET=0x2C95F: @JET_AUTHENTICATION
+OFFSET=0x2C9A7: @JET_SCSI_START_STOP
+OFFSET=0x2C9EE:  @JET_GET_TXGAIN
+OFFSET=0x2CA36: !@JET_GET_OWNUID
+OFFSET=0x2CA7E: "@JET_GET_RSSI
+OFFSET=0x2CAC6: #@JET_GET_OBEX_TRANSRATE
+OFFSET=0x2CB0F: HUSB_JET_JET_JET_ADJ_SCENARIO
+OFFSET=0x2DF96: 0@MPR_CMD_JET_TEST_START
+OFFSET=0x2DFDE: 1@MPR_CMD_JET_TEST_STOP
+OFFSET=0x2E026: 2@MPR_CMD_JET_TEST_RESULT
+OFFSET=0x2E06E: 3@MPR_CMD_JET_AUTO_TEST
+OFFSET=0x2E0B6: 4@MPR_CMD_JET_AUTO_TEST_RESULT
+OFFSET=0x3B5F8: Failed to dmm allocate memory.
+OFFSET=0x47DE4: S_POWERSAVE_OFF
+OFFSET=0x4E833: @JET_RADIO_LAW
+OFFSET=0x4E87B: @JET_VELOCIMETRY_START
+OFFSET=0x4E8C3: @JET_VELOCIMETRY_STOP
+OFFSET=0x4E90B: @JET_VELOCIMETRY_RESULT
+OFFSET=0x4E953: @JET_VELOCIMETRY_AUTO_TEST
+OFFSET=0x4E99B: @JET_VELOCIMETRY_AUTO_RESULT
+OFFSET=0x4E9E3: @JET_AUTHENTICATION
+OFFSET=0x4EA2B: @JET_SCSI_START_STOP
+OFFSET=0x4EA72:  @JET_GET_TXGAIN
+OFFSET=0x4EABA: !@JET_GET_OWNUID
+OFFSET=0x4EB02: "@JET_GET_RSSI
+OFFSET=0x4EB4A: #@JET_GET_OBEX_TRANSRATE
+OFFSET=0x4EB93: HUSB_JET_JET_JET_ADJ_SCENARIO
+OFFSET=0x5001A: 0@MPR_CMD_JET_TEST_START
+OFFSET=0x50062: 1@MPR_CMD_JET_TEST_STOP
+OFFSET=0x500AA: 2@MPR_CMD_JET_TEST_RESULT
+OFFSET=0x500F2: 3@MPR_CMD_JET_AUTO_TEST
+OFFSET=0x5013A: 4@MPR_CMD_JET_AUTO_TEST_RESULT
 
-SEN_SSL_GenerateDigestData VA=0x17F80
-File offset: 0x17F80
-HEX: fd 7b b2 a9 fd 03 00 91 f3 53 01 a9 d4 02 00 f0 f7 63 03 a9 f8 03 01 aa 1f 03 00 f1 81 2e 47 f9 f9 6b 04 a9 f9 03 02 aa 22 00 40 f9 e2 6f 00 f9 02 00 80 d2 f5 5b 02 a9 00 18 41 7a ff ff 05 a9 ff ff 06 a9 ff ff 07 a9 ff ff 08 a9 40 01 00 54 40 00 80 52 00 00 b0 72 94 2e 47 f9 e1 6f 40 f9
-ASCII: .{.......S.......c............G..k......".@..o.......[....Az................@..T@..R...r..G..o@.
+[8] KNOWN CRYPTO API IMPORTS
+------------------------------------------------------------
+EVP_DigestFinal_ex
+EVP_DigestInit_ex
+EVP_DigestUpdate
+EVP_PKEY_CTX_free
+EVP_PKEY_CTX_new
+EVP_PKEY_CTX_set_rsa_padding
+EVP_PKEY_free
+EVP_PKEY_verify_recover
+EVP_PKEY_verify_recover_init
+EVP_sha256
+PEM_read_PUBKEY
+RAND_bytes
+SEN_SSL_GenerateDigestData
 
-SEN_SSL_DecryptData_Using_RSA_PublicKey VA=0x18100
-File offset: 0x18100
-HEX: fd 7b b7 a9 e8 03 00 2a e0 03 01 aa fd 03 00 91 f3 53 01 a9 f3 03 04 aa c4 02 00 d0 e1 03 02 aa f5 5b 02 a9 f5 03 03 aa 82 2c 47 f9 f7 63 03 a9 f6 03 05 aa f9 6b 04 a9 f8 03 06 aa fb 73 05 a9 7b 3e 00 91 43 00 40 f9 a3 47 00 f9 03 00 80 d2 ff 43 00 d1 63 bf 70 92 62 ef 7c 92 e3 63 23 cb
-ASCII: .{.....*.........S...............[.......,G..c.......k.......s..{>..C.@..G.......C..c.p.b.|..c#.
+[9] KNOWN FUNCTION ADDRESS CHECK
+------------------------------------------------------------
+NinThread: VA=0xC838, SIZE=0xB74, FILE OFFSET=0xC838
+_Z7xxkick2PhS_S_Pm: VA=0x178DC, SIZE=0x88, FILE OFFSET=0x178DC
+_Z6xxhop2PhPcmP8pubKeyIdmhS_Pa: VA=0x17964, SIZE=0x1D4, FILE OFFSET=0x17964
+_Z7xxstep2PhS_S_PiS0_S_: VA=0x17B38, SIZE=0x1B4, FILE OFFSET=0x17B38
+_Z7xxjump2PhS_iS_PiPcmS_: VA=0x17CEC, SIZE=0x25C, FILE OFFSET=0x17CEC
+SEN_SSL_GenerateRandomData: VA=0x17F48, SIZE=0x38, FILE OFFSET=0x17F48
+SEN_SSL_GenerateDigestData: VA=0x17F80, SIZE=0x180, FILE OFFSET=0x17F80
+SEN_SSL_DecryptData_Using_RSA_PublicKey: VA=0x18100, SIZE=0x2DC, FILE OFFSET=0x18100
 
-SenserTeam string VA=0x5D794
-File offset: 0x5D794
-HEX: 53 65 6e 73 65 72 54 65 61 6d 20 4d 72 2e 43 68 69 62 61 20 4d 72 2e 53 61 64 61 6d 6f 72 69 20 4d 72 2e 59 61 72 69 6d 69 7a 75 20 4d 69 73 73 2e 53 61 67 61 6e 65 20 4d 72 2e 46 75 6b 75 6d 6f 74 6f 20 4d 72 2e 54 61 6b 61 67 69 00 25 58 20 00 e6 06 ab c6 5e 0d 92 c1 17 1a 3a bb 07 e2
-ASCII: SenserTeam Mr.Chiba Mr.Sadamori Mr.Yarimizu Miss.Sagane Mr.Fukumoto Mr.Takagi.%X .....^.....:...
+[10] AARCH64 DISASSEMBLY
+------------------------------------------------------------
 
-Format string %X VA=0x5D7E2
-File offset: 0x5D7E2
-HEX: 25 58 20 00 e6 06 ab c6 5e 0d 92 c1 17 1a 3a bb 07 e2 05 15 0a ef a3 70 24 f8 48 93 b9 e7 f4 58 e7 17 74 58 23 d4 5f e0 3f f6 d6 79 bb fa 00 ed 0c b5 21 d6 ff b3 70 c6 d0 c1 dd 93 27 22 63 08 33 0c 88 a5 dc a5 a3 0f 89 58 82 d4 23 10 33 c8 00 59 93 bd b9 a1 e4 eb 58 c8 bb af 69 1e 08 f0
-ASCII: %X .....^.....:........p$.H....X..tX#._.?..y......!...p.....'"c.3........X..#.3..Y......X...i...
+--- SEN_SSL_GenerateRandomData VA=0x17F48 SIZE=0x38 ---
+0x00017F48: cmp       x0, #0
+0x00017F4C: ccmp      x1, #0, #4, ne
+0x00017F50: b.eq      #0x17f74
+0x00017F54: stp       x29, x30, [sp, #-0x10]!
+0x00017F58: mov       x29, sp
+0x00017F5C: bl        #0xb480
+0x00017F60: cmp       w0, #0
+0x00017F64: ldp       x29, x30, [sp], #0x10
+0x00017F68: mov       w0, #-0xffffffff80000000
+0x00017F6C: csel      w0, w0, wzr, le
+0x00017F70: ret       
+0x00017F74: mov       w0, #2
+0x00017F78: movk      w0, #0x8000, lsl #16
+0x00017F7C: ret       
 
-Binary data VA=0x5D7E6
-File offset: 0x5D7E6
-HEX: e6 06 ab c6 5e 0d 92 c1 17 1a 3a bb 07 e2 05 15 0a ef a3 70 24 f8 48 93 b9 e7 f4 58 e7 17 74 58 23 d4 5f e0 3f f6 d6 79 bb fa 00 ed 0c b5 21 d6 ff b3 70 c6 d0 c1 dd 93 27 22 63 08 33 0c 88 a5 dc a5 a3 0f 89 58 82 d4 23 10 33 c8 00 59 93 bd b9 a1 e4 eb 58 c8 bb af 69 1e 08 f0 cf a3 ed 17
-ASCII: ....^.....:........p$.H....X..tX#._.?..y......!...p.....'"c.3........X..#.3..Y......X...i.......
+--- SEN_SSL_DecryptData_Using_RSA_PublicKey VA=0x18100 SIZE=0x2DC ---
+0x00018100: stp       x29, x30, [sp, #-0x90]!
+0x00018104: mov       w8, w0
+0x00018108: mov       x0, x1
+0x0001810C: mov       x29, sp
+0x00018110: stp       x19, x20, [sp, #0x10]
+0x00018114: mov       x19, x4
+0x00018118: adrp      x4, #0x72000
+0x0001811C: mov       x1, x2
+0x00018120: stp       x21, x22, [sp, #0x20]
+0x00018124: mov       x21, x3
+0x00018128: ldr       x2, [x4, #0xe58]
+0x0001812C: stp       x23, x24, [sp, #0x30]
+0x00018130: mov       x22, x5
+0x00018134: stp       x25, x26, [sp, #0x40]
+0x00018138: mov       x24, x6
+0x0001813C: stp       x27, x28, [sp, #0x50]
+0x00018140: add       x27, x19, #0xf
+0x00018144: ldr       x3, [x2]
+0x00018148: str       x3, [x29, #0x88]
+0x0001814C: mov       x3, #0
+0x00018150: sub       sp, sp, #0x10
+0x00018154: and       x3, x27, #0xffffffffffff0000
+0x00018158: and       x2, x27, #0xfffffffffffffff0
+0x0001815C: sub       x3, sp, x3
+0x00018160: stp       x4, x7, [x29, #0x70]
+0x00018164: cmp       sp, x3
+0x00018168: b.eq      #0x18178
+0x0001816C: sub       sp, sp, #0x10, lsl #12
+0x00018170: str       xzr, [sp, #0x400]
+0x00018174: b         #0x18164
+0x00018178: and       x2, x2, #0xffff
+0x0001817C: sub       sp, sp, x2
+0x00018180: cmp       x2, #0x400
+0x00018184: str       xzr, [sp]
+0x00018188: b.lo      #0x18190
+0x0001818C: str       xzr, [sp, #0x400]
+0x00018190: add       x26, sp, #0x10
+0x00018194: add       x2, sp, #0x11
+0x00018198: strb      wzr, [sp, #0x10]
+0x0001819C: add       x2, x2, #1
+0x000181A0: sub       x3, x19, x2
+0x000181A4: cmn       x26, x3
+0x000181A8: b.mi      #0x181b4
+0x000181AC: sturb     wzr, [x2, #-1]
+0x000181B0: b         #0x1819c
+0x000181B4: cmp       x0, #0
+0x000181B8: ccmp      w8, #1, #0, ne
+0x000181BC: b.eq      #0x181cc
+0x000181C0: mov       w19, #2
+0x000181C4: movk      w19, #0x8000, lsl #16
+0x000181C8: b         #0x18344
+0x000181CC: cmp       x1, #0
+0x000181D0: ccmp      x21, #0, #4, ne
+0x000181D4: b.eq      #0x181c0
+0x000181D8: cmp       x19, #0
+0x000181DC: ccmp      x22, #0, #4, ne
+0x000181E0: b.eq      #0x181c0
+0x000181E4: cbz       x24, #0x181c0
+0x000181E8: adrp      x2, #0x18000
+0x000181EC: add       x2, x2, #0x5bf
+0x000181F0: bl        #0xb8e0
+0x000181F4: mov       x25, x0
+0x000181F8: cbz       x0, #0x183b0
+0x000181FC: mov       x3, #0
+0x00018200: mov       x2, #0
+0x00018204: mov       x1, #0
+0x00018208: bl        #0xb7d0
+0x0001820C: mov       x20, x0
+0x00018210: cbz       x0, #0x183a4
+0x00018214: and       x0, x27, #0xfffffffffffffff0
+0x00018218: and       x27, x27, #0xffffffffffff0000
+0x0001821C: mov       x28, sp
+0x00018220: sub       x27, sp, x27
+0x00018224: cmp       sp, x27
+0x00018228: b.eq      #0x18238
+0x0001822C: sub       sp, sp, #0x10, lsl #12
+0x00018230: str       xzr, [sp, #0x400]
+0x00018234: b         #0x18224
+0x00018238: and       x0, x0, #0xffff
+0x0001823C: sub       sp, sp, x0
+0x00018240: cmp       x0, #0x400
+0x00018244: str       xzr, [sp]
+0x00018248: b.lo      #0x18250
+0x0001824C: str       xzr, [sp, #0x400]
+0x00018250: add       x27, sp, #0x10
+0x00018254: add       x0, sp, #0x11
+0x00018258: strb      wzr, [sp, #0x10]
+0x0001825C: add       x0, x0, #1
+0x00018260: sub       x1, x19, x0
+0x00018264: cmn       x27, x1
+0x00018268: b.mi      #0x18274
+0x0001826C: sturb     wzr, [x0, #-1]
+0x00018270: b         #0x1825c
+0x00018274: mov       x0, x20
+0x00018278: mov       x1, #0
+0x0001827C: str       xzr, [x29, #0x80]
+0x00018280: bl        #0xac00
+0x00018284: mov       x23, x0
+0x00018288: cbz       x0, #0x182b4
+0x0001828C: bl        #0xb630
+0x00018290: cmp       w0, #0
+0x00018294: b.le      #0x182ac
+0x00018298: mov       x0, x23
+0x0001829C: mov       w1, #1
+0x000182A0: bl        #0xb230
+0x000182A4: cmp       w0, #0
+0x000182A8: b.gt      #0x182c0
+0x000182AC: mov       x0, x23
+0x000182B0: bl        #0xb5e0
+0x000182B4: mov       x21, #0
+0x000182B8: mov       w19, #-0x7ffffffd
+0x000182BC: b         #0x18308
+0x000182C0: add       x2, x29, #0x80
+0x000182C4: mov       x4, x19
+0x000182C8: mov       x3, x21
+0x000182CC: mov       x0, x23
+0x000182D0: mov       x1, #0
+0x000182D4: str       x2, [x29, #0x68]
+0x000182D8: bl        #0xaa60
+0x000182DC: cmp       w0, #0
+0x000182E0: ldr       x2, [x29, #0x68]
+0x000182E4: b.le      #0x182ac
+0x000182E8: ldr       x0, [x29, #0x80]
+0x000182EC: cmp       x19, x0
+0x000182F0: b.hs      #0x18364
+0x000182F4: mov       w19, #4
+0x000182F8: mov       x21, #0
+0x000182FC: movk      w19, #0x8000, lsl #16
+0x00018300: mov       x0, x23
+0x00018304: bl        #0xb5e0
+0x00018308: mov       x0, x20
+0x0001830C: mov       sp, x28
+0x00018310: bl        #0xad90
+0x00018314: mov       x0, x25
+0x00018318: bl        #0xab30
+0x0001831C: cbnz      w19, #0x18344
+0x00018320: cmp       x24, x21
+0x00018324: b.lo      #0x181c0
+0x00018328: ldr       x0, [x29, #0x78]
+0x0001832C: cbz       x0, #0x18334
+0x00018330: str       x21, [x0]
+0x00018334: mov       x2, x21
+0x00018338: mov       x1, x26
+0x0001833C: mov       x0, x22
+0x00018340: bl        #0xa8b0
+0x00018344: ldr       x0, [x29, #0x70]
+0x00018348: ldr       x0, [x0, #0xe58]
+0x0001834C: ldr       x1, [x29, #0x88]
+0x00018350: ldr       x2, [x0]
+0x00018354: subs      x1, x1, x2
+0x00018358: mov       x2, #0
+0x0001835C: b.eq      #0x183b8
+0x00018360: bl        #0xaa20
+0x00018364: mov       x4, x19
+0x00018368: mov       x3, x21
+0x0001836C: mov       x1, x27
+0x00018370: mov       x0, x23
+0x00018374: bl        #0xaa60
+0x00018378: cmp       w0, #0
+0x0001837C: mov       x0, x23
+0x00018380: b.le      #0x182b0
+0x00018384: bl        #0xb5e0
+0x00018388: mov       w19, #0
+0x0001838C: ldr       x21, [x29, #0x80]
+0x00018390: mov       x1, x27
+0x00018394: mov       x0, x26
+0x00018398: mov       x2, x21
+0x0001839C: bl        #0xa8b0
+0x000183A0: b         #0x18308
+0x000183A4: mov       x21, #0
+0x000183A8: mov       w19, #-0x7ffffffd
+0x000183AC: b         #0x18314
+0x000183B0: mov       w19, #4
+0x000183B4: b         #0x181c4
+0x000183B8: mov       sp, x29
+0x000183BC: mov       w0, w19
+0x000183C0: ldp       x19, x20, [sp, #0x10]
+0x000183C4: ldp       x21, x22, [sp, #0x20]
+0x000183C8: ldp       x23, x24, [sp, #0x30]
+0x000183CC: ldp       x25, x26, [sp, #0x40]
+0x000183D0: ldp       x27, x28, [sp, #0x50]
+0x000183D4: ldp       x29, x30, [sp], #0x90
+0x000183D8: ret       
 
-[6] RAW BYTE REFERENCES
+--- _Z7xxstep2PhS_S_PiS0_S_ VA=0x17B38 SIZE=0x1B4 ---
+0x00017B38: stp       x29, x30, [sp, #-0xc0]!
+0x00017B3C: mov       x29, sp
+0x00017B40: stp       x21, x22, [sp, #0x20]
+0x00017B44: adrp      x22, #0x72000
+0x00017B48: stp       x19, x20, [sp, #0x10]
+0x00017B4C: mov       x19, x0
+0x00017B50: mov       x20, x1
+0x00017B54: ldr       x0, [x22, #0xe58]
+0x00017B58: stp       x23, x24, [sp, #0x30]
+0x00017B5C: cmp       x19, #0
+0x00017B60: ldr       x1, [x0]
+0x00017B64: str       x1, [sp, #0xb8]
+0x00017B68: mov       x1, #0
+0x00017B6C: stp       x25, x26, [sp, #0x40]
+0x00017B70: ccmp      x20, #0, #4, ne
+0x00017B74: b.eq      #0x17ccc
+0x00017B78: cmp       x2, #0
+0x00017B7C: mov       x21, x2
+0x00017B80: mov       x23, x3
+0x00017B84: ccmp      x3, #0, #4, ne
+0x00017B88: b.eq      #0x17ccc
+0x00017B8C: cmp       x4, #0
+0x00017B90: mov       x25, x4
+0x00017B94: mov       x24, x5
+0x00017B98: ccmp      x5, #0, #4, ne
+0x00017B9C: b.eq      #0x17ccc
+0x00017BA0: mov       x2, #0x204
+0x00017BA4: mov       x0, x21
+0x00017BA8: bl        #0xac30
+0x00017BAC: str       wzr, [x23]
+0x00017BB0: str       wzr, [x25]
+0x00017BB4: mov       x2, #0x204
+0x00017BB8: mov       w1, #0
+0x00017BBC: mov       x0, x24
+0x00017BC0: add       x26, sp, #0x56
+0x00017BC4: bl        #0xac30
+0x00017BC8: mov       x0, x26
+0x00017BCC: mov       x1, x20
+0x00017BD0: strh      wzr, [sp, #0x56]
+0x00017BD4: bl        #0xb050
+0x00017BD8: ldrh      w0, [sp, #0x56]
+0x00017BDC: cmp       w0, #9
+0x00017BE0: b.eq      #0x17c10
+0x00017BE4: mov       w0, #0
+0x00017BE8: mov       x1, x21
+0x00017BEC: bl        #0x174c8
+0x00017BF0: mov       w0, #-1
+0x00017BF4: ldr       x22, [x22, #0xe58]
+0x00017BF8: ldr       x1, [sp, #0xb8]
+0x00017BFC: ldr       x2, [x22]
+0x00017C00: subs      x1, x1, x2
+0x00017C04: mov       x2, #0
+0x00017C08: b.eq      #0x17cd4
+0x00017C0C: bl        #0xaa20
+0x00017C10: mov       x0, x26
+0x00017C14: mov       x1, x19
+0x00017C18: bl        #0xb050
+0x00017C1C: ldrh      w0, [sp, #0x56]
+0x00017C20: cmp       w0, #0xa
+0x00017C24: b.ne      #0x17be4
+0x00017C28: ldur      w0, [x19, #6]
+0x00017C2C: str       w0, [x25]
+0x00017C30: stp       xzr, xzr, [sp, #0x78]
+0x00017C34: ldrb      w0, [x19, #4]
+0x00017C38: stp       xzr, xzr, [sp, #0x88]
+0x00017C3C: cmp       w0, #4
+0x00017C40: stp       xzr, xzr, [sp, #0x98]
+0x00017C44: stp       xzr, xzr, [sp, #0xa8]
+0x00017C48: b.ls      #0x17be4
+0x00017C4C: and       x0, x0, #0xff
+0x00017C50: add       x20, x20, #0x19
+0x00017C54: add       x0, x0, #4
+0x00017C58: add       x1, sp, #0x78
+0x00017C5C: add       x19, x19, x0
+0x00017C60: mov       x5, #0
+0x00017C64: mov       x4, #0x20
+0x00017C68: mov       w0, #1
+0x00017C6C: ldp       x2, x3, [x19]
+0x00017C70: stp       x2, x3, [sp, #0x78]
+0x00017C74: ldp       x2, x3, [x19, #0x10]
+0x00017C78: stp       x2, x3, [sp, #0x88]
+0x00017C7C: add       x19, sp, #0x58
+0x00017C80: ldp       x2, x3, [x20]
+0x00017C84: stp       x2, x3, [sp, #0x98]
+0x00017C88: ldp       x2, x3, [x20, #0x10]
+0x00017C8C: stp       x2, x3, [x1, #0x30]
+0x00017C90: mov       x3, x19
+0x00017C94: mov       x2, #0x40
+0x00017C98: bl        #0xb830
+0x00017C9C: mov       x0, #0
+0x00017CA0: ldrb      w1, [x19, x0]
+0x00017CA4: strb      w1, [x24, x0]
+0x00017CA8: add       x0, x0, #1
+0x00017CAC: cmp       x0, #0x20
+0x00017CB0: b.ne      #0x17ca0
+0x00017CB4: str       wzr, [x23]
+0x00017CB8: mov       w0, #0
+0x00017CBC: mov       x1, x21
+0x00017CC0: bl        #0x174c8
+0x00017CC4: mov       w0, #0
+0x00017CC8: b         #0x17bf4
+0x00017CCC: mov       w0, #-7
+0x00017CD0: b         #0x17bf4
+0x00017CD4: ldp       x19, x20, [sp, #0x10]
+0x00017CD8: ldp       x21, x22, [sp, #0x20]
+0x00017CDC: ldp       x23, x24, [sp, #0x30]
+0x00017CE0: ldp       x25, x26, [sp, #0x40]
+0x00017CE4: ldp       x29, x30, [sp], #0xc0
+0x00017CE8: ret       
 
-Target: SenserTeam string 0x5D794
-  No direct byte reference
+--- _Z7xxjump2PhS_iS_PiPcmS_ VA=0x17CEC SIZE=0x25C ---
+0x00017CEC: stp       x29, x30, [sp, #-0xa0]!
+0x00017CF0: mov       x29, sp
+0x00017CF4: stp       x21, x22, [sp, #0x20]
+0x00017CF8: adrp      x22, #0x72000
+0x00017CFC: str       x27, [sp, #0x50]
+0x00017D00: mov       x27, x0
+0x00017D04: ldr       x0, [x22, #0xe58]
+0x00017D08: stp       x19, x20, [sp, #0x10]
+0x00017D0C: cmp       x27, #0
+0x00017D10: stp       x23, x24, [sp, #0x30]
+0x00017D14: mov       x23, x1
+0x00017D18: ccmp      x23, #0, #4, ne
+0x00017D1C: stp       x25, x26, [sp, #0x40]
+0x00017D20: sub       sp, sp, #0x10
+0x00017D24: ldr       x1, [x0]
+0x00017D28: str       x1, [x29, #0x98]
+0x00017D2C: mov       x1, #0
+0x00017D30: b.eq      #0x17f1c
+0x00017D34: cmp       w2, #0
+0x00017D38: mov       w19, w2
+0x00017D3C: mov       x26, x3
+0x00017D40: ccmp      x3, #0, #4, gt
+0x00017D44: b.eq      #0x17f1c
+0x00017D48: cmp       x4, #0
+0x00017D4C: mov       x21, x4
+0x00017D50: mov       x24, x5
+0x00017D54: ccmp      x5, #0, #4, ne
+0x00017D58: b.eq      #0x17f1c
+0x00017D5C: cmp       x6, #0
+0x00017D60: mov       x25, x6
+0x00017D64: mov       x20, x7
+0x00017D68: ccmp      x7, #0, #4, ne
+0x00017D6C: b.eq      #0x17f1c
+0x00017D70: mov       x2, #0x204
+0x00017D74: mov       x0, x7
+0x00017D78: bl        #0xac30
+0x00017D7C: strh      wzr, [x29, #0x6e]
+0x00017D80: add       x0, x29, #0x6e
+0x00017D84: mov       x1, x27
+0x00017D88: bl        #0xb050
+0x00017D8C: ldrh      w0, [x29, #0x6e]
+0x00017D90: cmp       w0, #0xc
+0x00017D94: b.eq      #0x17dc0
+0x00017D98: mov       w19, #-1
+0x00017D9C: mov       x0, x20
+0x00017DA0: bl        #0x17498
+0x00017DA4: ldr       x22, [x22, #0xe58]
+0x00017DA8: ldr       x0, [x29, #0x98]
+0x00017DAC: ldr       x1, [x22]
+0x00017DB0: subs      x0, x0, x1
+0x00017DB4: mov       x1, #0
+0x00017DB8: b.eq      #0x17f24
+0x00017DBC: bl        #0xaa20
+0x00017DC0: ldr       w0, [x21]
+0x00017DC4: sub       w19, w19, w0
+0x00017DC8: cmp       w19, #0x200
+0x00017DCC: b.le      #0x17dfc
+0x00017DD0: add       x1, x27, #4
+0x00017DD4: add       x0, x26, w0, sxtw
+0x00017DD8: mov       x2, #0x200
+0x00017DDC: bl        #0xa8b0
+0x00017DE0: ldr       w0, [x21]
+0x00017DE4: mov       x1, x20
+0x00017DE8: mov       w19, #2
+0x00017DEC: add       w0, w0, #0x200
+0x00017DF0: str       w0, [x21]
+0x00017DF4: bl        #0x174c8
+0x00017DF8: b         #0x17da4
+0x00017DFC: cmp       w19, #0
+0x00017E00: b.le      #0x17d98
+0x00017E04: sxtw      x2, w19
+0x00017E08: add       x1, x27, #4
+0x00017E0C: add       x0, x26, w0, sxtw
+0x00017E10: bl        #0xa8b0
+0x00017E14: ldr       w6, [x21]
+0x00017E18: stp       xzr, xzr, [x29, #0x78]
+0x00017E1C: add       w19, w19, w6
+0x00017E20: str       w19, [x21]
+0x00017E24: sxtw      x6, w19
+0x00017E28: mov       x19, sp
+0x00017E2C: add       x0, x6, #0xf
+0x00017E30: stp       xzr, xzr, [x29, #0x88]
+0x00017E34: and       x1, x0, #0xfffffffffffffff0
+0x00017E38: and       x0, x0, #0xffffffffffff0000
+0x00017E3C: sub       x0, sp, x0
+0x00017E40: cmp       sp, x0
+0x00017E44: b.eq      #0x17e54
+0x00017E48: sub       sp, sp, #0x10, lsl #12
+0x00017E4C: str       xzr, [sp, #0x400]
+0x00017E50: b         #0x17e40
+0x00017E54: and       x0, x1, #0xffff
+0x00017E58: sub       sp, sp, x0
+0x00017E5C: cmp       x0, #0x400
+0x00017E60: str       xzr, [sp]
+0x00017E64: b.lo      #0x17e6c
+0x00017E68: str       xzr, [sp, #0x400]
+0x00017E6C: add       x21, sp, #0x10
+0x00017E70: add       x0, sp, #0x11
+0x00017E74: strb      wzr, [sp, #0x10]
+0x00017E78: add       x0, x0, #1
+0x00017E7C: sub       x1, x6, x0
+0x00017E80: cmn       x21, x1
+0x00017E84: b.mi      #0x17e90
+0x00017E88: sturb     wzr, [x0, #-1]
+0x00017E8C: b         #0x17e78
+0x00017E90: add       x7, x29, #0x70
+0x00017E94: mov       x5, x21
+0x00017E98: mov       x4, x6
+0x00017E9C: mov       x3, x26
+0x00017EA0: mov       x2, x25
+0x00017EA4: mov       x1, x24
+0x00017EA8: mov       w0, #1
+0x00017EAC: str       xzr, [x29, #0x70]
+0x00017EB0: bl        #0xb080
+0x00017EB4: cbnz      w0, #0x17ee4
+0x00017EB8: ldr       x2, [x29, #0x70]
+0x00017EBC: cmp       x2, #0x20
+0x00017EC0: b.hi      #0x17ee4
+0x00017EC4: add       x1, x29, #0x78
+0x00017EC8: mov       x0, #0
+0x00017ECC: cmp       x2, x0
+0x00017ED0: b.eq      #0x17ef8
+0x00017ED4: ldrb      w3, [x21, x0]
+0x00017ED8: strb      w3, [x1, x0]
+0x00017EDC: add       x0, x0, #1
+0x00017EE0: b         #0x17ecc
+0x00017EE4: mov       sp, x19
+0x00017EE8: mov       x0, x20
+0x00017EEC: mov       w19, #-2
+0x00017EF0: bl        #0x17498
+0x00017EF4: b         #0x17da4
+0x00017EF8: mov       x0, x23
+0x00017EFC: mov       x2, #0x20
+0x00017F00: mov       sp, x19
+0x00017F04: bl        #0xab80
+0x00017F08: mov       w19, w0
+0x00017F0C: cbnz      w0, #0x17ee8
+0x00017F10: mov       x0, x20
+0x00017F14: bl        #0x17498
+0x00017F18: b         #0x17da4
+0x00017F1C: mov       w19, #-7
+0x00017F20: b         #0x17da4
+0x00017F24: mov       sp, x29
+0x00017F28: mov       w0, w19
+0x00017F2C: ldp       x19, x20, [sp, #0x10]
+0x00017F30: ldp       x21, x22, [sp, #0x20]
+0x00017F34: ldp       x23, x24, [sp, #0x30]
+0x00017F38: ldp       x25, x26, [sp, #0x40]
+0x00017F3C: ldr       x27, [sp, #0x50]
+0x00017F40: ldp       x29, x30, [sp], #0xa0
+0x00017F44: ret       
 
-Target: Format string %X 0x5D7E2
-  No direct byte reference
+--- SEN_SSL_GenerateDigestData VA=0x17F80 SIZE=0x180 ---
+0x00017F80: stp       x29, x30, [sp, #-0xe0]!
+0x00017F84: mov       x29, sp
+0x00017F88: stp       x19, x20, [sp, #0x10]
+0x00017F8C: adrp      x20, #0x72000
+0x00017F90: stp       x23, x24, [sp, #0x30]
+0x00017F94: mov       x24, x1
+0x00017F98: cmp       x24, #0
+0x00017F9C: ldr       x1, [x20, #0xe58]
+0x00017FA0: stp       x25, x26, [sp, #0x40]
+0x00017FA4: mov       x25, x2
+0x00017FA8: ldr       x2, [x1]
+0x00017FAC: str       x2, [sp, #0xd8]
+0x00017FB0: mov       x2, #0
+0x00017FB4: stp       x21, x22, [sp, #0x20]
+0x00017FB8: ccmp      w0, #1, #0, ne
+0x00017FBC: stp       xzr, xzr, [sp, #0x58]
+0x00017FC0: stp       xzr, xzr, [sp, #0x68]
+0x00017FC4: stp       xzr, xzr, [sp, #0x78]
+0x00017FC8: stp       xzr, xzr, [sp, #0x88]
+0x00017FCC: b.eq      #0x17ff4
+0x00017FD0: mov       w0, #2
+0x00017FD4: movk      w0, #0x8000, lsl #16
+0x00017FD8: ldr       x20, [x20, #0xe58]
+0x00017FDC: ldr       x1, [sp, #0xd8]
+0x00017FE0: ldr       x2, [x20]
+0x00017FE4: subs      x1, x1, x2
+0x00017FE8: mov       x2, #0
+0x00017FEC: b.eq      #0x180e8
+0x00017FF0: bl        #0xaa20
+0x00017FF4: cmp       x25, #0
+0x00017FF8: mov       x21, x3
+0x00017FFC: ccmp      x3, #0, #4, ne
+0x00018000: b.eq      #0x17fd0
+0x00018004: mov       x23, x4
+0x00018008: cbz       x4, #0x17fd0
+0x0001800C: mov       x22, x5
+0x00018010: bl        #0xb6e0
+0x00018014: mov       x26, x0
+0x00018018: str       wzr, [sp, #0x54]
+0x0001801C: stp       xzr, xzr, [sp, #0x98]
+0x00018020: stp       xzr, xzr, [sp, #0xa8]
+0x00018024: stp       xzr, xzr, [sp, #0xb8]
+0x00018028: stp       xzr, xzr, [sp, #0xc8]
+0x0001802C: bl        #0xb1e0
+0x00018030: mov       x19, x0
+0x00018034: cbz       x0, #0x1806c
+0x00018038: mov       x1, x26
+0x0001803C: mov       x2, #0
+0x00018040: bl        #0xaed0
+0x00018044: cmp       w0, #0
+0x00018048: b.le      #0x18064
+0x0001804C: mov       x2, x25
+0x00018050: mov       x1, x24
+0x00018054: mov       x0, x19
+0x00018058: bl        #0xb8c0
+0x0001805C: cmp       w0, #0
+0x00018060: b.gt      #0x18074
+0x00018064: mov       x0, x19
+0x00018068: bl        #0xb790
+0x0001806C: mov       w0, #-0x7ffffffd
+0x00018070: b         #0x17fd8
+0x00018074: add       x24, sp, #0x98
+0x00018078: add       x2, sp, #0x54
+0x0001807C: mov       x1, x24
+0x00018080: mov       x0, x19
+0x00018084: bl        #0xada0
+0x00018088: cmp       w0, #0
+0x0001808C: mov       x0, x19
+0x00018090: b.le      #0x18068
+0x00018094: bl        #0xb790
+0x00018098: ldr       w19, [sp, #0x54]
+0x0001809C: cbz       w19, #0x1806c
+0x000180A0: add       x4, sp, #0x58
+0x000180A4: mov       w19, w19
+0x000180A8: mov       x0, x4
+0x000180AC: mov       x2, x19
+0x000180B0: mov       x1, x24
+0x000180B4: mov       x3, #0x40
+0x000180B8: bl        #0xb650
+0x000180BC: mov       x4, x0
+0x000180C0: cmp       x23, x19
+0x000180C4: b.lo      #0x17fd0
+0x000180C8: cbz       x22, #0x180d0
+0x000180CC: str       x19, [x22]
+0x000180D0: mov       x2, x19
+0x000180D4: mov       x1, x4
+0x000180D8: mov       x0, x21
+0x000180DC: bl        #0xa8b0
+0x000180E0: mov       w0, #0
+0x000180E4: b         #0x17fd8
+0x000180E8: ldp       x19, x20, [sp, #0x10]
+0x000180EC: ldp       x21, x22, [sp, #0x20]
+0x000180F0: ldp       x23, x24, [sp, #0x30]
+0x000180F4: ldp       x25, x26, [sp, #0x40]
+0x000180F8: ldp       x29, x30, [sp], #0xe0
+0x000180FC: ret       
 
-Target: Binary data 0x5D7E6
-  No direct byte reference
+--- _Z7xxkick2PhS_S_Pm VA=0x178DC SIZE=0x88 ---
+0x000178DC: cmp       x0, #0
+0x000178E0: ccmp      x1, #0, #4, ne
+0x000178E4: b.eq      #0x1795c
+0x000178E8: stp       x29, x30, [sp, #-0x30]!
+0x000178EC: cmp       x2, #0
+0x000178F0: ccmp      x3, #0, #4, ne
+0x000178F4: mov       x29, sp
+0x000178F8: stp       x19, x20, [sp, #0x10]
+0x000178FC: mov       x19, x2
+0x00017900: str       x21, [sp, #0x20]
+0x00017904: mov       x21, x3
+0x00017908: b.eq      #0x17948
+0x0001790C: mov       x4, x1
+0x00017910: mov       x20, x0
+0x00017914: mov       x2, #0x204
+0x00017918: mov       x0, x4
+0x0001791C: mov       w1, #0
+0x00017920: bl        #0xac30
+0x00017924: strb      wzr, [x19]
+0x00017928: mov       x3, x21
+0x0001792C: mov       x2, x19
+0x00017930: mov       x1, x0
+0x00017934: mov       x0, x20
+0x00017938: ldp       x19, x20, [sp, #0x10]
+0x0001793C: ldr       x21, [sp, #0x20]
+0x00017940: ldp       x29, x30, [sp], #0x30
+0x00017944: b         #0xa890
+0x00017948: mov       w0, #-7
+0x0001794C: ldp       x19, x20, [sp, #0x10]
+0x00017950: ldr       x21, [sp, #0x20]
+0x00017954: ldp       x29, x30, [sp], #0x30
+0x00017958: ret       
+0x0001795C: mov       w0, #-7
+0x00017960: ret       
 
-Target: SEN_SSL_GenerateRandomData 0x17F48
-  VA64 at file offset 0x1D40
-  VA32 at file offset 0x1D40
+--- _Z6xxhop2PhPcmP8pubKeyIdmhS_Pa VA=0x17964 SIZE=0x1D4 ---
+0x00017964: stp       x29, x30, [sp, #-0x70]!
+0x00017968: mov       x29, sp
+0x0001796C: stp       x23, x24, [sp, #0x30]
+0x00017970: adrp      x23, #0x72000
+0x00017974: stp       x27, x28, [sp, #0x50]
+0x00017978: mov       x27, x0
+0x0001797C: cmp       x27, #0
+0x00017980: ldr       x0, [x23, #0xe58]
+0x00017984: stp       x21, x22, [sp, #0x20]
+0x00017988: mov       x21, x1
+0x0001798C: ldr       x1, [x0]
+0x00017990: str       x1, [sp, #0x68]
+0x00017994: mov       x1, #0
+0x00017998: stp       x19, x20, [sp, #0x10]
+0x0001799C: ccmp      x21, #0, #4, ne
+0x000179A0: stp       x25, x26, [sp, #0x40]
+0x000179A4: b.eq      #0x17b14
+0x000179A8: cmp       x2, #0
+0x000179AC: mov       x22, x2
+0x000179B0: mov       x19, x3
+0x000179B4: ccmp      x3, #0, #4, ne
+0x000179B8: b.eq      #0x17b14
+0x000179BC: cmp       x4, #0
+0x000179C0: mov       x26, x4
+0x000179C4: mov       x20, x6
+0x000179C8: ccmp      x6, #0, #4, ne
+0x000179CC: b.eq      #0x17b14
+0x000179D0: mov       x24, x7
+0x000179D4: cbz       x7, #0x17b14
+0x000179D8: and       w25, w5, #0xff
+0x000179DC: mov       x0, x6
+0x000179E0: mov       x2, #0x204
+0x000179E4: bl        #0xac30
+0x000179E8: mov       w0, #1
+0x000179EC: strb      w0, [x24]
+0x000179F0: mov       x0, x19
+0x000179F4: mov       w28, #-1
+0x000179F8: mov       x1, #0
+0x000179FC: ldr       w2, [x0]
+0x00017A00: cmp       w2, #1
+0x00017A04: b.ne      #0x17a0c
+0x00017A08: ldr       w28, [x0, #4]
+0x00017A0C: add       x1, x1, #1
+0x00017A10: add       x0, x0, #8
+0x00017A14: cmp       x26, x1
+0x00017A18: b.ne      #0x179fc
+0x00017A1C: add       x0, sp, #0x66
+0x00017A20: mov       x1, x27
+0x00017A24: strh      wzr, [sp, #0x66]
+0x00017A28: bl        #0xb050
+0x00017A2C: ldrh      w0, [sp, #0x66]
+0x00017A30: cmp       w0, #1
+0x00017A34: b.eq      #0x17a70
+0x00017A38: mov       x0, x21
+0x00017A3C: mov       x4, x20
+0x00017A40: mov       w2, w28
+0x00017A44: mov       x1, x22
+0x00017A48: mov       w3, #0
+0x00017A4C: bl        #0x1741c
+0x00017A50: mov       w0, #-1
+0x00017A54: ldr       x23, [x23, #0xe58]
+0x00017A58: ldr       x1, [sp, #0x68]
+0x00017A5C: ldr       x2, [x23]
+0x00017A60: subs      x1, x1, x2
+0x00017A64: mov       x2, #0
+0x00017A68: b.eq      #0x17b1c
+0x00017A6C: bl        #0xaa20
+0x00017A70: ldrb      w1, [x27, #4]
+0x00017A74: cmp       w1, #0x42
+0x00017A78: b.eq      #0x17aac
+0x00017A7C: cmp       w1, #0x43
+0x00017A80: b.eq      #0x17b00
+0x00017A84: cmp       w1, #0x41
+0x00017A88: b.eq      #0x17b0c
+0x00017A8C: mov       x4, x20
+0x00017A90: mov       w3, #0
+0x00017A94: mov       x0, x21
+0x00017A98: mov       w2, w28
+0x00017A9C: mov       x1, x22
+0x00017AA0: bl        #0x1741c
+0x00017AA4: mov       w0, #-3
+0x00017AA8: b         #0x17a54
+0x00017AAC: mov       w25, w0
+0x00017AB0: mov       w27, #2
+0x00017AB4: mov       w2, #-1
+0x00017AB8: mov       x0, #0
+0x00017ABC: ldr       w1, [x19]
+0x00017AC0: cmp       w27, w1
+0x00017AC4: b.ne      #0x17acc
+0x00017AC8: ldr       w2, [x19, #4]
+0x00017ACC: add       x0, x0, #1
+0x00017AD0: add       x19, x19, #8
+0x00017AD4: cmp       x26, x0
+0x00017AD8: b.hi      #0x17abc
+0x00017ADC: mov       x4, x20
+0x00017AE0: mov       w3, w25
+0x00017AE4: tbnz      w2, #0x1f, #0x17a94
+0x00017AE8: mov       x0, x21
+0x00017AEC: mov       x1, x22
+0x00017AF0: bl        #0x1741c
+0x00017AF4: strb      w27, [x24]
+0x00017AF8: mov       w0, #0
+0x00017AFC: b         #0x17a54
+0x00017B00: mov       w25, w0
+0x00017B04: mov       w27, w0
+0x00017B08: b         #0x17ab4
+0x00017B0C: mov       w27, #3
+0x00017B10: b         #0x17ab4
+0x00017B14: mov       w0, #-7
+0x00017B18: b         #0x17a54
+0x00017B1C: ldp       x19, x20, [sp, #0x10]
+0x00017B20: ldp       x21, x22, [sp, #0x20]
+0x00017B24: ldp       x23, x24, [sp, #0x30]
+0x00017B28: ldp       x25, x26, [sp, #0x40]
+0x00017B2C: ldp       x27, x28, [sp, #0x50]
+0x00017B30: ldp       x29, x30, [sp], #0x70
+0x00017B34: ret       
 
-Target: SEN_SSL_GenerateDigestData 0x17F80
-  VA64 at file offset 0x29E8
-  VA32 at file offset 0x29E8
+--- NinThread VA=0xC838 SIZE=0xB74 ---
+0x0000C838: mov       x12, #0x1a00
+0x0000C83C: sub       sp, sp, x12
+0x0000C840: mov       x16, #0x1250
+0x0000C844: mov       x17, #0x11e8
+0x0000C848: mov       x2, #0x1f4
+0x0000C84C: stp       x29, x30, [sp]
+0x0000C850: mov       x29, sp
+0x0000C854: stp       x21, x22, [sp, #0x20]
+0x0000C858: adrp      x22, #0x72000
+0x0000C85C: mov       x21, #0x1650
+0x0000C860: stp       x19, x20, [sp, #0x10]
+0x0000C864: mov       x19, x0
+0x0000C868: mov       x20, #0x13f0
+0x0000C86C: ldr       x0, [x22, #0xe58]
+0x0000C870: stp       x23, x24, [sp, #0x30]
+0x0000C874: mov       x23, #0x15f8
+0x0000C878: ldr       x1, [x0]
+0x0000C87C: str       x1, [sp, #0x19f8]
+0x0000C880: mov       x1, #0
+0x0000C884: add       x0, sp, x16
+0x0000C888: stp       x25, x26, [sp, #0x40]
+0x0000C88C: mov       x24, #0x1850
+0x0000C890: mov       x25, #0x1800
+0x0000C894: stp       x27, x28, [sp, #0x50]
+0x0000C898: add       x26, sp, #0x160
+0x0000C89C: add       x28, sp, #0x120
+0x0000C8A0: stp       xzr, xzr, [x0, #-0x78]
+0x0000C8A4: add       x0, sp, x17
+0x0000C8A8: strh      wzr, [sp, #0xb6]
+0x0000C8AC: bl        #0xac30
+0x0000C8B0: mov       x18, #0x1450
+0x0000C8B4: add       x0, sp, x18
+0x0000C8B8: mov       x2, #0x1f4
+0x0000C8BC: mov       w1, #0
+0x0000C8C0: stp       xzr, xzr, [x0, #-0x70]
+0x0000C8C4: add       x0, sp, x20
+0x0000C8C8: bl        #0xac30
+0x0000C8CC: add       x0, sp, x21
+0x0000C8D0: mov       x2, #0x1f4
+0x0000C8D4: mov       w1, #0
+0x0000C8D8: adrp      x21, #0x18000
+0x0000C8DC: add       x20, sp, #0x1e0
+0x0000C8E0: stp       xzr, xzr, [x0, #-0x68]
+0x0000C8E4: add       x0, sp, x23
+0x0000C8E8: bl        #0xac30
+0x0000C8EC: add       x0, sp, x24
+0x0000C8F0: mov       x2, #0x1f4
+0x0000C8F4: mov       w1, #0
+0x0000C8F8: add       x24, sp, #0x4e0
+0x0000C8FC: add       x23, sp, #0xc8
+0x0000C900: stp       xzr, xzr, [x0, #-0x60]
+0x0000C904: add       x0, sp, x25
+0x0000C908: bl        #0xac30
+0x0000C90C: mov       x0, #0x200
+0x0000C910: str       x0, [sp, #0xc0]
+0x0000C914: mov       w0, #1
+0x0000C918: mov       x2, #0xac8
+0x0000C91C: mov       w1, #0
+0x0000C920: strb      w0, [sp, #0xb5]
+0x0000C924: mov       x0, x24
+0x0000C928: bl        #0xac30
+0x0000C92C: add       x1, x21, #0x714
+0x0000C930: mov       x0, x20
+0x0000C934: mov       x2, #0x300
+0x0000C938: bl        #0xa8b0
+0x0000C93C: str       x21, [sp, #0x98]
+0x0000C940: add       x21, sp, #0x140
+0x0000C944: add       x0, x21, #0x10
+0x0000C948: str       xzr, [sp, #0x68]
+0x0000C94C: stp       xzr, x22, [sp, #0x88]
+0x0000C950: str       x0, [sp, #0xa0]
+0x0000C954: ldr       x1, [sp, #0x68]
+0x0000C958: mov       x0, #0x398
+0x0000C95C: mul       x0, x1, x0
+0x0000C960: mov       w1, #0
+0x0000C964: str       x0, [sp, #0x80]
+0x0000C968: add       x0, x24, x0
+0x0000C96C: str       x0, [sp, #0x78]
+0x0000C970: mov       x0, x23
+0x0000C974: bl        #0xaaf0
+0x0000C978: mov       x1, x26
+0x0000C97C: mov       x0, x20
+0x0000C980: bl        #0x183e0
+0x0000C984: str       w0, [sp, #0x70]
+0x0000C988: mov       w0, w0
+0x0000C98C: cbz       w0, #0xca14
+0x0000C990: mov       w0, #-1
+0x0000C994: str       w0, [sp, #0x70]
+0x0000C998: mov       x0, x23
+0x0000C99C: bl        #0xabb0
+0x0000C9A0: ldr       w0, [sp, #0x70]
+0x0000C9A4: cbz       w0, #0xccf8
+0x0000C9A8: ldr       x0, [sp, #0x88]
+0x0000C9AC: add       x20, x20, #0x100
+0x0000C9B0: add       x0, x0, #1
+0x0000C9B4: str       x0, [sp, #0x88]
+0x0000C9B8: cmp       x0, #3
+0x0000C9BC: b.ne      #0xc954
+0x0000C9C0: mov       x1, x26
+0x0000C9C4: mov       x0, x24
+0x0000C9C8: str       xzr, [sp, #0x70]
+0x0000C9CC: stp       xzr, xzr, [sp, #0x160]
+0x0000C9D0: str       xzr, [sp, #0x170]
+0x0000C9D4: ldp       x3, x2, [sp, #0x68]
+0x0000C9D8: cmp       x2, x3
+0x0000C9DC: b.eq      #0xcd08
+0x0000C9E0: ldr       w2, [x0]
+0x0000C9E4: add       w3, w2, #1
+0x0000C9E8: cmp       w3, #1
+0x0000C9EC: b.ls      #0xcd08
+0x0000C9F0: str       w2, [x1]
+0x0000C9F4: add       x1, x1, #8
+0x0000C9F8: ldr       w2, [x0, #4]
+0x0000C9FC: add       x0, x0, #0x398
+0x0000CA00: stur      w2, [x1, #-4]
+0x0000CA04: ldr       x2, [sp, #0x70]
+0x0000CA08: add       x2, x2, #1
+0x0000CA0C: str       x2, [sp, #0x70]
+0x0000CA10: b         #0xc9d4
+0x0000CA14: ldr       x27, [sp, #0x190]
+0x0000CA18: cmp       x27, #0
+0x0000CA1C: b.le      #0xc990
+0x0000CA20: adrp      x1, #0x18000
+0x0000CA24: mov       x0, x20
+0x0000CA28: add       x1, x1, #0x5bf
+0x0000CA2C: bl        #0xb410
+0x0000CA30: mov       x25, x0
+0x0000CA34: cbz       x0, #0xc990
+0x0000CA38: add       x0, x27, #1
+0x0000CA3C: bl        #0xa820
+0x0000CA40: mov       x22, x0
+0x0000CA44: mov       x3, x25
+0x0000CA48: mov       x2, x27
+0x0000CA4C: mov       x1, #1
+0x0000CA50: bl        #0xa8f0
+0x0000CA54: cmp       x27, x0
+0x0000CA58: b.eq      #0xca70
+0x0000CA5C: mov       x0, x22
+0x0000CA60: bl        #0xb310
+0x0000CA64: mov       x0, x25
+0x0000CA68: bl        #0xab30
+0x0000CA6C: b         #0xc990
+0x0000CA70: mov       x0, x25
+0x0000CA74: bl        #0xab30
+0x0000CA78: strb      wzr, [x22, x27]
+0x0000CA7C: mov       x1, x22
+0x0000CA80: mov       x0, x28
+0x0000CA84: bl        #0xc71c
+0x0000CA88: add       x25, sp, #0xf0
+0x0000CA8C: mov       x0, x25
+0x0000CA90: bl        #0xb7e0
+0x0000CA94: mov       x0, x25
+0x0000CA98: bl        #0xad20
+0x0000CA9C: strb      wzr, [sp, #0x150]
+0x0000CAA0: mov       x4, x21
+0x0000CAA4: ldr       x1, [sp, #0xa0]
+0x0000CAA8: mov       x3, x23
+0x0000CAAC: ldr       x2, [x0]
+0x0000CAB0: ldr       x5, [x2, #0x10]
+0x0000CAB4: stp       x1, xzr, [sp, #0x140]
+0x0000CAB8: ldr       x1, [sp, #0x120]
+0x0000CABC: ldr       x2, [sp, #0x128]
+0x0000CAC0: add       x2, x1, x2
+0x0000CAC4: blr       x5
+0x0000CAC8: and       w27, w0, #0xff
+0x0000CACC: mov       x0, x22
+0x0000CAD0: bl        #0xb310
+0x0000CAD4: mov       x0, x21
+0x0000CAD8: bl        #0xb2a0
+0x0000CADC: mov       x0, x25
+0x0000CAE0: bl        #0xaeb0
+0x0000CAE4: mov       x0, x28
+0x0000CAE8: bl        #0xb2a0
+0x0000CAEC: cbz       w27, #0xc990
+0x0000CAF0: adrp      x1, #0x18000
+0x0000CAF4: mov       x0, x23
+0x0000CAF8: add       x1, x1, #0x5c2
+0x0000CAFC: bl        #0xaaa0
+0x0000CB00: b         #0xcb40
+0x0000CB04: mov       x19, x0
+0x0000CB08: mov       x0, x21
+0x0000CB0C: bl        #0xb2a0
+0x0000CB10: mov       x0, x25
+0x0000CB14: bl        #0xaeb0
+0x0000CB18: mov       x0, x28
+0x0000CB1C: bl        #0xb2a0
+0x0000CB20: mov       x0, x23
+0x0000CB24: bl        #0xabb0
+0x0000CB28: mov       x0, x19
+0x0000CB2C: bl        #0xb760
+0x0000CB30: mov       x19, x0
+0x0000CB34: b         #0xcb10
+0x0000CB38: mov       x19, x0
+0x0000CB3C: b         #0xcb18
+0x0000CB40: bl        #0xad10
+0x0000CB44: mov       x1, x0
+0x0000CB48: mov       x0, x21
+0x0000CB4C: bl        #0xc71c
+0x0000CB50: ldp       x22, x27, [sp, #0x140]
+0x0000CB54: adrp      x1, #0x3b000
+0x0000CB58: add       x1, x1, #0x539
+0x0000CB5C: mov       x2, x27
+0x0000CB60: mov       x0, x22
+0x0000CB64: bl        #0xb0c0
+0x0000CB68: cbnz      w0, #0xcb8c
+0x0000CB6C: mov       w0, #1
+0x0000CB70: ldr       x1, [sp, #0x80]
+0x0000CB74: str       w0, [x24, x1]
+0x0000CB78: adrp      x1, #0x18000
+0x0000CB7C: mov       x0, x23
+0x0000CB80: add       x1, x1, #0xb3b
+0x0000CB84: bl        #0xaaa0
+0x0000CB88: b         #0xcbcc
+0x0000CB8C: adrp      x1, #0x3b000
+0x0000CB90: mov       x2, x27
+0x0000CB94: add       x1, x1, #0x79d
+0x0000CB98: mov       x0, x22
+0x0000CB9C: bl        #0xb0c0
+0x0000CBA0: cbnz      w0, #0xcbac
+0x0000CBA4: mov       w0, #2
+0x0000CBA8: b         #0xcb70
+0x0000CBAC: adrp      x1, #0x18000
+0x0000CBB0: mov       x2, x27
+0x0000CBB4: add       x1, x1, #0x6f7
+0x0000CBB8: mov       x0, x22
+0x0000CBBC: bl        #0xb0c0
+0x0000CBC0: cbnz      w0, #0xccd4
+0x0000CBC4: mov       w0, #3
+0x0000CBC8: b         #0xcb70
+0x0000CBCC: bl        #0xad10
+0x0000CBD0: mov       x1, x0
+0x0000CBD4: mov       x0, x26
+0x0000CBD8: bl        #0xc71c
+0x0000CBDC: bl        #0xb320
+0x0000CBE0: mov       x27, x0
+0x0000CBE4: ldr       x22, [sp, #0x160]
+0x0000CBE8: mov       x1, x25
+0x0000CBEC: ldr       w0, [x0]
+0x0000CBF0: mov       w2, #0xa
+0x0000CBF4: str       wzr, [x27]
+0x0000CBF8: str       w0, [sp, #0xb8]
+0x0000CBFC: mov       x0, x22
+0x0000CC00: bl        #0xabc0
+0x0000CC04: mov       x25, x0
+0x0000CC08: ldr       x0, [sp, #0xf0]
+0x0000CC0C: cmp       x22, x0
+0x0000CC10: add       x22, sp, #0xb8
+0x0000CC14: b.ne      #0xcc40
+0x0000CC18: adrp      x0, #0x18000
+0x0000CC1C: add       x0, x0, #0x5c8
+0x0000CC20: bl        #0xad60
+0x0000CC24: mov       x19, x0
+0x0000CC28: mov       x0, x22
+0x0000CC2C: bl        #0xb6a0
+0x0000CC30: mov       x0, x26
+0x0000CC34: bl        #0xb2a0
+0x0000CC38: mov       x0, x21
+0x0000CC3C: b         #0xcb1c
+0x0000CC40: ldr       w0, [x27]
+0x0000CC44: cmp       w0, #0x22
+0x0000CC48: b.eq      #0xcc60
+0x0000CC4C: mov       x0, #0x80000000
+0x0000CC50: add       x0, x25, x0
+0x0000CC54: mov       x1, #0xffffffff
+0x0000CC58: cmp       x0, x1
+0x0000CC5C: b.ls      #0xcc6c
+0x0000CC60: adrp      x0, #0x18000
+0x0000CC64: add       x0, x0, #0x5c8
+0x0000CC68: bl        #0xb460
+0x0000CC6C: mov       x0, x22
+0x0000CC70: bl        #0xb6a0
+0x0000CC74: ldr       x0, [sp, #0x78]
+0x0000CC78: adrp      x1, #0x18000
+0x0000CC7C: add       x1, x1, #0x5cd
+0x0000CC80: add       x22, x0, #8
+0x0000CC84: str       w25, [x0, #4]
+0x0000CC88: mov       x0, x23
+0x0000CC8C: bl        #0xaaa0
+0x0000CC90: bl        #0xad10
+0x0000CC94: mov       x2, #0x384
+0x0000CC98: mov       x1, x0
+0x0000CC9C: mov       x0, x22
+0x0000CCA0: bl        #0xb100
+0x0000CCA4: mov       x1, #0x384
+0x0000CCA8: mov       x0, x22
+0x0000CCAC: bl        #0xb800
+0x0000CCB0: ldr       x1, [sp, #0x78]
+0x0000CCB4: str       x0, [x1, #0x390]
+0x0000CCB8: add       x0, x1, x0
+0x0000CCBC: strb      wzr, [x0, #8]
+0x0000CCC0: mov       x0, x26
+0x0000CCC4: bl        #0xb2a0
+0x0000CCC8: mov       x0, x21
+0x0000CCCC: bl        #0xb2a0
+0x0000CCD0: b         #0xc998
+0x0000CCD4: mov       w0, #-1
+0x0000CCD8: str       w0, [sp, #0x70]
+0x0000CCDC: b         #0xccc8
+0x0000CCE0: mov       x19, x0
+0x0000CCE4: b         #0xcc30
+0x0000CCE8: mov       x19, x0
+0x0000CCEC: b         #0xcc38
+0x0000CCF0: mov       x19, x0
+0x0000CCF4: b         #0xcb20
+0x0000CCF8: ldr       x0, [sp, #0x68]
+0x0000CCFC: add       x0, x0, #1
+0x0000CD00: str       x0, [sp, #0x68]
+0x0000CD04: b         #0xc9a8
+0x0000CD08: mov       x14, #0x1050
+0x0000CD0C: add       x0, sp, x14
+0x0000CD10: mov       x15, #0x11d8
+0x0000CD14: mov       w2, #0x10
+0x0000CD18: add       x27, sp, x15
+0x0000CD1C: str       wzr, [sp, #0xc8]
+0x0000CD20: stp       xzr, xzr, [x0, #-0xa0]
+0x0000CD24: add       x0, sp, #0xfb0
+0x0000CD28: mov       x1, x0
+0x0000CD2C: str       x0, [sp, #0x78]
+0x0000CD30: mov       w0, #5
+0x0000CD34: movk      w0, #0x3e, lsl #16
+0x0000CD38: str       wzr, [sp, #0xf0]
+0x0000CD3C: bl        #0xb4d0
+0x0000CD40: add       x28, sp, #0xfd8
+0x0000CD44: bl        #0xb040
+0x0000CD48: mov       w2, w0
+0x0000CD4C: adrp      x1, #0x18000
+0x0000CD50: mov       w0, #-0x7c
+0x0000CD54: add       x1, x1, #0x5d1
+0x0000CD58: bl        #0xae80
+0x0000CD5C: add       x0, sp, #0xb6
+0x0000CD60: mov       x22, #0
+0x0000CD64: mov       w20, #0
+0x0000CD68: mov       w21, #0
+0x0000CD6C: str       xzr, [sp, #0x88]
+0x0000CD70: str       x0, [sp, #0xa0]
+0x0000CD74: add       x0, sp, #0xc0
+0x0000CD78: str       x0, [sp, #0xa8]
+0x0000CD7C: mov       x1, #0
+0x0000CD80: mov       w0, #0
+0x0000CD84: bl        #0xb3b0
+0x0000CD88: b         #0xcd98
+0x0000CD8C: mov       w20, #-1
+0x0000CD90: mov       w21, #2
+0x0000CD94: b         #0xcd7c
+0x0000CD98: bl        #0xb700
+0x0000CD9C: mov       x1, #0
+0x0000CDA0: mov       w0, #1
+0x0000CDA4: bl        #0xb3b0
+0x0000CDA8: ldr       x0, [x19]
+0x0000CDAC: ldr       x1, [x0, #0x10]
+0x0000CDB0: mov       x0, x19
+0x0000CDB4: blr       x1
+0x0000CDB8: mov       x1, x27
+0x0000CDBC: mov       x2, #0x204
+0x0000CDC0: bl        #0xafa0
+0x0000CDC4: ldr       x0, [sp, #0xa0]
+0x0000CDC8: mov       x1, x27
+0x0000CDCC: bl        #0xb050
+0x0000CDD0: ldrh      w0, [sp, #0xb6]
+0x0000CDD4: sub       w0, w0, #1
+0x0000CDD8: cmp       w0, #0xb
+0x0000CDDC: b.hi      #0xd298
+0x0000CDE0: adrp      x1, #0x18000
+0x0000CDE4: add       x1, x1, #0x6fc
+0x0000CDE8: ldrh      w0, [x1, w0, uxtw #1]
+0x0000CDEC: adr       x1, #0xcdf8
+0x0000CDF0: add       x0, x1, w0, sxth #2
+0x0000CDF4: br        x0
+0x0000CDF8: adrp      x1, #0x18000
+0x0000CDFC: mov       w0, #-0x7c
+0x0000CE00: add       x1, x1, #0x5e5
+0x0000CE04: bl        #0xb3a0
+0x0000CE08: ldr       x0, [sp, #0x78]
+0x0000CE0C: mov       x13, #0x13e0
+0x0000CE10: mov       x1, #0x10
+0x0000CE14: add       x25, sp, x13
+0x0000CE18: bl        #0xb800
+0x0000CE1C: mov       x2, x0
+0x0000CE20: ldp       x4, x1, [sp, #0x70]
+0x0000CE24: add       x7, sp, #0xb5
+0x0000CE28: mov       x6, x25
+0x0000CE2C: mov       x3, x26
+0x0000CE30: mov       x0, x27
+0x0000CE34: mov       w5, #0
+0x0000CE38: bl        #0xb1a0
+0x0000CE3C: mov       w20, w0
+0x0000CE40: ldr       x0, [x19]
+0x0000CE44: ldr       x1, [x0, #0x18]
+0x0000CE48: mov       x0, x19
+0x0000CE4C: blr       x1
+0x0000CE50: mov       x1, x25
+0x0000CE54: mov       x2, #0x204
+0x0000CE58: bl        #0xafa0
+0x0000CE5C: cbz       w20, #0xcf20
+0x0000CE60: adrp      x1, #0x18000
+0x0000CE64: mov       w2, w20
+0x0000CE68: add       x1, x1, #0x5f4
+0x0000CE6C: mov       w0, #-0x7f
+0x0000CE70: bl        #0xae80
+0x0000CE74: mov       w20, #-1
+0x0000CE78: mov       x12, #0x15e8
+0x0000CE7C: mov       x1, x25
+0x0000CE80: add       x0, sp, x12
+0x0000CE84: mov       x2, #0x204
+0x0000CE88: bl        #0xa8b0
+0x0000CE8C: cmn       w20, #1
+0x0000CE90: b.eq      #0xcd7c
+0x0000CE94: ldrh      w0, [sp, #0xb6]
+0x0000CE98: and       w0, w0, #0xfffffffd
+0x0000CE9C: and       w0, w0, #0xffff
+0x0000CEA0: cmp       w0, #5
+0x0000CEA4: b.ne      #0xcd7c
+0x0000CEA8: cbz       x22, #0xceb4
+0x0000CEAC: mov       x0, x22
+0x0000CEB0: bl        #0xb310
+0x0000CEB4: cmp       w20, #3
+0x0000CEB8: adrp      x19, #0x18000
+0x0000CEBC: b.ne      #0xd30c
+0x0000CEC0: add       x0, x19, #0x6ce
+0x0000CEC4: mov       w1, #0x1f8
+0x0000CEC8: bl        #0xb390
+0x0000CECC: cbz       w0, #0xcee0
+0x0000CED0: bl        #0xb320
+0x0000CED4: ldr       w0, [x0]
+0x0000CED8: cmp       w0, #0x11
+0x0000CEDC: b.ne      #0xd2c8
+0x0000CEE0: mov       w0, #-1
+0x0000CEE4: str       w0, [sp, #0xb8]
+0x0000CEE8: adrp      x0, #0x18000
+0x0000CEEC: add       x0, x0, #0x6f6
+0x0000CEF0: add       x20, sp, #0xb8
+0x0000CEF4: mov       w2, #0x1241
+0x0000CEF8: movk      w2, #0x10, lsl #16
+0x0000CEFC: ldrh      w1, [x0]
+0x0000CF00: ldrb      w0, [x0, #2]
+0x0000CF04: strh      w1, [sp, #0xfc0]
+0x0000CF08: adrp      x1, #0x18000
+0x0000CF0C: add       x1, x1, #0x6da
+0x0000CF10: strb      w0, [sp, #0xfc2]
+0x0000CF14: mov       x0, x20
+0x0000CF18: bl        #0xaa80
+0x0000CF1C: b         #0xd2b8
+0x0000CF20: mov       w20, #0
+0x0000CF24: b         #0xce78
+0x0000CF28: adrp      x1, #0x18000
+0x0000CF2C: mov       w0, #-0x7c
+0x0000CF30: add       x1, x1, #0x60a
+0x0000CF34: bl        #0xb3a0
+0x0000CF38: mov       x9, #0x13e0
+0x0000CF3C: mov       x10, #0x17f0
+0x0000CF40: mov       x11, #0x15e8
+0x0000CF44: add       x25, sp, x9
+0x0000CF48: add       x5, sp, x10
+0x0000CF4C: mov       x4, x23
+0x0000CF50: add       x3, sp, #0xf0
+0x0000CF54: mov       x2, x25
+0x0000CF58: add       x1, sp, x11
+0x0000CF5C: mov       x0, x27
+0x0000CF60: bl        #0xaac0
+0x0000CF64: str       w0, [sp, #0x80]
+0x0000CF68: ldr       x0, [x19]
+0x0000CF6C: ldr       x1, [x0, #0x18]
+0x0000CF70: mov       x0, x19
+0x0000CF74: blr       x1
+0x0000CF78: mov       x1, x25
+0x0000CF7C: mov       x2, #0x204
+0x0000CF80: bl        #0xafa0
+0x0000CF84: ldr       w0, [sp, #0x80]
+0x0000CF88: cbz       w0, #0xcfa4
+0x0000CF8C: mov       x2, x0
+0x0000CF90: adrp      x1, #0x18000
+0x0000CF94: mov       w0, #-0x7f
+0x0000CF98: add       x1, x1, #0x61a
+0x0000CF9C: bl        #0xae80
+0x0000CFA0: mov       w20, #-1
+0x0000CFA4: ldr       w0, [sp, #0xc8]
+0x0000CFA8: cmp       w0, #0
+0x0000CFAC: b.le      #0xcfc8
+0x0000CFB0: cbz       x22, #0xcfbc
+0x0000CFB4: mov       x0, x22
+0x0000CFB8: bl        #0xb310
+0x0000CFBC: ldrsw     x0, [sp, #0xc8]
+0x0000CFC0: bl        #0xa820
+0x0000CFC4: mov       x22, x0
+0x0000CFC8: cbnz      w21, #0xd378
+0x0000CFCC: mov       w21, #1
+0x0000CFD0: b         #0xce8c
+0x0000CFD4: adrp      x1, #0x18000
+0x0000CFD8: mov       w0, #-0x7c
+0x0000CFDC: add       x1, x1, #0x631
+0x0000CFE0: bl        #0xb3a0
+0x0000CFE4: ldrsb     w3, [sp, #0xb5]
+0x0000CFE8: mov       x0, x24
+0x0000CFEC: mov       x1, #0
+0x0000CFF0: ldr       x2, [sp, #0x68]
+0x0000CFF4: cmp       x2, x1
+0x0000CFF8: b.eq      #0xd05c
+0x0000CFFC: mov       x2, x0
+0x0000D000: add       x0, x0, #0x398
+0x0000D004: sub       x4, x0, #4, lsl #12
+0x0000D008: ldr       w4, [x4, #0x3c68]
+0x0000D00C: cmp       w3, w4
+0x0000D010: b.ne      #0xd054
+0x0000D014: ldr       x6, [x2, #0x390]
+0x0000D018: add       x0, x2, #8
+0x0000D01C: str       x0, [sp, #0x88]
+0x0000D020: ldr       w2, [sp, #0xc8]
+0x0000D024: mov       x8, #0x17f0
+0x0000D028: ldr       x5, [sp, #0x88]
+0x0000D02C: mov       x7, #0x13e0
+0x0000D030: add       x0, sp, x7
+0x0000D034: add       x4, sp, #0xf0
+0x0000D038: mov       x7, x0
+0x0000D03C: mov       x3, x22
+0x0000D040: add       x1, sp, x8
+0x0000D044: str       x0, [sp, #0x80]
+0x0000D048: mov       x0, x27
+0x0000D04C: bl        #0xac40
+0x0000D050: b         #0xd064
+0x0000D054: add       x1, x1, #1
+0x0000D058: b         #0xcff0
+0x0000D05C: mov       x6, #0
+0x0000D060: b         #0xd020
+0x0000D064: mov       w25, w0
+0x0000D068: ldr       x0, [x19]
+0x0000D06C: ldr       x1, [x0, #0x18]
+0x0000D070: mov       x0, x19
+0x0000D074: blr       x1
+0x0000D078: ldr       x1, [sp, #0x80]
+0x0000D07C: mov       x2, #0x204
+0x0000D080: bl        #0xafa0
+0x0000D084: cmp       w21, #1
+0x0000D088: b.ne      #0xd36c
+0x0000D08C: cbnz      w25, #0xd0a4
+0x0000D090: cmn       w20, #1
+0x0000D094: b.eq      #0xcd90
+0x0000D098: ldrsb     w20, [sp, #0xb5]
+0x0000D09C: mov       w21, #2
+0x0000D0A0: b         #0xce8c
+0x0000D0A4: cmp       w25, #2
+0x0000D0A8: b.eq      #0xce8c
+0x0000D0AC: adrp      x1, #0x18000
+0x0000D0B0: mov       w2, w25
+0x0000D0B4: add       x1, x1, #0x641
+0x0000D0B8: mov       w0, #-0x7f
+0x0000D0BC: bl        #0xae80
+0x0000D0C0: b         #0xcd8c
+0x0000D0C4: adrp      x1, #0x18000
+0x0000D0C8: mov       w0, #-0x7c
+0x0000D0CC: add       x1, x1, #0x658
+0x0000D0D0: bl        #0xb3a0
+0x0000D0D4: ldr       x3, [sp, #0xa8]
+0x0000D0D8: mov       x5, #0x13e0
+0x0000D0DC: add       x25, sp, x5
+0x0000D0E0: mov       x2, x28
+0x0000D0E4: mov       x1, x25
+0x0000D0E8: mov       x0, x27
+0x0000D0EC: bl        #0xb0d0
+0x0000D0F0: str       w0, [sp, #0x80]
+0x0000D0F4: ldr       x0, [x19]
+0x0000D0F8: ldr       x1, [x0, #0x18]
+0x0000D0FC: mov       x0, x19
+0x0000D100: blr       x1
+0x0000D104: mov       x1, x25
+0x0000D108: mov       x2, #0x204
+0x0000D10C: bl        #0xafa0
+0x0000D110: ldr       w0, [sp, #0x80]
+0x0000D114: tbnz      w0, #0x1f, #0xd268
+0x0000D118: cmp       w21, #2
+0x0000D11C: b.eq      #0xd134
+0x0000D120: adrp      x1, #0x18000
+0x0000D124: mov       w0, #-0x7f
+0x0000D128: add       x1, x1, #0x668
+0x0000D12C: bl        #0xb3a0
+0x0000D130: b         #0xd28c
+0x0000D134: ldr       x0, [sp, #0xc0]
+0x0000D138: cmp       x0, #1
+0x0000D13C: b.ls      #0xd164
+0x0000D140: ldrb      w21, [sp, #0xfd8]
+0x0000D144: ldrb      w0, [sp, #0xfd9]
+0x0000D148: add       w21, w0, w21, lsl #8
+0x0000D14C: ldr       x0, [x19]
+0x0000D150: mov       w1, w21
+0x0000D154: ldr       x2, [x0, #0x20]
+0x0000D158: mov       x0, x19
+0x0000D15C: blr       x2
+0x0000D160: b         #0xd16c
+0x0000D164: mov       w21, #0
+0x0000D168: b         #0xd14c
+0x0000D16C: mov       w0, w21
+0x0000D170: bl        #0xb580
+0x0000D174: ldr       x0, [sp, #0xc0]
+0x0000D178: ldrb      w21, [sp, #0xfda]
+0x0000D17C: cmp       x0, #2
+0x0000D180: csel      w21, w21, wzr, hi
+0x0000D184: mov       w0, w21
+0x0000D188: bl        #0xb5f0
+0x0000D18C: ldr       x0, [sp, #0x98]
+0x0000D190: mov       x4, #0x1050
+0x0000D194: add       x0, x0, #0x714
+0x0000D198: ldrh      w0, [x0, #0x300]
+0x0000D19C: strh      w0, [sp, #0xfa8]
+0x0000D1A0: add       x0, sp, x4
+0x0000D1A4: stur      wzr, [x0, #-0xa6]
+0x0000D1A8: ldr       x0, [sp, #0xc0]
+0x0000D1AC: cmp       x0, #7
+0x0000D1B0: b.ls      #0xd1c4
+0x0000D1B4: ldur      w0, [x28, #3]
+0x0000D1B8: str       w0, [sp, #0xfa8]
+0x0000D1BC: ldrb      w0, [x28, #7]
+0x0000D1C0: strb      w0, [sp, #0xfac]
+0x0000D1C4: add       x0, sp, #0xfa8
+0x0000D1C8: bl        #0xb260
+0x0000D1CC: mov       x3, #0x1050
+0x0000D1D0: add       x0, sp, x3
+0x0000D1D4: str       wzr, [sp, #0xfd0]
+0x0000D1D8: strh      wzr, [sp, #0xfd4]
+0x0000D1DC: stp       xzr, xzr, [x0, #-0x90]
+0x0000D1E0: ldr       x0, [sp, #0xc0]
+0x0000D1E4: strb      wzr, [sp, #0xfd6]
+0x0000D1E8: cmp       x0, #0x13
+0x0000D1EC: b.ls      #0xd210
+0x0000D1F0: mov       x0, #0x1050
+0x0000D1F4: add       x0, sp, x0
+0x0000D1F8: mov       x2, #0x1050
+0x0000D1FC: add       x2, sp, x2
+0x0000D200: ldp       x0, x1, [x0, #-0x70]
+0x0000D204: stp       x0, x1, [x2, #-0x90]
+0x0000D208: ldur      x0, [x2, #-0x61]
+0x0000D20C: stur      x0, [x2, #-0x81]
+0x0000D210: add       x0, sp, #0xfc0
+0x0000D214: bl        #0xb880
+0x0000D218: ldr       x0, [x19]
+0x0000D21C: mov       w2, w21
+0x0000D220: mov       w1, w20
+0x0000D224: ldr       x3, [x0, #0x28]
+0x0000D228: mov       x0, x19
+0x0000D22C: blr       x3
+0x0000D230: bl        #0xad50
+0x0000D234: tst       w0, #0xff
+0x0000D238: b.eq      #0xd250
+0x0000D23C: add       x1, sp, #0x1e0
+0x0000D240: mov       w0, #0
+0x0000D244: strb      w20, [sp, #0x1e8]
+0x0000D248: strb      wzr, [sp, #0x202]
+0x0000D24C: bl        #0xb4e0
+0x0000D250: adrp      x1, #0x18000
+0x0000D254: mov       w0, #-0x7c
+0x0000D258: add       x1, x1, #0x683
+0x0000D25C: bl        #0xb3a0
+0x0000D260: mov       w21, #0
+0x0000D264: b         #0xce8c
+0x0000D268: ldr       w2, [sp, #0x80]
+0x0000D26C: mov       w0, #1
+0x0000D270: adrp      x1, #0x18000
+0x0000D274: add       x1, x1, #0x69c
+0x0000D278: strb      w0, [sp, #0xb5]
+0x0000D27C: mov       w0, #-0x7f
+0x0000D280: bl        #0xae80
+0x0000D284: cmp       w21, #2
+0x0000D288: b.ne      #0xd120
+0x0000D28C: mov       w20, #-1
+0x0000D290: mov       w21, #0
+0x0000D294: b         #0xcd7c
+0x0000D298: adrp      x1, #0x18000
+0x0000D29C: mov       w0, #-0x7f
+0x0000D2A0: add       x1, x1, #0x6b3
+0x0000D2A4: bl        #0xb3a0
+0x0000D2A8: mov       w0, #1
+0x0000D2AC: mov       w20, #-1
+0x0000D2B0: strb      w0, [sp, #0xb5]
+0x0000D2B4: b         #0xcd7c
+0x0000D2B8: tst       w0, #0xff
+0x0000D2BC: b.ne      #0xd2e4
+0x0000D2C0: mov       x0, x20
+0x0000D2C4: bl        #0xb1b0
+0x0000D2C8: bl        #0xb040
+0x0000D2CC: mov       w2, w0
+0x0000D2D0: adrp      x1, #0x18000
+0x0000D2D4: mov       w0, #-0x7c
+0x0000D2D8: add       x1, x1, #0x6eb
+0x0000D2DC: bl        #0xae80
+0x0000D2E0: b         #0xd324
+0x0000D2E4: add       x1, sp, #0xfc0
+0x0000D2E8: mov       x0, x20
+0x0000D2EC: mov       x2, #3
+0x0000D2F0: bl        #0xa8c0
+0x0000D2F4: cmp       w0, #3
+0x0000D2F8: b.ne      #0xd300
+0x0000D2FC: bl        #0xab70
+0x0000D300: mov       x0, x20
+0x0000D304: bl        #0xb1b0
+0x0000D308: b         #0xd2c0
+0x0000D30C: adrp      x0, #0x18000
+0x0000D310: add       x0, x0, #0x6da
+0x0000D314: bl        #0xaf20
+0x0000D318: add       x0, x19, #0x6ce
+0x0000D31C: bl        #0xb920
+0x0000D320: b         #0xd2c8
+0x0000D324: mov       x0, #0
+0x0000D328: bl        #0xc7e4
+0x0000D32C: ldr       x0, [sp, #0x90]
+0x0000D330: ldr       x0, [x0, #0xe58]
+0x0000D334: ldr       x1, [sp, #0x19f8]
+0x0000D338: ldr       x2, [x0]
+0x0000D33C: subs      x1, x1, x2
+0x0000D340: mov       x2, #0
+0x0000D344: b.eq      #0xd384
+0x0000D348: bl        #0xaa20
+0x0000D34C: mov       x19, x0
+0x0000D350: mov       x0, x20
+0x0000D354: bl        #0xb1b0
+0x0000D358: mov       x0, #0
+0x0000D35C: bl        #0xc7e4
+0x0000D360: b         #0xcb28
+0x0000D364: mov       x19, x0
+0x0000D368: b         #0xd358
+0x0000D36C: cbz       w25, #0xcd8c
+0x0000D370: cmp       w25, #2
+0x0000D374: b.ne      #0xd0ac
+0x0000D378: mov       w20, #-1
+0x0000D37C: mov       w21, #1
+0x0000D380: b         #0xcd7c
+0x0000D384: mov       x0, #0
+0x0000D388: mov       x12, #0x1a00
+0x0000D38C: ldp       x29, x30, [sp]
+0x0000D390: ldp       x19, x20, [sp, #0x10]
+0x0000D394: ldp       x21, x22, [sp, #0x20]
+0x0000D398: ldp       x23, x24, [sp, #0x30]
+0x0000D39C: ldp       x25, x26, [sp, #0x40]
+0x0000D3A0: ldp       x27, x28, [sp, #0x50]
+0x0000D3A4: add       sp, sp, x12
+0x0000D3A8: ret       
 
-Target: SEN_SSL_DecryptData_Using_RSA_PublicKey 0x18100
-  VA64 at file offset 0x1FF8
-  VA32 at file offset 0x1FF8
+--- helper_172B0 VA=0x172B0 SIZE=0x100 ---
+0x000172B0: stp       x29, x30, [sp, #-0x70]!
+0x000172B4: mov       x29, sp
+0x000172B8: stp       x19, x20, [sp, #0x10]
+0x000172BC: adrp      x20, #0x72000
+0x000172C0: mov       x19, x0
+0x000172C4: ldr       x2, [x20, #0xe58]
+0x000172C8: stp       x21, x22, [sp, #0x20]
+0x000172CC: mov       x21, x1
+0x000172D0: ldr       x3, [x2]
+0x000172D4: str       x3, [sp, #0x68]
+0x000172D8: mov       x3, #0
+0x000172DC: stp       x23, x24, [sp, #0x30]
+0x000172E0: stp       x25, x26, [sp, #0x40]
+0x000172E4: bl        #0xb870
+0x000172E8: cbz       w0, #0x17364
+0x000172EC: adrp      x25, #0x5d000
+0x000172F0: adrp      x24, #0x5d000
+0x000172F4: add       x25, x25, #0x794
+0x000172F8: add       x24, x24, #0x7e2
+0x000172FC: add       x26, sp, #0x60
+0x00017300: mov       x22, #0
+0x00017304: mov       w23, #0
+0x00017308: str       wzr, [sp, #0x60]
+0x0001730C: ldrb      w4, [x25, x22]
+0x00017310: mov       x3, x24
+0x00017314: mov       x2, #4
+0x00017318: mov       w1, #1
+0x0001731C: mov       x0, x26
+0x00017320: add       x22, x22, #1
+0x00017324: bl        #0xabe0
+0x00017328: mov       x0, x26
+0x0001732C: bl        #0xaf80
+0x00017330: cmp       x22, #0x4d
+0x00017334: add       w23, w23, w0
+0x00017338: b.ne      #0x1730c
+0x0001733C: add       x0, sp, #0x58
+0x00017340: bl        #0xb2f0
+0x00017344: ldr       x0, [sp, #0x58]
+0x00017348: add       x21, x19, x21
+0x0001734C: add       w0, w23, w0, lsl #3
+0x00017350: bl        #0xad70
+0x00017354: bl        #0xac20
+0x00017358: strb      w0, [x19], #1
+0x0001735C: cmp       x19, x21
+0x00017360: b.ne      #0x17354
+0x00017364: ldr       x20, [x20, #0xe58]
+0x00017368: ldr       x0, [sp, #0x68]
+0x0001736C: ldr       x1, [x20]
+0x00017370: subs      x0, x0, x1
+0x00017374: mov       x1, #0
+0x00017378: b.eq      #0x17380
+0x0001737C: bl        #0xaa20
+0x00017380: ldp       x19, x20, [sp, #0x10]
+0x00017384: ldp       x21, x22, [sp, #0x20]
+0x00017388: ldp       x23, x24, [sp, #0x30]
+0x0001738C: ldp       x25, x26, [sp, #0x40]
+0x00017390: ldp       x29, x30, [sp], #0x70
+0x00017394: ret       
+0x00017398: stp       x29, x30, [sp, #-0x40]!
+0x0001739C: mov       x29, sp
+0x000173A0: stp       x19, x20, [sp, #0x10]
+0x000173A4: adrp      x20, #0x72000
+0x000173A8: and       w19, w0, #0xffff
+0x000173AC: ldr       x20, [x20, #0xe58]
 
-[7] ELF RELOCATIONS
+--- helper_17398 VA=0x17398 SIZE=0x100 ---
+0x00017398: stp       x29, x30, [sp, #-0x40]!
+0x0001739C: mov       x29, sp
+0x000173A0: stp       x19, x20, [sp, #0x10]
+0x000173A4: adrp      x20, #0x72000
+0x000173A8: and       w19, w0, #0xffff
+0x000173AC: ldr       x20, [x20, #0xe58]
+0x000173B0: str       xzr, [sp, #0x30]
+0x000173B4: ldr       x0, [x20]
+0x000173B8: str       x0, [sp, #0x38]
+0x000173BC: mov       x0, #0
+0x000173C0: str       x21, [sp, #0x20]
+0x000173C4: add       x0, sp, #0x30
+0x000173C8: mov       x21, x1
+0x000173CC: mov       x1, #8
+0x000173D0: bl        #0x172b0
+0x000173D4: ldr       x0, [sp, #0x30]
+0x000173D8: and       x0, x0, #0x7ffff
+0x000173DC: add       x19, x0, w19, uxth
+0x000173E0: rev16     w0, w0
+0x000173E4: mvn       x19, x19
+0x000173E8: strh      w0, [x21, #2]
+0x000173EC: rev16     w19, w19
+0x000173F0: strh      w19, [x21]
+0x000173F4: ldr       x0, [sp, #0x38]
+0x000173F8: ldr       x1, [x20]
+0x000173FC: subs      x0, x0, x1
+0x00017400: mov       x1, #0
+0x00017404: b.eq      #0x1740c
+0x00017408: bl        #0xaa20
+0x0001740C: ldp       x19, x20, [sp, #0x10]
+0x00017410: ldr       x21, [sp, #0x20]
+0x00017414: ldp       x29, x30, [sp], #0x40
+0x00017418: ret       
+0x0001741C: stp       x29, x30, [sp, #-0x40]!
+0x00017420: mov       x29, sp
+0x00017424: stp       x19, x20, [sp, #0x10]
+0x00017428: mov       x19, x4
+0x0001742C: mov       x20, x1
+0x00017430: mov       x1, x4
+0x00017434: stp       x21, x22, [sp, #0x20]
+0x00017438: mov       w21, w2
+0x0001743C: mov       x22, x0
+0x00017440: mov       w0, #9
+0x00017444: str       x23, [sp, #0x30]
+0x00017448: and       w23, w3, #0xff
+0x0001744C: bl        #0x17398
+0x00017450: add       x0, x19, #4
+0x00017454: mov       x1, #0x200
+0x00017458: bl        #0x172b0
+0x0001745C: mov       x2, x20
+0x00017460: add       x20, x19, x20
+0x00017464: mov       w0, #2
+0x00017468: strb      w0, [x19, #4]
+0x0001746C: mov       x1, x22
+0x00017470: add       x0, x19, #5
+0x00017474: bl        #0xa8b0
+0x00017478: strb      wzr, [x20, #5]
+0x0001747C: strb      w23, [x19, #0x39]
+0x00017480: ldr       x23, [sp, #0x30]
+0x00017484: stur      w21, [x19, #0x15]
+0x00017488: ldp       x19, x20, [sp, #0x10]
+0x0001748C: ldp       x21, x22, [sp, #0x20]
+0x00017490: ldp       x29, x30, [sp], #0x40
+0x00017494: ret       
 
-Section: .rela.dyn
+--- helper_1741C VA=0x1741C SIZE=0x100 ---
+0x0001741C: stp       x29, x30, [sp, #-0x40]!
+0x00017420: mov       x29, sp
+0x00017424: stp       x19, x20, [sp, #0x10]
+0x00017428: mov       x19, x4
+0x0001742C: mov       x20, x1
+0x00017430: mov       x1, x4
+0x00017434: stp       x21, x22, [sp, #0x20]
+0x00017438: mov       w21, w2
+0x0001743C: mov       x22, x0
+0x00017440: mov       w0, #9
+0x00017444: str       x23, [sp, #0x30]
+0x00017448: and       w23, w3, #0xff
+0x0001744C: bl        #0x17398
+0x00017450: add       x0, x19, #4
+0x00017454: mov       x1, #0x200
+0x00017458: bl        #0x172b0
+0x0001745C: mov       x2, x20
+0x00017460: add       x20, x19, x20
+0x00017464: mov       w0, #2
+0x00017468: strb      w0, [x19, #4]
+0x0001746C: mov       x1, x22
+0x00017470: add       x0, x19, #5
+0x00017474: bl        #0xa8b0
+0x00017478: strb      wzr, [x20, #5]
+0x0001747C: strb      w23, [x19, #0x39]
+0x00017480: ldr       x23, [sp, #0x30]
+0x00017484: stur      w21, [x19, #0x15]
+0x00017488: ldp       x19, x20, [sp, #0x10]
+0x0001748C: ldp       x21, x22, [sp, #0x20]
+0x00017490: ldp       x29, x30, [sp], #0x40
+0x00017494: ret       
+0x00017498: stp       x29, x30, [sp, #-0x20]!
+0x0001749C: mov       x1, x0
+0x000174A0: mov       x29, sp
+0x000174A4: str       x19, [sp, #0x10]
+0x000174A8: mov       x19, x0
+0x000174AC: mov       w0, #4
+0x000174B0: bl        #0x17398
+0x000174B4: add       x0, x19, #4
+0x000174B8: mov       x1, #0x200
+0x000174BC: ldr       x19, [sp, #0x10]
+0x000174C0: ldp       x29, x30, [sp], #0x20
+0x000174C4: b         #0x172b0
+0x000174C8: stp       x29, x30, [sp, #-0x20]!
+0x000174CC: mov       x29, sp
+0x000174D0: stp       x19, x20, [sp, #0x10]
+0x000174D4: mov       x19, x1
+0x000174D8: mov       w20, w0
+0x000174DC: mov       w0, #0xb
+0x000174E0: bl        #0x17398
+0x000174E4: mov       x1, #0x200
+0x000174E8: add       x0, x19, #4
+0x000174EC: bl        #0x172b0
+0x000174F0: ldrb      w1, [x19, #4]
+0x000174F4: cbnz      w1, #0x17504
+0x000174F8: mov       w0, #1
+0x000174FC: mov       w1, #1
+0x00017500: strb      w0, [x19, #4]
+0x00017504: add       x1, x19, w1, uxtb
+0x00017508: str       w20, [x1, #4]
+0x0001750C: ldp       x19, x20, [sp, #0x10]
+0x00017510: ldp       x29, x30, [sp], #0x20
+0x00017514: ret       
+0x00017518: stp       x29, x30, [sp, #-0x20]!
 
-Section: .rela.plt
+--- helper_17498 VA=0x17498 SIZE=0x100 ---
+0x00017498: stp       x29, x30, [sp, #-0x20]!
+0x0001749C: mov       x1, x0
+0x000174A0: mov       x29, sp
+0x000174A4: str       x19, [sp, #0x10]
+0x000174A8: mov       x19, x0
+0x000174AC: mov       w0, #4
+0x000174B0: bl        #0x17398
+0x000174B4: add       x0, x19, #4
+0x000174B8: mov       x1, #0x200
+0x000174BC: ldr       x19, [sp, #0x10]
+0x000174C0: ldp       x29, x30, [sp], #0x20
+0x000174C4: b         #0x172b0
+0x000174C8: stp       x29, x30, [sp, #-0x20]!
+0x000174CC: mov       x29, sp
+0x000174D0: stp       x19, x20, [sp, #0x10]
+0x000174D4: mov       x19, x1
+0x000174D8: mov       w20, w0
+0x000174DC: mov       w0, #0xb
+0x000174E0: bl        #0x17398
+0x000174E4: mov       x1, #0x200
+0x000174E8: add       x0, x19, #4
+0x000174EC: bl        #0x172b0
+0x000174F0: ldrb      w1, [x19, #4]
+0x000174F4: cbnz      w1, #0x17504
+0x000174F8: mov       w0, #1
+0x000174FC: mov       w1, #1
+0x00017500: strb      w0, [x19, #4]
+0x00017504: add       x1, x19, w1, uxtb
+0x00017508: str       w20, [x1, #4]
+0x0001750C: ldp       x19, x20, [sp, #0x10]
+0x00017510: ldp       x29, x30, [sp], #0x20
+0x00017514: ret       
+0x00017518: stp       x29, x30, [sp, #-0x20]!
+0x0001751C: mov       x2, #0x204
+0x00017520: mov       x29, sp
+0x00017524: str       x19, [sp, #0x10]
+0x00017528: mov       x19, x1
+0x0001752C: mov       x0, x19
+0x00017530: mov       w1, #0
+0x00017534: bl        #0xac30
+0x00017538: mov       x1, x19
+0x0001753C: mov       w0, #4
+0x00017540: bl        #0x17398
+0x00017544: add       x0, x19, #4
+0x00017548: mov       x1, #0x200
+0x0001754C: bl        #0x172b0
+0x00017550: mov       w0, #0
+0x00017554: ldr       x19, [sp, #0x10]
+0x00017558: ldp       x29, x30, [sp], #0x20
+0x0001755C: ret       
+0x00017560: ldrb      w2, [x1]
+0x00017564: ldrb      w3, [x1, #1]
+0x00017568: ubfiz     w2, w2, #8, #8
+0x0001756C: add       w2, w2, w3
+0x00017570: ldrb      w3, [x1, #2]
+0x00017574: ldrb      w1, [x1, #3]
+0x00017578: mvn       w2, w2
+0x0001757C: ubfiz     w3, w3, #8, #8
+0x00017580: add       w1, w3, w1
+0x00017584: sub       w1, w2, w1
+0x00017588: and       w1, w1, #0xff
+0x0001758C: strh      w1, [x0]
+0x00017590: ret       
+0x00017594: stp       x29, x30, [sp, #-0x40]!
 
-[8] AARCH64 INSTRUCTION REFERENCE SCAN
+--- helper_174C8 VA=0x174C8 SIZE=0x100 ---
+0x000174C8: stp       x29, x30, [sp, #-0x20]!
+0x000174CC: mov       x29, sp
+0x000174D0: stp       x19, x20, [sp, #0x10]
+0x000174D4: mov       x19, x1
+0x000174D8: mov       w20, w0
+0x000174DC: mov       w0, #0xb
+0x000174E0: bl        #0x17398
+0x000174E4: mov       x1, #0x200
+0x000174E8: add       x0, x19, #4
+0x000174EC: bl        #0x172b0
+0x000174F0: ldrb      w1, [x19, #4]
+0x000174F4: cbnz      w1, #0x17504
+0x000174F8: mov       w0, #1
+0x000174FC: mov       w1, #1
+0x00017500: strb      w0, [x19, #4]
+0x00017504: add       x1, x19, w1, uxtb
+0x00017508: str       w20, [x1, #4]
+0x0001750C: ldp       x19, x20, [sp, #0x10]
+0x00017510: ldp       x29, x30, [sp], #0x20
+0x00017514: ret       
+0x00017518: stp       x29, x30, [sp, #-0x20]!
+0x0001751C: mov       x2, #0x204
+0x00017520: mov       x29, sp
+0x00017524: str       x19, [sp, #0x10]
+0x00017528: mov       x19, x1
+0x0001752C: mov       x0, x19
+0x00017530: mov       w1, #0
+0x00017534: bl        #0xac30
+0x00017538: mov       x1, x19
+0x0001753C: mov       w0, #4
+0x00017540: bl        #0x17398
+0x00017544: add       x0, x19, #4
+0x00017548: mov       x1, #0x200
+0x0001754C: bl        #0x172b0
+0x00017550: mov       w0, #0
+0x00017554: ldr       x19, [sp, #0x10]
+0x00017558: ldp       x29, x30, [sp], #0x20
+0x0001755C: ret       
+0x00017560: ldrb      w2, [x1]
+0x00017564: ldrb      w3, [x1, #1]
+0x00017568: ubfiz     w2, w2, #8, #8
+0x0001756C: add       w2, w2, w3
+0x00017570: ldrb      w3, [x1, #2]
+0x00017574: ldrb      w1, [x1, #3]
+0x00017578: mvn       w2, w2
+0x0001757C: ubfiz     w3, w3, #8, #8
+0x00017580: add       w1, w3, w1
+0x00017584: sub       w1, w2, w1
+0x00017588: and       w1, w1, #0xff
+0x0001758C: strh      w1, [x0]
+0x00017590: ret       
+0x00017594: stp       x29, x30, [sp, #-0x40]!
+0x00017598: mov       x2, #0x204
+0x0001759C: mov       x29, sp
+0x000175A0: stp       x19, x20, [sp, #0x10]
+0x000175A4: adrp      x19, #0x72000
+0x000175A8: mov       x20, x1
+0x000175AC: str       x21, [sp, #0x20]
+0x000175B0: mov       x21, x0
+0x000175B4: ldr       x0, [x19, #0xe58]
+0x000175B8: ldr       x1, [x0]
+0x000175BC: str       x1, [sp, #0x38]
+0x000175C0: mov       x1, #0
+0x000175C4: mov       x0, x20
 
-[9] IMPORTANT FUNCTION DISASSEMBLY
+[11] PUBLIC KEY JSON FILES
+------------------------------------------------------------
 
-======================================================================
-_Z7xxkick2PhS_S_Pm VA=0x178DC SIZE=0x88
-======================================================================
-0x000178DC: cmp        x0, #0
-0x000178E0: ccmp       x1, #0, #4, ne
-0x000178E4: b.eq       #0x1795c
-0x000178E8: stp        x29, x30, [sp, #-0x30]!
-0x000178EC: cmp        x2, #0
-0x000178F0: ccmp       x3, #0, #4, ne
-0x000178F4: mov        x29, sp
-0x000178F8: stp        x19, x20, [sp, #0x10]
-0x000178FC: mov        x19, x2
-0x00017900: str        x21, [sp, #0x20]
-0x00017904: mov        x21, x3
-0x00017908: b.eq       #0x17948
-0x0001790C: mov        x4, x1
-0x00017910: mov        x20, x0
-0x00017914: mov        x2, #0x204
-0x00017918: mov        x0, x4
-0x0001791C: mov        w1, #0
-0x00017920: bl         #0xac30
-0x00017924: strb       wzr, [x19]
-0x00017928: mov        x3, x21
-0x0001792C: mov        x2, x19
-0x00017930: mov        x1, x0
-0x00017934: mov        x0, x20
-0x00017938: ldp        x19, x20, [sp, #0x10]
-0x0001793C: ldr        x21, [sp, #0x20]
-0x00017940: ldp        x29, x30, [sp], #0x30
-0x00017944: b          #0xa890
-0x00017948: mov        w0, #-7
-0x0001794C: ldp        x19, x20, [sp, #0x10]
-0x00017950: ldr        x21, [sp, #0x20]
-0x00017954: ldp        x29, x30, [sp], #0x30
-0x00017958: ret        
-0x0001795C: mov        w0, #-7
-0x00017960: ret        
+rootfs\share\data\key_A_public.json:
+  id: 1
+  key: <строка длиной 800 символов>
+  level: A
+  product: ARES1
+  comment: Key for developers
 
-======================================================================
-_Z6xxhop2PhPcmP8pubKeyIdmhS_Pa VA=0x17964 SIZE=0x1D4
-======================================================================
-0x00017964: stp        x29, x30, [sp, #-0x70]!
-0x00017968: mov        x29, sp
-0x0001796C: stp        x23, x24, [sp, #0x30]
-0x00017970: adrp       x23, #0x72000
-0x00017974: stp        x27, x28, [sp, #0x50]
-0x00017978: mov        x27, x0
-0x0001797C: cmp        x27, #0
-0x00017980: ldr        x0, [x23, #0xe58]
-0x00017984: stp        x21, x22, [sp, #0x20]
-0x00017988: mov        x21, x1
-0x0001798C: ldr        x1, [x0]
-0x00017990: str        x1, [sp, #0x68]
-0x00017994: mov        x1, #0
-0x00017998: stp        x19, x20, [sp, #0x10]
-0x0001799C: ccmp       x21, #0, #4, ne
-0x000179A0: stp        x25, x26, [sp, #0x40]
-0x000179A4: b.eq       #0x17b14
-0x000179A8: cmp        x2, #0
-0x000179AC: mov        x22, x2
-0x000179B0: mov        x19, x3
-0x000179B4: ccmp       x3, #0, #4, ne
-0x000179B8: b.eq       #0x17b14
-0x000179BC: cmp        x4, #0
-0x000179C0: mov        x26, x4
-0x000179C4: mov        x20, x6
-0x000179C8: ccmp       x6, #0, #4, ne
-0x000179CC: b.eq       #0x17b14
-0x000179D0: mov        x24, x7
-0x000179D4: cbz        x7, #0x17b14
-0x000179D8: and        w25, w5, #0xff
-0x000179DC: mov        x0, x6
-0x000179E0: mov        x2, #0x204
-0x000179E4: bl         #0xac30
-0x000179E8: mov        w0, #1
-0x000179EC: strb       w0, [x24]
-0x000179F0: mov        x0, x19
-0x000179F4: mov        w28, #-1
-0x000179F8: mov        x1, #0
-0x000179FC: ldr        w2, [x0]
-0x00017A00: cmp        w2, #1
-0x00017A04: b.ne       #0x17a0c
-0x00017A08: ldr        w28, [x0, #4]
-0x00017A0C: add        x1, x1, #1
-0x00017A10: add        x0, x0, #8
-0x00017A14: cmp        x26, x1
-0x00017A18: b.ne       #0x179fc
-0x00017A1C: add        x0, sp, #0x66
-0x00017A20: mov        x1, x27
-0x00017A24: strh       wzr, [sp, #0x66]
-0x00017A28: bl         #0xb050
-0x00017A2C: ldrh       w0, [sp, #0x66]
-0x00017A30: cmp        w0, #1
-0x00017A34: b.eq       #0x17a70
-0x00017A38: mov        x0, x21
-0x00017A3C: mov        x4, x20
-0x00017A40: mov        w2, w28
-0x00017A44: mov        x1, x22
-0x00017A48: mov        w3, #0
-0x00017A4C: bl         #0x1741c
-0x00017A50: mov        w0, #-1
-0x00017A54: ldr        x23, [x23, #0xe58]
-0x00017A58: ldr        x1, [sp, #0x68]
-0x00017A5C: ldr        x2, [x23]
-0x00017A60: subs       x1, x1, x2
-0x00017A64: mov        x2, #0
-0x00017A68: b.eq       #0x17b1c
-0x00017A6C: bl         #0xaa20
-0x00017A70: ldrb       w1, [x27, #4]
-0x00017A74: cmp        w1, #0x42
-0x00017A78: b.eq       #0x17aac
-0x00017A7C: cmp        w1, #0x43
-0x00017A80: b.eq       #0x17b00
-0x00017A84: cmp        w1, #0x41
-0x00017A88: b.eq       #0x17b0c
-0x00017A8C: mov        x4, x20
-0x00017A90: mov        w3, #0
-0x00017A94: mov        x0, x21
-0x00017A98: mov        w2, w28
-0x00017A9C: mov        x1, x22
-0x00017AA0: bl         #0x1741c
-0x00017AA4: mov        w0, #-3
-0x00017AA8: b          #0x17a54
-0x00017AAC: mov        w25, w0
-0x00017AB0: mov        w27, #2
-0x00017AB4: mov        w2, #-1
-0x00017AB8: mov        x0, #0
-0x00017ABC: ldr        w1, [x19]
-0x00017AC0: cmp        w27, w1
-0x00017AC4: b.ne       #0x17acc
-0x00017AC8: ldr        w2, [x19, #4]
-0x00017ACC: add        x0, x0, #1
-0x00017AD0: add        x19, x19, #8
-0x00017AD4: cmp        x26, x0
-0x00017AD8: b.hi       #0x17abc
-0x00017ADC: mov        x4, x20
-0x00017AE0: mov        w3, w25
-0x00017AE4: tbnz       w2, #0x1f, #0x17a94
-0x00017AE8: mov        x0, x21
-0x00017AEC: mov        x1, x22
-0x00017AF0: bl         #0x1741c
-0x00017AF4: strb       w27, [x24]
-0x00017AF8: mov        w0, #0
-0x00017AFC: b          #0x17a54
-0x00017B00: mov        w25, w0
-0x00017B04: mov        w27, w0
-0x00017B08: b          #0x17ab4
-0x00017B0C: mov        w27, #3
-0x00017B10: b          #0x17ab4
-0x00017B14: mov        w0, #-7
-0x00017B18: b          #0x17a54
-0x00017B1C: ldp        x19, x20, [sp, #0x10]
-0x00017B20: ldp        x21, x22, [sp, #0x20]
-0x00017B24: ldp        x23, x24, [sp, #0x30]
-0x00017B28: ldp        x25, x26, [sp, #0x40]
-0x00017B2C: ldp        x27, x28, [sp, #0x50]
-0x00017B30: ldp        x29, x30, [sp], #0x70
-0x00017B34: ret        
+rootfs\share\data\key_B_public.json:
+  level: B
+  id: 2
+  product: 251HDslrDiadem
+  comment: 251H_Dslr-Diadem 241H_DslrArgo-Diadem
+  key: <строка длиной 800 символов>
 
-======================================================================
-_Z7xxstep2PhS_S_PiS0_S_ VA=0x17B38 SIZE=0x1B4
-======================================================================
-0x00017B38: stp        x29, x30, [sp, #-0xc0]!
-0x00017B3C: mov        x29, sp
-0x00017B40: stp        x21, x22, [sp, #0x20]
-0x00017B44: adrp       x22, #0x72000
-0x00017B48: stp        x19, x20, [sp, #0x10]
-0x00017B4C: mov        x19, x0
-0x00017B50: mov        x20, x1
-0x00017B54: ldr        x0, [x22, #0xe58]
-0x00017B58: stp        x23, x24, [sp, #0x30]
-0x00017B5C: cmp        x19, #0
-0x00017B60: ldr        x1, [x0]
-0x00017B64: str        x1, [sp, #0xb8]
-0x00017B68: mov        x1, #0
-0x00017B6C: stp        x25, x26, [sp, #0x40]
-0x00017B70: ccmp       x20, #0, #4, ne
-0x00017B74: b.eq       #0x17ccc
-0x00017B78: cmp        x2, #0
-0x00017B7C: mov        x21, x2
-0x00017B80: mov        x23, x3
-0x00017B84: ccmp       x3, #0, #4, ne
-0x00017B88: b.eq       #0x17ccc
-0x00017B8C: cmp        x4, #0
-0x00017B90: mov        x25, x4
-0x00017B94: mov        x24, x5
-0x00017B98: ccmp       x5, #0, #4, ne
-0x00017B9C: b.eq       #0x17ccc
-0x00017BA0: mov        x2, #0x204
-0x00017BA4: mov        x0, x21
-0x00017BA8: bl         #0xac30
-0x00017BAC: str        wzr, [x23]
-0x00017BB0: str        wzr, [x25]
-0x00017BB4: mov        x2, #0x204
-0x00017BB8: mov        w1, #0
-0x00017BBC: mov        x0, x24
-0x00017BC0: add        x26, sp, #0x56
-0x00017BC4: bl         #0xac30
-0x00017BC8: mov        x0, x26
-0x00017BCC: mov        x1, x20
-0x00017BD0: strh       wzr, [sp, #0x56]
-0x00017BD4: bl         #0xb050
-0x00017BD8: ldrh       w0, [sp, #0x56]
-0x00017BDC: cmp        w0, #9
-0x00017BE0: b.eq       #0x17c10
-0x00017BE4: mov        w0, #0
-0x00017BE8: mov        x1, x21
-0x00017BEC: bl         #0x174c8
-0x00017BF0: mov        w0, #-1
-0x00017BF4: ldr        x22, [x22, #0xe58]
-0x00017BF8: ldr        x1, [sp, #0xb8]
-0x00017BFC: ldr        x2, [x22]
-0x00017C00: subs       x1, x1, x2
-0x00017C04: mov        x2, #0
-0x00017C08: b.eq       #0x17cd4
-0x00017C0C: bl         #0xaa20
-0x00017C10: mov        x0, x26
-0x00017C14: mov        x1, x19
-0x00017C18: bl         #0xb050
-0x00017C1C: ldrh       w0, [sp, #0x56]
-0x00017C20: cmp        w0, #0xa
-0x00017C24: b.ne       #0x17be4
-0x00017C28: ldur       w0, [x19, #6]
-0x00017C2C: str        w0, [x25]
-0x00017C30: stp        xzr, xzr, [sp, #0x78]
-0x00017C34: ldrb       w0, [x19, #4]
-0x00017C38: stp        xzr, xzr, [sp, #0x88]
-0x00017C3C: cmp        w0, #4
-0x00017C40: stp        xzr, xzr, [sp, #0x98]
-0x00017C44: stp        xzr, xzr, [sp, #0xa8]
-0x00017C48: b.ls       #0x17be4
-0x00017C4C: and        x0, x0, #0xff
-0x00017C50: add        x20, x20, #0x19
-0x00017C54: add        x0, x0, #4
-0x00017C58: add        x1, sp, #0x78
-0x00017C5C: add        x19, x19, x0
-0x00017C60: mov        x5, #0
-0x00017C64: mov        x4, #0x20
-0x00017C68: mov        w0, #1
-0x00017C6C: ldp        x2, x3, [x19]
-0x00017C70: stp        x2, x3, [sp, #0x78]
-0x00017C74: ldp        x2, x3, [x19, #0x10]
-0x00017C78: stp        x2, x3, [sp, #0x88]
-0x00017C7C: add        x19, sp, #0x58
-0x00017C80: ldp        x2, x3, [x20]
-0x00017C84: stp        x2, x3, [sp, #0x98]
-0x00017C88: ldp        x2, x3, [x20, #0x10]
-0x00017C8C: stp        x2, x3, [x1, #0x30]
-0x00017C90: mov        x3, x19
-0x00017C94: mov        x2, #0x40
-0x00017C98: bl         #0xb830
-0x00017C9C: mov        x0, #0
-0x00017CA0: ldrb       w1, [x19, x0]
-0x00017CA4: strb       w1, [x24, x0]
-0x00017CA8: add        x0, x0, #1
-0x00017CAC: cmp        x0, #0x20
-0x00017CB0: b.ne       #0x17ca0
-0x00017CB4: str        wzr, [x23]
-0x00017CB8: mov        w0, #0
-0x00017CBC: mov        x1, x21
-0x00017CC0: bl         #0x174c8
-0x00017CC4: mov        w0, #0
-0x00017CC8: b          #0x17bf4
-0x00017CCC: mov        w0, #-7
-0x00017CD0: b          #0x17bf4
-0x00017CD4: ldp        x19, x20, [sp, #0x10]
-0x00017CD8: ldp        x21, x22, [sp, #0x20]
-0x00017CDC: ldp        x23, x24, [sp, #0x30]
-0x00017CE0: ldp        x25, x26, [sp, #0x40]
-0x00017CE4: ldp        x29, x30, [sp], #0xc0
-0x00017CE8: ret        
+rootfs\share\data\key_C_public.json:
+  level: C
+  id: 3
+  product: 251HDslrDiadem
+  comment: 251H_Dslr-Diadem 241H_DslrArgo-Diadem
+  key: <строка длиной 800 символов>
 
-======================================================================
-_Z7xxjump2PhS_iS_PiPcmS_ VA=0x17CEC SIZE=0x25C
-======================================================================
-0x00017CEC: stp        x29, x30, [sp, #-0xa0]!
-0x00017CF0: mov        x29, sp
-0x00017CF4: stp        x21, x22, [sp, #0x20]
-0x00017CF8: adrp       x22, #0x72000
-0x00017CFC: str        x27, [sp, #0x50]
-0x00017D00: mov        x27, x0
-0x00017D04: ldr        x0, [x22, #0xe58]
-0x00017D08: stp        x19, x20, [sp, #0x10]
-0x00017D0C: cmp        x27, #0
-0x00017D10: stp        x23, x24, [sp, #0x30]
-0x00017D14: mov        x23, x1
-0x00017D18: ccmp       x23, #0, #4, ne
-0x00017D1C: stp        x25, x26, [sp, #0x40]
-0x00017D20: sub        sp, sp, #0x10
-0x00017D24: ldr        x1, [x0]
-0x00017D28: str        x1, [x29, #0x98]
-0x00017D2C: mov        x1, #0
-0x00017D30: b.eq       #0x17f1c
-0x00017D34: cmp        w2, #0
-0x00017D38: mov        w19, w2
-0x00017D3C: mov        x26, x3
-0x00017D40: ccmp       x3, #0, #4, gt
-0x00017D44: b.eq       #0x17f1c
-0x00017D48: cmp        x4, #0
-0x00017D4C: mov        x21, x4
-0x00017D50: mov        x24, x5
-0x00017D54: ccmp       x5, #0, #4, ne
-0x00017D58: b.eq       #0x17f1c
-0x00017D5C: cmp        x6, #0
-0x00017D60: mov        x25, x6
-0x00017D64: mov        x20, x7
-0x00017D68: ccmp       x7, #0, #4, ne
-0x00017D6C: b.eq       #0x17f1c
-0x00017D70: mov        x2, #0x204
-0x00017D74: mov        x0, x7
-0x00017D78: bl         #0xac30
-0x00017D7C: strh       wzr, [x29, #0x6e]
-0x00017D80: add        x0, x29, #0x6e
-0x00017D84: mov        x1, x27
-0x00017D88: bl         #0xb050
-0x00017D8C: ldrh       w0, [x29, #0x6e]
-0x00017D90: cmp        w0, #0xc
-0x00017D94: b.eq       #0x17dc0
-0x00017D98: mov        w19, #-1
-0x00017D9C: mov        x0, x20
-0x00017DA0: bl         #0x17498
-0x00017DA4: ldr        x22, [x22, #0xe58]
-0x00017DA8: ldr        x0, [x29, #0x98]
-0x00017DAC: ldr        x1, [x22]
-0x00017DB0: subs       x0, x0, x1
-0x00017DB4: mov        x1, #0
-0x00017DB8: b.eq       #0x17f24
-0x00017DBC: bl         #0xaa20
-0x00017DC0: ldr        w0, [x21]
-0x00017DC4: sub        w19, w19, w0
-0x00017DC8: cmp        w19, #0x200
-0x00017DCC: b.le       #0x17dfc
-0x00017DD0: add        x1, x27, #4
-0x00017DD4: add        x0, x26, w0, sxtw
-0x00017DD8: mov        x2, #0x200
-0x00017DDC: bl         #0xa8b0
-0x00017DE0: ldr        w0, [x21]
-0x00017DE4: mov        x1, x20
-0x00017DE8: mov        w19, #2
-0x00017DEC: add        w0, w0, #0x200
-0x00017DF0: str        w0, [x21]
-0x00017DF4: bl         #0x174c8
-0x00017DF8: b          #0x17da4
-0x00017DFC: cmp        w19, #0
-0x00017E00: b.le       #0x17d98
-0x00017E04: sxtw       x2, w19
-0x00017E08: add        x1, x27, #4
-0x00017E0C: add        x0, x26, w0, sxtw
-0x00017E10: bl         #0xa8b0
-0x00017E14: ldr        w6, [x21]
-0x00017E18: stp        xzr, xzr, [x29, #0x78]
-0x00017E1C: add        w19, w19, w6
-0x00017E20: str        w19, [x21]
-0x00017E24: sxtw       x6, w19
-0x00017E28: mov        x19, sp
-0x00017E2C: add        x0, x6, #0xf
-0x00017E30: stp        xzr, xzr, [x29, #0x88]
-0x00017E34: and        x1, x0, #0xfffffffffffffff0
-0x00017E38: and        x0, x0, #0xffffffffffff0000
-0x00017E3C: sub        x0, sp, x0
-0x00017E40: cmp        sp, x0
-0x00017E44: b.eq       #0x17e54
-0x00017E48: sub        sp, sp, #0x10, lsl #12
-0x00017E4C: str        xzr, [sp, #0x400]
-0x00017E50: b          #0x17e40
-0x00017E54: and        x0, x1, #0xffff
-0x00017E58: sub        sp, sp, x0
-0x00017E5C: cmp        x0, #0x400
-0x00017E60: str        xzr, [sp]
-0x00017E64: b.lo       #0x17e6c
-0x00017E68: str        xzr, [sp, #0x400]
-0x00017E6C: add        x21, sp, #0x10
-0x00017E70: add        x0, sp, #0x11
-0x00017E74: strb       wzr, [sp, #0x10]
-0x00017E78: add        x0, x0, #1
-0x00017E7C: sub        x1, x6, x0
-0x00017E80: cmn        x21, x1
-0x00017E84: b.mi       #0x17e90
-0x00017E88: sturb      wzr, [x0, #-1]
-0x00017E8C: b          #0x17e78
-0x00017E90: add        x7, x29, #0x70
-0x00017E94: mov        x5, x21
-0x00017E98: mov        x4, x6
-0x00017E9C: mov        x3, x26
-0x00017EA0: mov        x2, x25
-0x00017EA4: mov        x1, x24
-0x00017EA8: mov        w0, #1
-0x00017EAC: str        xzr, [x29, #0x70]
-0x00017EB0: bl         #0xb080
-0x00017EB4: cbnz       w0, #0x17ee4
-0x00017EB8: ldr        x2, [x29, #0x70]
-0x00017EBC: cmp        x2, #0x20
-0x00017EC0: b.hi       #0x17ee4
-0x00017EC4: add        x1, x29, #0x78
-0x00017EC8: mov        x0, #0
-0x00017ECC: cmp        x2, x0
-0x00017ED0: b.eq       #0x17ef8
-0x00017ED4: ldrb       w3, [x21, x0]
-0x00017ED8: strb       w3, [x1, x0]
-0x00017EDC: add        x0, x0, #1
-0x00017EE0: b          #0x17ecc
-0x00017EE4: mov        sp, x19
-0x00017EE8: mov        x0, x20
-0x00017EEC: mov        w19, #-2
-0x00017EF0: bl         #0x17498
-0x00017EF4: b          #0x17da4
-0x00017EF8: mov        x0, x23
-0x00017EFC: mov        x2, #0x20
-0x00017F00: mov        sp, x19
-0x00017F04: bl         #0xab80
-0x00017F08: mov        w19, w0
-0x00017F0C: cbnz       w0, #0x17ee8
-0x00017F10: mov        x0, x20
-0x00017F14: bl         #0x17498
-0x00017F18: b          #0x17da4
-0x00017F1C: mov        w19, #-7
-0x00017F20: b          #0x17da4
-0x00017F24: mov        sp, x29
-0x00017F28: mov        w0, w19
-0x00017F2C: ldp        x19, x20, [sp, #0x10]
-0x00017F30: ldp        x21, x22, [sp, #0x20]
-0x00017F34: ldp        x23, x24, [sp, #0x30]
-0x00017F38: ldp        x25, x26, [sp, #0x40]
-0x00017F3C: ldr        x27, [sp, #0x50]
-0x00017F40: ldp        x29, x30, [sp], #0xa0
-0x00017F44: ret        
+[12] RELATED ROOTFS FILES
+------------------------------------------------------------
+rootfs\bin\adjstctl.elf -> authentication, JET_AUTHENTICATION
+rootfs\bin\btconfig -> authentication
+rootfs\bin\checkServerCert -> ssh
+rootfs\bin\create_host_key.sh -> ssh
+rootfs\bin\get_finger_print.sh -> ssh
+rootfs\bin\openssl -> authentication
+rootfs\bin\ssh-keygen -> ssh, authentication
+rootfs\bin\ssh_account_lock_recorder -> ssh
+rootfs\bin\ssh_session_monitoring -> ssh
+rootfs\bin\top -> ssh
+rootfs\bin\wcnssfilter.elf -> authentication
+rootfs\bin\wpa_cli -> authentication
+rootfs\bin\wpa_supplicant -> ssh, authentication
+rootfs\codec\vcd_firmware_imola3.bin -> ssh
+rootfs\data\ai_dict\default\default.aa -> ssh
+rootfs\data\ai_dict\default\default.ab -> ssh
+rootfs\data\ai_dict\default\default.ac -> ssh
+rootfs\data\ai_dict\default\default.ad -> ssh
+rootfs\data\ai_dict\default\default.ae -> ssh
+rootfs\kmod\cfg80211.ko -> authentication
+rootfs\kmod\upm.ko -> authentication
+rootfs\kmod\wlan.ko -> authentication
+rootfs\lib\dataflowInfraFramework.so -> ssh
+rootfs\lib\libbluetoothdefault_qca.so -> ssh, authentication
+rootfs\lib\libckteec.so -> authentication
+rootfs\lib\libckteec.so.0 -> authentication
+rootfs\lib\libckteec.so.0.1 -> authentication
+rootfs\lib\libckteec.so.0.1.0 -> authentication
+rootfs\lib\libcurl.so.4 -> ssh, authentication
+rootfs\lib\libcurl.so.4.8.0 -> ssh, authentication
+rootfs\lib\libdns-export.so.1109.0.1 -> ssh
+rootfs\lib\libGetLog.so -> authentication, JET_AUTHENTICATION
+rootfs\lib\libgpg-error.so.0.28.0 -> authentication
+rootfs\lib\libIMDB.so -> ssh
+rootfs\lib\libInfraAdjMedia.so -> authentication, JET_AUTHENTICATION
+rootfs\lib\libInfraBluetoothLowEnergy.so -> ssh
+rootfs\lib\libInfraCryptCore.so -> ssh, authentication
+rootfs\lib\libInfraFtpClient.so -> ssh
+rootfs\lib\libInfraMFi.so -> authentication
+rootfs\lib\libInfraMFiUsbConnectionManager.so -> authentication
+rootfs\lib\libInfraPtpControl.so -> usbif
+rootfs\lib\libInfraRemote.so -> ssh, authentication
+rootfs\lib\libInfraSSHManager.so -> ssh
+rootfs\lib\libInfraUsbCmn.so -> senif, usbif
+rootfs\lib\libJiritsu.so -> authentication, JET_AUTHENTICATION
+rootfs\lib\libkvsWebrtcClient.so -> ssh, authentication
+rootfs\lib\libmintx.so -> ssh, authentication
+rootfs\lib\libmount.so.1.1.0 -> ssh
+rootfs\lib\libmpr.so -> ssh
+rootfs\lib\libNetCommon.so -> ssh
+rootfs\lib\libNetService.so -> ssh, authentication
+rootfs\lib\libnss_ssh.so.2 -> ssh
+rootfs\lib\libObj.so -> senif, usbif, MappedMemory
+rootfs\lib\libprocps.so.8.0.2 -> ssh
+rootfs\lib\librtmp.so.0 -> authentication
+rootfs\lib\libsencore.so -> senif, usbif, authentication, MappedMemory, JET_AUTHENTICATION
+rootfs\lib\libsystemd.so.0.28.0 -> ssh, authentication
+rootfs\lib\libtinfo.so.5.9 -> ssh
+rootfs\lib\libtinfo.so.6.2 -> ssh
+rootfs\lib\libtirpc.so.3.0.0 -> authentication
+rootfs\lib\libUsbControl.so -> usbif
+rootfs\lib\libWiredLanResource.so -> ssh
+rootfs\lib\aarch64-linux-gnu\libbrotlicommon.so.1.0.7 -> ssh
+rootfs\lib\aarch64-linux-gnu\libcrypto.so.3 -> ssh, authentication
+rootfs\lib\aarch64-linux-gnu\libevent-2.1.so.7.0.0 -> authentication
+rootfs\lib\aarch64-linux-gnu\libgio-2.0.so.0.6400.6 -> authentication
+rootfs\lib\aarch64-linux-gnu\libgssapi_krb5.so.2.2 -> authentication
+rootfs\lib\aarch64-linux-gnu\libk5crypto.so.3.1 -> ssh
+rootfs\lib\aarch64-linux-gnu\libkrb5.so.3.3 -> authentication
+rootfs\lib\aarch64-linux-gnu\liblz4.so.1.9.2 -> ssh
+rootfs\lib\aarch64-linux-gnu\libpcap.so.1.9.1-3ubuntu1.20.04.1 -> authentication
+rootfs\lib\aarch64-linux-gnu\libssh.so.4.8.4 -> ssh, authentication
+rootfs\lib\aarch64-linux-gnu\libssh2.so.1.0.1 -> ssh, authentication
+rootfs\lib\firmware\amss.bin -> authentication
+rootfs\lib\firmware\Data.msc -> authentication
+rootfs\lib\security\pam_cracklib.so -> authentication
+rootfs\lib\security\pam_extrausers.so -> authentication
+rootfs\lib\security\pam_selinux.so -> ssh
+rootfs\lib\security\pam_systemd.so -> ssh, authentication
+rootfs\lib\security\pam_unix.so -> authentication
+rootfs\sbin\dhcpcd -> authentication
+rootfs\sbin\iw -> ssh, authentication
+rootfs\sbin\sshd -> ssh, authentication
+rootfs\sbin\tcpdump -> ssh, authentication
+rootfs\scenario\AVBB_SCN_START_HDMI.so -> authentication, JET_AUTHENTICATION
+rootfs\scenario\AVBB_SCN_START_HDMI_INPUT.so -> authentication, JET_AUTHENTICATION
+rootfs\scenario\AVBB_SCN_START_HDMI_INPUT_SUB.so -> authentication, JET_AUTHENTICATION
+rootfs\scenario\AVBB_SCN_START_HDMI_SUB.so -> authentication, JET_AUTHENTICATION
+rootfs\scenario\AVBB_SCN_START_PANELEVF.so -> ssh, authentication, JET_AUTHENTICATION
+rootfs\scenario\AVBB_SCN_START_VIDEO.so -> authentication, JET_AUTHENTICATION
+rootfs\scenario\AVBB_SCN_STOP_HDMI.so -> authentication, JET_AUTHENTICATION
+rootfs\scenario\AVBB_SCN_STOP_HDMI_INPUT.so -> authentication, JET_AUTHENTICATION
+rootfs\scenario\AVBB_SCN_STOP_PANELEVF.so -> authentication, JET_AUTHENTICATION
+rootfs\scenario\AVBB_SCN_STOP_VIDEO.so -> authentication, JET_AUTHENTICATION
+rootfs\share\app\area_check_data.dat -> ssh, authentication
+rootfs\share\app\area_check_data_vertical.dat -> ssh, authentication
+rootfs\share\app\string_arabic_f.uxc -> ssh
+rootfs\share\app\string_brazilianportuguese_f.uxc -> ssh
+rootfs\share\app\string_bulgarian_f.uxc -> ssh
+rootfs\share\app\string_croatian_f.uxc -> ssh
+rootfs\share\app\string_czech_f.uxc -> ssh
+rootfs\share\app\string_danish.uxc -> ssh
+rootfs\share\app\string_danish_f.uxc -> ssh
+rootfs\share\app\string_dutch_f.uxc -> ssh
+rootfs\share\app\string_english_f.uxc -> ssh, authentication
+rootfs\share\app\string_english_func_j.uxc -> authentication
+rootfs\share\app\string_english_g.uxc -> authentication
+rootfs\share\app\string_english_horizontal.uxc -> authentication
+rootfs\share\app\string_english_vertical.uxc -> authentication
+rootfs\share\app\string_finnish_f.uxc -> ssh
+rootfs\share\app\string_french_f.uxc -> ssh
+rootfs\share\app\string_german_f.uxc -> ssh
+rootfs\share\app\string_greek_f.uxc -> ssh
+rootfs\share\app\string_hindi_f.uxc -> ssh
+rootfs\share\app\string_hungarian_f.uxc -> ssh
+rootfs\share\app\string_indonesia_f.uxc -> ssh
+rootfs\share\app\string_italian_f.uxc -> ssh
+rootfs\share\app\string_japanese_f.uxc -> ssh
+rootfs\share\app\string_korean_f.uxc -> ssh
+rootfs\share\app\string_malay_f.uxc -> ssh
+rootfs\share\app\string_norwegian_f.uxc -> ssh
+rootfs\share\app\string_persian_f.uxc -> ssh
+rootfs\share\app\string_polish_f.uxc -> ssh
+rootfs\share\app\string_portuguese_f.uxc -> ssh
+rootfs\share\app\string_romanian_f.uxc -> ssh
+rootfs\share\app\string_russian_f.uxc -> ssh
+rootfs\share\app\string_simplifiedchinese_f.uxc -> ssh
+rootfs\share\app\string_spanish_f.uxc -> ssh
+rootfs\share\app\string_swedish_f.uxc -> ssh
+rootfs\share\app\string_thai_f.uxc -> ssh
+rootfs\share\app\string_traditionalchinese_f.uxc -> ssh
+rootfs\share\app\string_turkish_f.uxc -> ssh
+rootfs\share\app\string_ukrainian_f.uxc -> ssh
+rootfs\share\app\string_vietnamese_f.uxc -> ssh
+rootfs\share\data\kikilog_pub.pem -> ssh
+rootfs\share\network\cert\RTMPcert.pem -> ssh, authentication
+rootfs\share\screenreader\arabic.bin -> ssh
+rootfs\share\screenreader\arabic_info.txt -> authentication
+rootfs\share\screenreader\brazilianportuguese_info.txt -> authentication
+rootfs\share\screenreader\czech_info.txt -> authentication
+rootfs\share\screenreader\danish.bin -> ssh
+rootfs\share\screenreader\danish_info.txt -> authentication
+rootfs\share\screenreader\dutch_info.txt -> authentication
+rootfs\share\screenreader\english_info.txt -> authentication
+rootfs\share\screenreader\finnish.bin -> ssh
+rootfs\share\screenreader\finnish_info.txt -> authentication
+rootfs\share\screenreader\french_info.txt -> authentication
+rootfs\share\screenreader\german_info.txt -> authentication
+rootfs\share\screenreader\greek_info.txt -> authentication
+rootfs\share\screenreader\hindi_info.txt -> authentication
+rootfs\share\screenreader\hungarian_info.txt -> authentication
+rootfs\share\screenreader\indonesia_info.txt -> authentication
+rootfs\share\screenreader\italian.bin -> ssh
+rootfs\share\screenreader\italian_info.txt -> authentication
+rootfs\share\screenreader\japanese.bin -> ssh
+rootfs\share\screenreader\japanese_info.txt -> authentication
+rootfs\share\screenreader\korean_info.txt -> authentication
+rootfs\share\screenreader\norwegian_info.txt -> authentication
+rootfs\share\screenreader\polish_info.txt -> authentication
+rootfs\share\screenreader\portuguese.bin -> ssh
+rootfs\share\screenreader\portuguese_info.txt -> authentication
+rootfs\share\screenreader\russian_info.txt -> authentication
+rootfs\share\screenreader\simplifiedchinese.bin -> ssh
+rootfs\share\screenreader\simplifiedchinese_info.txt -> authentication
+rootfs\share\screenreader\spanish.bin -> ssh
+rootfs\share\screenreader\spanish_info.txt -> authentication
+rootfs\share\screenreader\swedish_info.txt -> authentication
+rootfs\share\screenreader\thai_info.txt -> authentication
+rootfs\share\screenreader\traditionalchinese.bin -> ssh
+rootfs\share\screenreader\traditionalchinese_info.txt -> authentication
+rootfs\share\screenreader\turkish.bin -> ssh
+rootfs\share\screenreader\turkish_info.txt -> authentication
+rootfs\share\screenreader\ukrainian.bin -> ssh
+rootfs\share\screenreader\ukrainian_info.txt -> authentication
 
-======================================================================
-SEN_SSL_GenerateRandomData VA=0x17F48 SIZE=0x38
-======================================================================
-0x00017F48: cmp        x0, #0
-0x00017F4C: ccmp       x1, #0, #4, ne
-0x00017F50: b.eq       #0x17f74
-0x00017F54: stp        x29, x30, [sp, #-0x10]!
-0x00017F58: mov        x29, sp
-0x00017F5C: bl         #0xb480
-0x00017F60: cmp        w0, #0
-0x00017F64: ldp        x29, x30, [sp], #0x10
-0x00017F68: mov        w0, #-0xffffffff80000000
-0x00017F6C: csel       w0, w0, wzr, le
-0x00017F70: ret        
-0x00017F74: mov        w0, #2
-0x00017F78: movk       w0, #0x8000, lsl #16
-0x00017F7C: ret        
+Проверено файлов: 1175
 
-======================================================================
-SEN_SSL_GenerateDigestData VA=0x17F80 SIZE=0x180
-======================================================================
-0x00017F80: stp        x29, x30, [sp, #-0xe0]!
-0x00017F84: mov        x29, sp
-0x00017F88: stp        x19, x20, [sp, #0x10]
-0x00017F8C: adrp       x20, #0x72000
-0x00017F90: stp        x23, x24, [sp, #0x30]
-0x00017F94: mov        x24, x1
-0x00017F98: cmp        x24, #0
-0x00017F9C: ldr        x1, [x20, #0xe58]
-0x00017FA0: stp        x25, x26, [sp, #0x40]
-0x00017FA4: mov        x25, x2
-0x00017FA8: ldr        x2, [x1]
-0x00017FAC: str        x2, [sp, #0xd8]
-0x00017FB0: mov        x2, #0
-0x00017FB4: stp        x21, x22, [sp, #0x20]
-0x00017FB8: ccmp       w0, #1, #0, ne
-0x00017FBC: stp        xzr, xzr, [sp, #0x58]
-0x00017FC0: stp        xzr, xzr, [sp, #0x68]
-0x00017FC4: stp        xzr, xzr, [sp, #0x78]
-0x00017FC8: stp        xzr, xzr, [sp, #0x88]
-0x00017FCC: b.eq       #0x17ff4
-0x00017FD0: mov        w0, #2
-0x00017FD4: movk       w0, #0x8000, lsl #16
-0x00017FD8: ldr        x20, [x20, #0xe58]
-0x00017FDC: ldr        x1, [sp, #0xd8]
-0x00017FE0: ldr        x2, [x20]
-0x00017FE4: subs       x1, x1, x2
-0x00017FE8: mov        x2, #0
-0x00017FEC: b.eq       #0x180e8
-0x00017FF0: bl         #0xaa20
-0x00017FF4: cmp        x25, #0
-0x00017FF8: mov        x21, x3
-0x00017FFC: ccmp       x3, #0, #4, ne
-0x00018000: b.eq       #0x17fd0
-0x00018004: mov        x23, x4
-0x00018008: cbz        x4, #0x17fd0
-0x0001800C: mov        x22, x5
-0x00018010: bl         #0xb6e0
-0x00018014: mov        x26, x0
-0x00018018: str        wzr, [sp, #0x54]
-0x0001801C: stp        xzr, xzr, [sp, #0x98]
-0x00018020: stp        xzr, xzr, [sp, #0xa8]
-0x00018024: stp        xzr, xzr, [sp, #0xb8]
-0x00018028: stp        xzr, xzr, [sp, #0xc8]
-0x0001802C: bl         #0xb1e0
-0x00018030: mov        x19, x0
-0x00018034: cbz        x0, #0x1806c
-0x00018038: mov        x1, x26
-0x0001803C: mov        x2, #0
-0x00018040: bl         #0xaed0
-0x00018044: cmp        w0, #0
-0x00018048: b.le       #0x18064
-0x0001804C: mov        x2, x25
-0x00018050: mov        x1, x24
-0x00018054: mov        x0, x19
-0x00018058: bl         #0xb8c0
-0x0001805C: cmp        w0, #0
-0x00018060: b.gt       #0x18074
-0x00018064: mov        x0, x19
-0x00018068: bl         #0xb790
-0x0001806C: mov        w0, #-0x7ffffffd
-0x00018070: b          #0x17fd8
-0x00018074: add        x24, sp, #0x98
-0x00018078: add        x2, sp, #0x54
-0x0001807C: mov        x1, x24
-0x00018080: mov        x0, x19
-0x00018084: bl         #0xada0
-0x00018088: cmp        w0, #0
-0x0001808C: mov        x0, x19
-0x00018090: b.le       #0x18068
-0x00018094: bl         #0xb790
-0x00018098: ldr        w19, [sp, #0x54]
-0x0001809C: cbz        w19, #0x1806c
-0x000180A0: add        x4, sp, #0x58
-0x000180A4: mov        w19, w19
-0x000180A8: mov        x0, x4
-0x000180AC: mov        x2, x19
-0x000180B0: mov        x1, x24
-0x000180B4: mov        x3, #0x40
-0x000180B8: bl         #0xb650
-0x000180BC: mov        x4, x0
-0x000180C0: cmp        x23, x19
-0x000180C4: b.lo       #0x17fd0
-0x000180C8: cbz        x22, #0x180d0
-0x000180CC: str        x19, [x22]
-0x000180D0: mov        x2, x19
-0x000180D4: mov        x1, x4
-0x000180D8: mov        x0, x21
-0x000180DC: bl         #0xa8b0
-0x000180E0: mov        w0, #0
-0x000180E4: b          #0x17fd8
-0x000180E8: ldp        x19, x20, [sp, #0x10]
-0x000180EC: ldp        x21, x22, [sp, #0x20]
-0x000180F0: ldp        x23, x24, [sp, #0x30]
-0x000180F4: ldp        x25, x26, [sp, #0x40]
-0x000180F8: ldp        x29, x30, [sp], #0xe0
-0x000180FC: ret        
+[13] VA / FILE OFFSET VALIDATION
+------------------------------------------------------------
+VA 0x000172B0 -> FILE OFFSET 0x172B0
+VA 0x00017398 -> FILE OFFSET 0x17398
+VA 0x0001741C -> FILE OFFSET 0x1741C
+VA 0x00017498 -> FILE OFFSET 0x17498
+VA 0x000174C8 -> FILE OFFSET 0x174C8
+VA 0x00017F48 -> FILE OFFSET 0x17F48
+VA 0x00017F80 -> FILE OFFSET 0x17F80
+VA 0x00018100 -> FILE OFFSET 0x18100
+VA 0x0000A890 -> FILE OFFSET 0xA890
+VA 0x0000A8B0 -> FILE OFFSET 0xA8B0
+VA 0x0000B050 -> FILE OFFSET 0xB050
+VA 0x0000B080 -> FILE OFFSET 0xB080
+VA 0x0000B830 -> FILE OFFSET 0xB830
+VA 0x0000B870 -> FILE OFFSET 0xB870
 
-======================================================================
-SEN_SSL_DecryptData_Using_RSA_PublicKey VA=0x18100 SIZE=0x2DC
-======================================================================
-0x00018100: stp        x29, x30, [sp, #-0x90]!
-0x00018104: mov        w8, w0
-0x00018108: mov        x0, x1
-0x0001810C: mov        x29, sp
-0x00018110: stp        x19, x20, [sp, #0x10]
-0x00018114: mov        x19, x4
-0x00018118: adrp       x4, #0x72000
-0x0001811C: mov        x1, x2
-0x00018120: stp        x21, x22, [sp, #0x20]
-0x00018124: mov        x21, x3
-0x00018128: ldr        x2, [x4, #0xe58]
-0x0001812C: stp        x23, x24, [sp, #0x30]
-0x00018130: mov        x22, x5
-0x00018134: stp        x25, x26, [sp, #0x40]
-0x00018138: mov        x24, x6
-0x0001813C: stp        x27, x28, [sp, #0x50]
-0x00018140: add        x27, x19, #0xf
-0x00018144: ldr        x3, [x2]
-0x00018148: str        x3, [x29, #0x88]
-0x0001814C: mov        x3, #0
-0x00018150: sub        sp, sp, #0x10
-0x00018154: and        x3, x27, #0xffffffffffff0000
-0x00018158: and        x2, x27, #0xfffffffffffffff0
-0x0001815C: sub        x3, sp, x3
-0x00018160: stp        x4, x7, [x29, #0x70]
-0x00018164: cmp        sp, x3
-0x00018168: b.eq       #0x18178
-0x0001816C: sub        sp, sp, #0x10, lsl #12
-0x00018170: str        xzr, [sp, #0x400]
-0x00018174: b          #0x18164
-0x00018178: and        x2, x2, #0xffff
-0x0001817C: sub        sp, sp, x2
-0x00018180: cmp        x2, #0x400
-0x00018184: str        xzr, [sp]
-0x00018188: b.lo       #0x18190
-0x0001818C: str        xzr, [sp, #0x400]
-0x00018190: add        x26, sp, #0x10
-0x00018194: add        x2, sp, #0x11
-0x00018198: strb       wzr, [sp, #0x10]
-0x0001819C: add        x2, x2, #1
-0x000181A0: sub        x3, x19, x2
-0x000181A4: cmn        x26, x3
-0x000181A8: b.mi       #0x181b4
-0x000181AC: sturb      wzr, [x2, #-1]
-0x000181B0: b          #0x1819c
-0x000181B4: cmp        x0, #0
-0x000181B8: ccmp       w8, #1, #0, ne
-0x000181BC: b.eq       #0x181cc
-0x000181C0: mov        w19, #2
-0x000181C4: movk       w19, #0x8000, lsl #16
-0x000181C8: b          #0x18344
-0x000181CC: cmp        x1, #0
-0x000181D0: ccmp       x21, #0, #4, ne
-0x000181D4: b.eq       #0x181c0
-0x000181D8: cmp        x19, #0
-0x000181DC: ccmp       x22, #0, #4, ne
-0x000181E0: b.eq       #0x181c0
-0x000181E4: cbz        x24, #0x181c0
-0x000181E8: adrp       x2, #0x18000
-0x000181EC: add        x2, x2, #0x5bf
-0x000181F0: bl         #0xb8e0
-0x000181F4: mov        x25, x0
-0x000181F8: cbz        x0, #0x183b0
-0x000181FC: mov        x3, #0
-0x00018200: mov        x2, #0
-0x00018204: mov        x1, #0
-0x00018208: bl         #0xb7d0
-0x0001820C: mov        x20, x0
-0x00018210: cbz        x0, #0x183a4
-0x00018214: and        x0, x27, #0xfffffffffffffff0
-0x00018218: and        x27, x27, #0xffffffffffff0000
-0x0001821C: mov        x28, sp
-0x00018220: sub        x27, sp, x27
-0x00018224: cmp        sp, x27
-0x00018228: b.eq       #0x18238
-0x0001822C: sub        sp, sp, #0x10, lsl #12
-0x00018230: str        xzr, [sp, #0x400]
-0x00018234: b          #0x18224
-0x00018238: and        x0, x0, #0xffff
-0x0001823C: sub        sp, sp, x0
-0x00018240: cmp        x0, #0x400
-0x00018244: str        xzr, [sp]
-0x00018248: b.lo       #0x18250
-0x0001824C: str        xzr, [sp, #0x400]
-0x00018250: add        x27, sp, #0x10
-0x00018254: add        x0, sp, #0x11
-0x00018258: strb       wzr, [sp, #0x10]
-0x0001825C: add        x0, x0, #1
-0x00018260: sub        x1, x19, x0
-0x00018264: cmn        x27, x1
-0x00018268: b.mi       #0x18274
-0x0001826C: sturb      wzr, [x0, #-1]
-0x00018270: b          #0x1825c
-0x00018274: mov        x0, x20
-0x00018278: mov        x1, #0
-0x0001827C: str        xzr, [x29, #0x80]
-0x00018280: bl         #0xac00
-0x00018284: mov        x23, x0
-0x00018288: cbz        x0, #0x182b4
-0x0001828C: bl         #0xb630
-0x00018290: cmp        w0, #0
-0x00018294: b.le       #0x182ac
-0x00018298: mov        x0, x23
-0x0001829C: mov        w1, #1
-0x000182A0: bl         #0xb230
-0x000182A4: cmp        w0, #0
-0x000182A8: b.gt       #0x182c0
-0x000182AC: mov        x0, x23
-0x000182B0: bl         #0xb5e0
-0x000182B4: mov        x21, #0
-0x000182B8: mov        w19, #-0x7ffffffd
-0x000182BC: b          #0x18308
-0x000182C0: add        x2, x29, #0x80
-0x000182C4: mov        x4, x19
-0x000182C8: mov        x3, x21
-0x000182CC: mov        x0, x23
-0x000182D0: mov        x1, #0
-0x000182D4: str        x2, [x29, #0x68]
-0x000182D8: bl         #0xaa60
-0x000182DC: cmp        w0, #0
-0x000182E0: ldr        x2, [x29, #0x68]
-0x000182E4: b.le       #0x182ac
-0x000182E8: ldr        x0, [x29, #0x80]
-0x000182EC: cmp        x19, x0
-0x000182F0: b.hs       #0x18364
-0x000182F4: mov        w19, #4
-0x000182F8: mov        x21, #0
-0x000182FC: movk       w19, #0x8000, lsl #16
-0x00018300: mov        x0, x23
-0x00018304: bl         #0xb5e0
-0x00018308: mov        x0, x20
-0x0001830C: mov        sp, x28
-0x00018310: bl         #0xad90
-0x00018314: mov        x0, x25
-0x00018318: bl         #0xab30
-0x0001831C: cbnz       w19, #0x18344
-0x00018320: cmp        x24, x21
-0x00018324: b.lo       #0x181c0
-0x00018328: ldr        x0, [x29, #0x78]
-0x0001832C: cbz        x0, #0x18334
-0x00018330: str        x21, [x0]
-0x00018334: mov        x2, x21
-0x00018338: mov        x1, x26
-0x0001833C: mov        x0, x22
-0x00018340: bl         #0xa8b0
-0x00018344: ldr        x0, [x29, #0x70]
-0x00018348: ldr        x0, [x0, #0xe58]
-0x0001834C: ldr        x1, [x29, #0x88]
-0x00018350: ldr        x2, [x0]
-0x00018354: subs       x1, x1, x2
-0x00018358: mov        x2, #0
-0x0001835C: b.eq       #0x183b8
-0x00018360: bl         #0xaa20
-0x00018364: mov        x4, x19
-0x00018368: mov        x3, x21
-0x0001836C: mov        x1, x27
-0x00018370: mov        x0, x23
-0x00018374: bl         #0xaa60
-0x00018378: cmp        w0, #0
-0x0001837C: mov        x0, x23
-0x00018380: b.le       #0x182b0
-0x00018384: bl         #0xb5e0
-0x00018388: mov        w19, #0
-0x0001838C: ldr        x21, [x29, #0x80]
-0x00018390: mov        x1, x27
-0x00018394: mov        x0, x26
-0x00018398: mov        x2, x21
-0x0001839C: bl         #0xa8b0
-0x000183A0: b          #0x18308
-0x000183A4: mov        x21, #0
-0x000183A8: mov        w19, #-0x7ffffffd
-0x000183AC: b          #0x18314
-0x000183B0: mov        w19, #4
-0x000183B4: b          #0x181c4
-0x000183B8: mov        sp, x29
-0x000183BC: mov        w0, w19
-0x000183C0: ldp        x19, x20, [sp, #0x10]
-0x000183C4: ldp        x21, x22, [sp, #0x20]
-0x000183C8: ldp        x23, x24, [sp, #0x30]
-0x000183CC: ldp        x25, x26, [sp, #0x40]
-0x000183D0: ldp        x27, x28, [sp, #0x50]
-0x000183D4: ldp        x29, x30, [sp], #0x90
-0x000183D8: ret        
+[14] SUMMARY
+------------------------------------------------------------
+Файл: rootfs\lib\libsencore.so
+Размер: 410296
+SHA256: eb36e752b06d968e9d73b611332649d42cd388fdb07a78e67ff532beb83f7a99
+Символов: 507
+Релокаций: 524
+Строк: 4776
+Анализ статический: бинарник не изменялся.
 
-======================================================================
-NinThread VA=0xC838 SIZE=0xB74
-======================================================================
-0x0000C838: mov        x12, #0x1a00
-0x0000C83C: sub        sp, sp, x12
-0x0000C840: mov        x16, #0x1250
-0x0000C844: mov        x17, #0x11e8
-0x0000C848: mov        x2, #0x1f4
-0x0000C84C: stp        x29, x30, [sp]
-0x0000C850: mov        x29, sp
-0x0000C854: stp        x21, x22, [sp, #0x20]
-0x0000C858: adrp       x22, #0x72000
-0x0000C85C: mov        x21, #0x1650
-0x0000C860: stp        x19, x20, [sp, #0x10]
-0x0000C864: mov        x19, x0
-0x0000C868: mov        x20, #0x13f0
-0x0000C86C: ldr        x0, [x22, #0xe58]
-0x0000C870: stp        x23, x24, [sp, #0x30]
-0x0000C874: mov        x23, #0x15f8
-0x0000C878: ldr        x1, [x0]
-0x0000C87C: str        x1, [sp, #0x19f8]
-0x0000C880: mov        x1, #0
-0x0000C884: add        x0, sp, x16
-0x0000C888: stp        x25, x26, [sp, #0x40]
-0x0000C88C: mov        x24, #0x1850
-0x0000C890: mov        x25, #0x1800
-0x0000C894: stp        x27, x28, [sp, #0x50]
-0x0000C898: add        x26, sp, #0x160
-0x0000C89C: add        x28, sp, #0x120
-0x0000C8A0: stp        xzr, xzr, [x0, #-0x78]
-0x0000C8A4: add        x0, sp, x17
-0x0000C8A8: strh       wzr, [sp, #0xb6]
-0x0000C8AC: bl         #0xac30
-0x0000C8B0: mov        x18, #0x1450
-0x0000C8B4: add        x0, sp, x18
-0x0000C8B8: mov        x2, #0x1f4
-0x0000C8BC: mov        w1, #0
-0x0000C8C0: stp        xzr, xzr, [x0, #-0x70]
-0x0000C8C4: add        x0, sp, x20
-0x0000C8C8: bl         #0xac30
-0x0000C8CC: add        x0, sp, x21
-0x0000C8D0: mov        x2, #0x1f4
-0x0000C8D4: mov        w1, #0
-0x0000C8D8: adrp       x21, #0x18000
-0x0000C8DC: add        x20, sp, #0x1e0
-0x0000C8E0: stp        xzr, xzr, [x0, #-0x68]
-0x0000C8E4: add        x0, sp, x23
-0x0000C8E8: bl         #0xac30
-0x0000C8EC: add        x0, sp, x24
-0x0000C8F0: mov        x2, #0x1f4
-0x0000C8F4: mov        w1, #0
-0x0000C8F8: add        x24, sp, #0x4e0
-0x0000C8FC: add        x23, sp, #0xc8
-0x0000C900: stp        xzr, xzr, [x0, #-0x60]
-0x0000C904: add        x0, sp, x25
-0x0000C908: bl         #0xac30
-0x0000C90C: mov        x0, #0x200
-0x0000C910: str        x0, [sp, #0xc0]
-0x0000C914: mov        w0, #1
-0x0000C918: mov        x2, #0xac8
-0x0000C91C: mov        w1, #0
-0x0000C920: strb       w0, [sp, #0xb5]
-0x0000C924: mov        x0, x24
-0x0000C928: bl         #0xac30
-0x0000C92C: add        x1, x21, #0x714
-0x0000C930: mov        x0, x20
-0x0000C934: mov        x2, #0x300
-0x0000C938: bl         #0xa8b0
-0x0000C93C: str        x21, [sp, #0x98]
-0x0000C940: add        x21, sp, #0x140
-0x0000C944: add        x0, x21, #0x10
-0x0000C948: str        xzr, [sp, #0x68]
-0x0000C94C: stp        xzr, x22, [sp, #0x88]
-0x0000C950: str        x0, [sp, #0xa0]
-0x0000C954: ldr        x1, [sp, #0x68]
-0x0000C958: mov        x0, #0x398
-0x0000C95C: mul        x0, x1, x0
-0x0000C960: mov        w1, #0
-0x0000C964: str        x0, [sp, #0x80]
-0x0000C968: add        x0, x24, x0
-0x0000C96C: str        x0, [sp, #0x78]
-0x0000C970: mov        x0, x23
-0x0000C974: bl         #0xaaf0
-0x0000C978: mov        x1, x26
-0x0000C97C: mov        x0, x20
-0x0000C980: bl         #0x183e0
-0x0000C984: str        w0, [sp, #0x70]
-0x0000C988: mov        w0, w0
-0x0000C98C: cbz        w0, #0xca14
-0x0000C990: mov        w0, #-1
-0x0000C994: str        w0, [sp, #0x70]
-0x0000C998: mov        x0, x23
-0x0000C99C: bl         #0xabb0
-0x0000C9A0: ldr        w0, [sp, #0x70]
-0x0000C9A4: cbz        w0, #0xccf8
-0x0000C9A8: ldr        x0, [sp, #0x88]
-0x0000C9AC: add        x20, x20, #0x100
-0x0000C9B0: add        x0, x0, #1
-0x0000C9B4: str        x0, [sp, #0x88]
-0x0000C9B8: cmp        x0, #3
-0x0000C9BC: b.ne       #0xc954
-0x0000C9C0: mov        x1, x26
-0x0000C9C4: mov        x0, x24
-0x0000C9C8: str        xzr, [sp, #0x70]
-0x0000C9CC: stp        xzr, xzr, [sp, #0x160]
-0x0000C9D0: str        xzr, [sp, #0x170]
-0x0000C9D4: ldp        x3, x2, [sp, #0x68]
-0x0000C9D8: cmp        x2, x3
-0x0000C9DC: b.eq       #0xcd08
-0x0000C9E0: ldr        w2, [x0]
-0x0000C9E4: add        w3, w2, #1
-0x0000C9E8: cmp        w3, #1
-0x0000C9EC: b.ls       #0xcd08
-0x0000C9F0: str        w2, [x1]
-0x0000C9F4: add        x1, x1, #8
-0x0000C9F8: ldr        w2, [x0, #4]
-0x0000C9FC: add        x0, x0, #0x398
-0x0000CA00: stur       w2, [x1, #-4]
-0x0000CA04: ldr        x2, [sp, #0x70]
-0x0000CA08: add        x2, x2, #1
-0x0000CA0C: str        x2, [sp, #0x70]
-0x0000CA10: b          #0xc9d4
-0x0000CA14: ldr        x27, [sp, #0x190]
-0x0000CA18: cmp        x27, #0
-0x0000CA1C: b.le       #0xc990
-0x0000CA20: adrp       x1, #0x18000
-0x0000CA24: mov        x0, x20
-0x0000CA28: add        x1, x1, #0x5bf
-0x0000CA2C: bl         #0xb410
-0x0000CA30: mov        x25, x0
-0x0000CA34: cbz        x0, #0xc990
-0x0000CA38: add        x0, x27, #1
-0x0000CA3C: bl         #0xa820
-0x0000CA40: mov        x22, x0
-0x0000CA44: mov        x3, x25
-0x0000CA48: mov        x2, x27
-0x0000CA4C: mov        x1, #1
-0x0000CA50: bl         #0xa8f0
-0x0000CA54: cmp        x27, x0
-0x0000CA58: b.eq       #0xca70
-0x0000CA5C: mov        x0, x22
-0x0000CA60: bl         #0xb310
-0x0000CA64: mov        x0, x25
-0x0000CA68: bl         #0xab30
-0x0000CA6C: b          #0xc990
-0x0000CA70: mov        x0, x25
-0x0000CA74: bl         #0xab30
-0x0000CA78: strb       wzr, [x22, x27]
-0x0000CA7C: mov        x1, x22
-0x0000CA80: mov        x0, x28
-0x0000CA84: bl         #0xc71c
-0x0000CA88: add        x25, sp, #0xf0
-0x0000CA8C: mov        x0, x25
-0x0000CA90: bl         #0xb7e0
-0x0000CA94: mov        x0, x25
-0x0000CA98: bl         #0xad20
-0x0000CA9C: strb       wzr, [sp, #0x150]
-0x0000CAA0: mov        x4, x21
-0x0000CAA4: ldr        x1, [sp, #0xa0]
-0x0000CAA8: mov        x3, x23
-0x0000CAAC: ldr        x2, [x0]
-0x0000CAB0: ldr        x5, [x2, #0x10]
-0x0000CAB4: stp        x1, xzr, [sp, #0x140]
-0x0000CAB8: ldr        x1, [sp, #0x120]
-0x0000CABC: ldr        x2, [sp, #0x128]
-0x0000CAC0: add        x2, x1, x2
-0x0000CAC4: blr        x5
-0x0000CAC8: and        w27, w0, #0xff
-0x0000CACC: mov        x0, x22
-0x0000CAD0: bl         #0xb310
-0x0000CAD4: mov        x0, x21
-0x0000CAD8: bl         #0xb2a0
-0x0000CADC: mov        x0, x25
-0x0000CAE0: bl         #0xaeb0
-0x0000CAE4: mov        x0, x28
-0x0000CAE8: bl         #0xb2a0
-0x0000CAEC: cbz        w27, #0xc990
-0x0000CAF0: adrp       x1, #0x18000
-0x0000CAF4: mov        x0, x23
-0x0000CAF8: add        x1, x1, #0x5c2
-0x0000CAFC: bl         #0xaaa0
-0x0000CB00: b          #0xcb40
-0x0000CB04: mov        x19, x0
-0x0000CB08: mov        x0, x21
-0x0000CB0C: bl         #0xb2a0
-0x0000CB10: mov        x0, x25
-0x0000CB14: bl         #0xaeb0
-0x0000CB18: mov        x0, x28
-0x0000CB1C: bl         #0xb2a0
-0x0000CB20: mov        x0, x23
-0x0000CB24: bl         #0xabb0
-0x0000CB28: mov        x0, x19
-0x0000CB2C: bl         #0xb760
-0x0000CB30: mov        x19, x0
-0x0000CB34: b          #0xcb10
-0x0000CB38: mov        x19, x0
-0x0000CB3C: b          #0xcb18
-0x0000CB40: bl         #0xad10
-0x0000CB44: mov        x1, x0
-0x0000CB48: mov        x0, x21
-0x0000CB4C: bl         #0xc71c
-0x0000CB50: ldp        x22, x27, [sp, #0x140]
-0x0000CB54: adrp       x1, #0x3b000
-0x0000CB58: add        x1, x1, #0x539
-0x0000CB5C: mov        x2, x27
-0x0000CB60: mov        x0, x22
-0x0000CB64: bl         #0xb0c0
-0x0000CB68: cbnz       w0, #0xcb8c
-0x0000CB6C: mov        w0, #1
-0x0000CB70: ldr        x1, [sp, #0x80]
-0x0000CB74: str        w0, [x24, x1]
-0x0000CB78: adrp       x1, #0x18000
-0x0000CB7C: mov        x0, x23
-0x0000CB80: add        x1, x1, #0xb3b
-0x0000CB84: bl         #0xaaa0
-0x0000CB88: b          #0xcbcc
-0x0000CB8C: adrp       x1, #0x3b000
-0x0000CB90: mov        x2, x27
-0x0000CB94: add        x1, x1, #0x79d
-0x0000CB98: mov        x0, x22
-0x0000CB9C: bl         #0xb0c0
-0x0000CBA0: cbnz       w0, #0xcbac
-0x0000CBA4: mov        w0, #2
-0x0000CBA8: b          #0xcb70
-0x0000CBAC: adrp       x1, #0x18000
-0x0000CBB0: mov        x2, x27
-0x0000CBB4: add        x1, x1, #0x6f7
-0x0000CBB8: mov        x0, x22
-0x0000CBBC: bl         #0xb0c0
-0x0000CBC0: cbnz       w0, #0xccd4
-0x0000CBC4: mov        w0, #3
-0x0000CBC8: b          #0xcb70
-0x0000CBCC: bl         #0xad10
-0x0000CBD0: mov        x1, x0
-0x0000CBD4: mov        x0, x26
-0x0000CBD8: bl         #0xc71c
-0x0000CBDC: bl         #0xb320
-0x0000CBE0: mov        x27, x0
-0x0000CBE4: ldr        x22, [sp, #0x160]
-0x0000CBE8: mov        x1, x25
-0x0000CBEC: ldr        w0, [x0]
-0x0000CBF0: mov        w2, #0xa
-0x0000CBF4: str        wzr, [x27]
-0x0000CBF8: str        w0, [sp, #0xb8]
-0x0000CBFC: mov        x0, x22
-0x0000CC00: bl         #0xabc0
-0x0000CC04: mov        x25, x0
-0x0000CC08: ldr        x0, [sp, #0xf0]
-0x0000CC0C: cmp        x22, x0
-0x0000CC10: add        x22, sp, #0xb8
-0x0000CC14: b.ne       #0xcc40
-0x0000CC18: adrp       x0, #0x18000
-0x0000CC1C: add        x0, x0, #0x5c8
-0x0000CC20: bl         #0xad60
-0x0000CC24: mov        x19, x0
-0x0000CC28: mov        x0, x22
-0x0000CC2C: bl         #0xb6a0
-0x0000CC30: mov        x0, x26
-0x0000CC34: bl         #0xb2a0
-0x0000CC38: mov        x0, x21
-0x0000CC3C: b          #0xcb1c
-0x0000CC40: ldr        w0, [x27]
-0x0000CC44: cmp        w0, #0x22
-0x0000CC48: b.eq       #0xcc60
-0x0000CC4C: mov        x0, #0x80000000
-0x0000CC50: add        x0, x25, x0
-0x0000CC54: mov        x1, #0xffffffff
-0x0000CC58: cmp        x0, x1
-0x0000CC5C: b.ls       #0xcc6c
-0x0000CC60: adrp       x0, #0x18000
-0x0000CC64: add        x0, x0, #0x5c8
-0x0000CC68: bl         #0xb460
-0x0000CC6C: mov        x0, x22
-0x0000CC70: bl         #0xb6a0
-0x0000CC74: ldr        x0, [sp, #0x78]
-0x0000CC78: adrp       x1, #0x18000
-0x0000CC7C: add        x1, x1, #0x5cd
-0x0000CC80: add        x22, x0, #8
-0x0000CC84: str        w25, [x0, #4]
-0x0000CC88: mov        x0, x23
-0x0000CC8C: bl         #0xaaa0
-0x0000CC90: bl         #0xad10
-0x0000CC94: mov        x2, #0x384
-0x0000CC98: mov        x1, x0
-0x0000CC9C: mov        x0, x22
-0x0000CCA0: bl         #0xb100
-0x0000CCA4: mov        x1, #0x384
-0x0000CCA8: mov        x0, x22
-0x0000CCAC: bl         #0xb800
-0x0000CCB0: ldr        x1, [sp, #0x78]
-0x0000CCB4: str        x0, [x1, #0x390]
-0x0000CCB8: add        x0, x1, x0
-0x0000CCBC: strb       wzr, [x0, #8]
-0x0000CCC0: mov        x0, x26
-0x0000CCC4: bl         #0xb2a0
-0x0000CCC8: mov        x0, x21
-0x0000CCCC: bl         #0xb2a0
-0x0000CCD0: b          #0xc998
-0x0000CCD4: mov        w0, #-1
-0x0000CCD8: str        w0, [sp, #0x70]
-0x0000CCDC: b          #0xccc8
-0x0000CCE0: mov        x19, x0
-0x0000CCE4: b          #0xcc30
-0x0000CCE8: mov        x19, x0
-0x0000CCEC: b          #0xcc38
-0x0000CCF0: mov        x19, x0
-0x0000CCF4: b          #0xcb20
-0x0000CCF8: ldr        x0, [sp, #0x68]
-0x0000CCFC: add        x0, x0, #1
-0x0000CD00: str        x0, [sp, #0x68]
-0x0000CD04: b          #0xc9a8
-0x0000CD08: mov        x14, #0x1050
-0x0000CD0C: add        x0, sp, x14
-0x0000CD10: mov        x15, #0x11d8
-0x0000CD14: mov        w2, #0x10
-0x0000CD18: add        x27, sp, x15
-0x0000CD1C: str        wzr, [sp, #0xc8]
-0x0000CD20: stp        xzr, xzr, [x0, #-0xa0]
-0x0000CD24: add        x0, sp, #0xfb0
-0x0000CD28: mov        x1, x0
-0x0000CD2C: str        x0, [sp, #0x78]
-0x0000CD30: mov        w0, #5
-0x0000CD34: movk       w0, #0x3e, lsl #16
-0x0000CD38: str        wzr, [sp, #0xf0]
-0x0000CD3C: bl         #0xb4d0
-0x0000CD40: add        x28, sp, #0xfd8
-0x0000CD44: bl         #0xb040
-0x0000CD48: mov        w2, w0
-0x0000CD4C: adrp       x1, #0x18000
-0x0000CD50: mov        w0, #-0x7c
-0x0000CD54: add        x1, x1, #0x5d1
-0x0000CD58: bl         #0xae80
-0x0000CD5C: add        x0, sp, #0xb6
-0x0000CD60: mov        x22, #0
-0x0000CD64: mov        w20, #0
-0x0000CD68: mov        w21, #0
-0x0000CD6C: str        xzr, [sp, #0x88]
-0x0000CD70: str        x0, [sp, #0xa0]
-0x0000CD74: add        x0, sp, #0xc0
-0x0000CD78: str        x0, [sp, #0xa8]
-0x0000CD7C: mov        x1, #0
-0x0000CD80: mov        w0, #0
-0x0000CD84: bl         #0xb3b0
-0x0000CD88: b          #0xcd98
-0x0000CD8C: mov        w20, #-1
-0x0000CD90: mov        w21, #2
-0x0000CD94: b          #0xcd7c
-0x0000CD98: bl         #0xb700
-0x0000CD9C: mov        x1, #0
-0x0000CDA0: mov        w0, #1
-0x0000CDA4: bl         #0xb3b0
-0x0000CDA8: ldr        x0, [x19]
-0x0000CDAC: ldr        x1, [x0, #0x10]
-0x0000CDB0: mov        x0, x19
-0x0000CDB4: blr        x1
-0x0000CDB8: mov        x1, x27
-0x0000CDBC: mov        x2, #0x204
-0x0000CDC0: bl         #0xafa0
-0x0000CDC4: ldr        x0, [sp, #0xa0]
-0x0000CDC8: mov        x1, x27
-0x0000CDCC: bl         #0xb050
-0x0000CDD0: ldrh       w0, [sp, #0xb6]
-0x0000CDD4: sub        w0, w0, #1
-0x0000CDD8: cmp        w0, #0xb
-0x0000CDDC: b.hi       #0xd298
-0x0000CDE0: adrp       x1, #0x18000
-0x0000CDE4: add        x1, x1, #0x6fc
-0x0000CDE8: ldrh       w0, [x1, w0, uxtw #1]
-0x0000CDEC: adr        x1, #0xcdf8
-0x0000CDF0: add        x0, x1, w0, sxth #2
-0x0000CDF4: br         x0
-0x0000CDF8: adrp       x1, #0x18000
-0x0000CDFC: mov        w0, #-0x7c
-0x0000CE00: add        x1, x1, #0x5e5
-0x0000CE04: bl         #0xb3a0
-0x0000CE08: ldr        x0, [sp, #0x78]
-0x0000CE0C: mov        x13, #0x13e0
-0x0000CE10: mov        x1, #0x10
-0x0000CE14: add        x25, sp, x13
-0x0000CE18: bl         #0xb800
-0x0000CE1C: mov        x2, x0
-0x0000CE20: ldp        x4, x1, [sp, #0x70]
-0x0000CE24: add        x7, sp, #0xb5
-0x0000CE28: mov        x6, x25
-0x0000CE2C: mov        x3, x26
-0x0000CE30: mov        x0, x27
-0x0000CE34: mov        w5, #0
-0x0000CE38: bl         #0xb1a0
-0x0000CE3C: mov        w20, w0
-0x0000CE40: ldr        x0, [x19]
-0x0000CE44: ldr        x1, [x0, #0x18]
-0x0000CE48: mov        x0, x19
-0x0000CE4C: blr        x1
-0x0000CE50: mov        x1, x25
-0x0000CE54: mov        x2, #0x204
-0x0000CE58: bl         #0xafa0
-0x0000CE5C: cbz        w20, #0xcf20
-0x0000CE60: adrp       x1, #0x18000
-0x0000CE64: mov        w2, w20
-0x0000CE68: add        x1, x1, #0x5f4
-0x0000CE6C: mov        w0, #-0x7f
-0x0000CE70: bl         #0xae80
-0x0000CE74: mov        w20, #-1
-0x0000CE78: mov        x12, #0x15e8
-0x0000CE7C: mov        x1, x25
-0x0000CE80: add        x0, sp, x12
-0x0000CE84: mov        x2, #0x204
-0x0000CE88: bl         #0xa8b0
-0x0000CE8C: cmn        w20, #1
-0x0000CE90: b.eq       #0xcd7c
-0x0000CE94: ldrh       w0, [sp, #0xb6]
-0x0000CE98: and        w0, w0, #0xfffffffd
-0x0000CE9C: and        w0, w0, #0xffff
-0x0000CEA0: cmp        w0, #5
-0x0000CEA4: b.ne       #0xcd7c
-0x0000CEA8: cbz        x22, #0xceb4
-0x0000CEAC: mov        x0, x22
-0x0000CEB0: bl         #0xb310
-0x0000CEB4: cmp        w20, #3
-0x0000CEB8: adrp       x19, #0x18000
-0x0000CEBC: b.ne       #0xd30c
-0x0000CEC0: add        x0, x19, #0x6ce
-0x0000CEC4: mov        w1, #0x1f8
-0x0000CEC8: bl         #0xb390
-0x0000CECC: cbz        w0, #0xcee0
-0x0000CED0: bl         #0xb320
-0x0000CED4: ldr        w0, [x0]
-0x0000CED8: cmp        w0, #0x11
-0x0000CEDC: b.ne       #0xd2c8
-0x0000CEE0: mov        w0, #-1
-0x0000CEE4: str        w0, [sp, #0xb8]
-0x0000CEE8: adrp       x0, #0x18000
-0x0000CEEC: add        x0, x0, #0x6f6
-0x0000CEF0: add        x20, sp, #0xb8
-0x0000CEF4: mov        w2, #0x1241
-0x0000CEF8: movk       w2, #0x10, lsl #16
-0x0000CEFC: ldrh       w1, [x0]
-0x0000CF00: ldrb       w0, [x0, #2]
-0x0000CF04: strh       w1, [sp, #0xfc0]
-0x0000CF08: adrp       x1, #0x18000
-0x0000CF0C: add        x1, x1, #0x6da
-0x0000CF10: strb       w0, [sp, #0xfc2]
-0x0000CF14: mov        x0, x20
-0x0000CF18: bl         #0xaa80
-0x0000CF1C: b          #0xd2b8
-0x0000CF20: mov        w20, #0
-0x0000CF24: b          #0xce78
-0x0000CF28: adrp       x1, #0x18000
-0x0000CF2C: mov        w0, #-0x7c
-0x0000CF30: add        x1, x1, #0x60a
-0x0000CF34: bl         #0xb3a0
-0x0000CF38: mov        x9, #0x13e0
-0x0000CF3C: mov        x10, #0x17f0
-0x0000CF40: mov        x11, #0x15e8
-0x0000CF44: add        x25, sp, x9
-0x0000CF48: add        x5, sp, x10
-0x0000CF4C: mov        x4, x23
-0x0000CF50: add        x3, sp, #0xf0
-0x0000CF54: mov        x2, x25
-0x0000CF58: add        x1, sp, x11
-0x0000CF5C: mov        x0, x27
-0x0000CF60: bl         #0xaac0
-0x0000CF64: str        w0, [sp, #0x80]
-0x0000CF68: ldr        x0, [x19]
-0x0000CF6C: ldr        x1, [x0, #0x18]
-0x0000CF70: mov        x0, x19
-0x0000CF74: blr        x1
-0x0000CF78: mov        x1, x25
-0x0000CF7C: mov        x2, #0x204
-0x0000CF80: bl         #0xafa0
-0x0000CF84: ldr        w0, [sp, #0x80]
-0x0000CF88: cbz        w0, #0xcfa4
-0x0000CF8C: mov        x2, x0
-0x0000CF90: adrp       x1, #0x18000
-0x0000CF94: mov        w0, #-0x7f
-0x0000CF98: add        x1, x1, #0x61a
-0x0000CF9C: bl         #0xae80
-0x0000CFA0: mov        w20, #-1
-0x0000CFA4: ldr        w0, [sp, #0xc8]
-0x0000CFA8: cmp        w0, #0
-0x0000CFAC: b.le       #0xcfc8
-0x0000CFB0: cbz        x22, #0xcfbc
-0x0000CFB4: mov        x0, x22
-0x0000CFB8: bl         #0xb310
-0x0000CFBC: ldrsw      x0, [sp, #0xc8]
-0x0000CFC0: bl         #0xa820
-0x0000CFC4: mov        x22, x0
-0x0000CFC8: cbnz       w21, #0xd378
-0x0000CFCC: mov        w21, #1
-0x0000CFD0: b          #0xce8c
-0x0000CFD4: adrp       x1, #0x18000
-0x0000CFD8: mov        w0, #-0x7c
-0x0000CFDC: add        x1, x1, #0x631
-0x0000CFE0: bl         #0xb3a0
-0x0000CFE4: ldrsb      w3, [sp, #0xb5]
-0x0000CFE8: mov        x0, x24
-0x0000CFEC: mov        x1, #0
-0x0000CFF0: ldr        x2, [sp, #0x68]
-0x0000CFF4: cmp        x2, x1
-0x0000CFF8: b.eq       #0xd05c
-0x0000CFFC: mov        x2, x0
-0x0000D000: add        x0, x0, #0x398
-0x0000D004: sub        x4, x0, #4, lsl #12
-0x0000D008: ldr        w4, [x4, #0x3c68]
-0x0000D00C: cmp        w3, w4
-0x0000D010: b.ne       #0xd054
-0x0000D014: ldr        x6, [x2, #0x390]
-0x0000D018: add        x0, x2, #8
-0x0000D01C: str        x0, [sp, #0x88]
-0x0000D020: ldr        w2, [sp, #0xc8]
-0x0000D024: mov        x8, #0x17f0
-0x0000D028: ldr        x5, [sp, #0x88]
-0x0000D02C: mov        x7, #0x13e0
-0x0000D030: add        x0, sp, x7
-0x0000D034: add        x4, sp, #0xf0
-0x0000D038: mov        x7, x0
-0x0000D03C: mov        x3, x22
-0x0000D040: add        x1, sp, x8
-0x0000D044: str        x0, [sp, #0x80]
-0x0000D048: mov        x0, x27
-0x0000D04C: bl         #0xac40
-0x0000D050: b          #0xd064
-0x0000D054: add        x1, x1, #1
-0x0000D058: b          #0xcff0
-0x0000D05C: mov        x6, #0
-0x0000D060: b          #0xd020
-0x0000D064: mov        w25, w0
-0x0000D068: ldr        x0, [x19]
-0x0000D06C: ldr        x1, [x0, #0x18]
-0x0000D070: mov        x0, x19
-0x0000D074: blr        x1
-0x0000D078: ldr        x1, [sp, #0x80]
-0x0000D07C: mov        x2, #0x204
-0x0000D080: bl         #0xafa0
-0x0000D084: cmp        w21, #1
-0x0000D088: b.ne       #0xd36c
-0x0000D08C: cbnz       w25, #0xd0a4
-0x0000D090: cmn        w20, #1
-0x0000D094: b.eq       #0xcd90
-0x0000D098: ldrsb      w20, [sp, #0xb5]
-0x0000D09C: mov        w21, #2
-0x0000D0A0: b          #0xce8c
-0x0000D0A4: cmp        w25, #2
-0x0000D0A8: b.eq       #0xce8c
-0x0000D0AC: adrp       x1, #0x18000
-0x0000D0B0: mov        w2, w25
-0x0000D0B4: add        x1, x1, #0x641
-0x0000D0B8: mov        w0, #-0x7f
-0x0000D0BC: bl         #0xae80
-0x0000D0C0: b          #0xcd8c
-0x0000D0C4: adrp       x1, #0x18000
-0x0000D0C8: mov        w0, #-0x7c
-0x0000D0CC: add        x1, x1, #0x658
-0x0000D0D0: bl         #0xb3a0
-0x0000D0D4: ldr        x3, [sp, #0xa8]
-0x0000D0D8: mov        x5, #0x13e0
-0x0000D0DC: add        x25, sp, x5
-0x0000D0E0: mov        x2, x28
-0x0000D0E4: mov        x1, x25
-0x0000D0E8: mov        x0, x27
-0x0000D0EC: bl         #0xb0d0
-0x0000D0F0: str        w0, [sp, #0x80]
-0x0000D0F4: ldr        x0, [x19]
-0x0000D0F8: ldr        x1, [x0, #0x18]
-0x0000D0FC: mov        x0, x19
-0x0000D100: blr        x1
-0x0000D104: mov        x1, x25
-0x0000D108: mov        x2, #0x204
-0x0000D10C: bl         #0xafa0
-0x0000D110: ldr        w0, [sp, #0x80]
-0x0000D114: tbnz       w0, #0x1f, #0xd268
-0x0000D118: cmp        w21, #2
-0x0000D11C: b.eq       #0xd134
-0x0000D120: adrp       x1, #0x18000
-0x0000D124: mov        w0, #-0x7f
-0x0000D128: add        x1, x1, #0x668
-0x0000D12C: bl         #0xb3a0
-0x0000D130: b          #0xd28c
-0x0000D134: ldr        x0, [sp, #0xc0]
-0x0000D138: cmp        x0, #1
-0x0000D13C: b.ls       #0xd164
-0x0000D140: ldrb       w21, [sp, #0xfd8]
-0x0000D144: ldrb       w0, [sp, #0xfd9]
-0x0000D148: add        w21, w0, w21, lsl #8
-0x0000D14C: ldr        x0, [x19]
-0x0000D150: mov        w1, w21
-0x0000D154: ldr        x2, [x0, #0x20]
-0x0000D158: mov        x0, x19
-0x0000D15C: blr        x2
-0x0000D160: b          #0xd16c
-0x0000D164: mov        w21, #0
-0x0000D168: b          #0xd14c
-0x0000D16C: mov        w0, w21
-0x0000D170: bl         #0xb580
-0x0000D174: ldr        x0, [sp, #0xc0]
-0x0000D178: ldrb       w21, [sp, #0xfda]
-0x0000D17C: cmp        x0, #2
-0x0000D180: csel       w21, w21, wzr, hi
-0x0000D184: mov        w0, w21
-0x0000D188: bl         #0xb5f0
-0x0000D18C: ldr        x0, [sp, #0x98]
-0x0000D190: mov        x4, #0x1050
-0x0000D194: add        x0, x0, #0x714
-0x0000D198: ldrh       w0, [x0, #0x300]
-0x0000D19C: strh       w0, [sp, #0xfa8]
-0x0000D1A0: add        x0, sp, x4
-0x0000D1A4: stur       wzr, [x0, #-0xa6]
-0x0000D1A8: ldr        x0, [sp, #0xc0]
-0x0000D1AC: cmp        x0, #7
-0x0000D1B0: b.ls       #0xd1c4
-0x0000D1B4: ldur       w0, [x28, #3]
-0x0000D1B8: str        w0, [sp, #0xfa8]
-0x0000D1BC: ldrb       w0, [x28, #7]
-0x0000D1C0: strb       w0, [sp, #0xfac]
-0x0000D1C4: add        x0, sp, #0xfa8
-0x0000D1C8: bl         #0xb260
-0x0000D1CC: mov        x3, #0x1050
-0x0000D1D0: add        x0, sp, x3
-0x0000D1D4: str        wzr, [sp, #0xfd0]
-0x0000D1D8: strh       wzr, [sp, #0xfd4]
-0x0000D1DC: stp        xzr, xzr, [x0, #-0x90]
-0x0000D1E0: ldr        x0, [sp, #0xc0]
-0x0000D1E4: strb       wzr, [sp, #0xfd6]
-0x0000D1E8: cmp        x0, #0x13
-0x0000D1EC: b.ls       #0xd210
-0x0000D1F0: mov        x0, #0x1050
-0x0000D1F4: add        x0, sp, x0
-0x0000D1F8: mov        x2, #0x1050
-0x0000D1FC: add        x2, sp, x2
-0x0000D200: ldp        x0, x1, [x0, #-0x70]
-0x0000D204: stp        x0, x1, [x2, #-0x90]
-0x0000D208: ldur       x0, [x2, #-0x61]
-0x0000D20C: stur       x0, [x2, #-0x81]
-0x0000D210: add        x0, sp, #0xfc0
-0x0000D214: bl         #0xb880
-0x0000D218: ldr        x0, [x19]
-0x0000D21C: mov        w2, w21
-0x0000D220: mov        w1, w20
-0x0000D224: ldr        x3, [x0, #0x28]
-0x0000D228: mov        x0, x19
-0x0000D22C: blr        x3
-0x0000D230: bl         #0xad50
-0x0000D234: tst        w0, #0xff
-0x0000D238: b.eq       #0xd250
-0x0000D23C: add        x1, sp, #0x1e0
-0x0000D240: mov        w0, #0
-0x0000D244: strb       w20, [sp, #0x1e8]
-0x0000D248: strb       wzr, [sp, #0x202]
-0x0000D24C: bl         #0xb4e0
-0x0000D250: adrp       x1, #0x18000
-0x0000D254: mov        w0, #-0x7c
-0x0000D258: add        x1, x1, #0x683
-0x0000D25C: bl         #0xb3a0
-0x0000D260: mov        w21, #0
-0x0000D264: b          #0xce8c
-0x0000D268: ldr        w2, [sp, #0x80]
-0x0000D26C: mov        w0, #1
-0x0000D270: adrp       x1, #0x18000
-0x0000D274: add        x1, x1, #0x69c
-0x0000D278: strb       w0, [sp, #0xb5]
-0x0000D27C: mov        w0, #-0x7f
-0x0000D280: bl         #0xae80
-0x0000D284: cmp        w21, #2
-0x0000D288: b.ne       #0xd120
-0x0000D28C: mov        w20, #-1
-0x0000D290: mov        w21, #0
-0x0000D294: b          #0xcd7c
-0x0000D298: adrp       x1, #0x18000
-0x0000D29C: mov        w0, #-0x7f
-0x0000D2A0: add        x1, x1, #0x6b3
-0x0000D2A4: bl         #0xb3a0
-0x0000D2A8: mov        w0, #1
-0x0000D2AC: mov        w20, #-1
-0x0000D2B0: strb       w0, [sp, #0xb5]
-0x0000D2B4: b          #0xcd7c
-0x0000D2B8: tst        w0, #0xff
-0x0000D2BC: b.ne       #0xd2e4
-0x0000D2C0: mov        x0, x20
-0x0000D2C4: bl         #0xb1b0
-0x0000D2C8: bl         #0xb040
-0x0000D2CC: mov        w2, w0
-0x0000D2D0: adrp       x1, #0x18000
-0x0000D2D4: mov        w0, #-0x7c
-0x0000D2D8: add        x1, x1, #0x6eb
-0x0000D2DC: bl         #0xae80
-0x0000D2E0: b          #0xd324
-0x0000D2E4: add        x1, sp, #0xfc0
-0x0000D2E8: mov        x0, x20
-0x0000D2EC: mov        x2, #3
-0x0000D2F0: bl         #0xa8c0
-0x0000D2F4: cmp        w0, #3
-0x0000D2F8: b.ne       #0xd300
-0x0000D2FC: bl         #0xab70
-0x0000D300: mov        x0, x20
-0x0000D304: bl         #0xb1b0
-0x0000D308: b          #0xd2c0
-0x0000D30C: adrp       x0, #0x18000
-0x0000D310: add        x0, x0, #0x6da
-0x0000D314: bl         #0xaf20
-0x0000D318: add        x0, x19, #0x6ce
-0x0000D31C: bl         #0xb920
-0x0000D320: b          #0xd2c8
-0x0000D324: mov        x0, #0
-0x0000D328: bl         #0xc7e4
-0x0000D32C: ldr        x0, [sp, #0x90]
-0x0000D330: ldr        x0, [x0, #0xe58]
-0x0000D334: ldr        x1, [sp, #0x19f8]
-0x0000D338: ldr        x2, [x0]
-0x0000D33C: subs       x1, x1, x2
-0x0000D340: mov        x2, #0
-0x0000D344: b.eq       #0xd384
-0x0000D348: bl         #0xaa20
-0x0000D34C: mov        x19, x0
-0x0000D350: mov        x0, x20
-0x0000D354: bl         #0xb1b0
-0x0000D358: mov        x0, #0
-0x0000D35C: bl         #0xc7e4
-0x0000D360: b          #0xcb28
-0x0000D364: mov        x19, x0
-0x0000D368: b          #0xd358
-0x0000D36C: cbz        w25, #0xcd8c
-0x0000D370: cmp        w25, #2
-0x0000D374: b.ne       #0xd0ac
-0x0000D378: mov        w20, #-1
-0x0000D37C: mov        w21, #1
-0x0000D380: b          #0xcd7c
-0x0000D384: mov        x0, #0
-0x0000D388: mov        x12, #0x1a00
-0x0000D38C: ldp        x29, x30, [sp]
-0x0000D390: ldp        x19, x20, [sp, #0x10]
-0x0000D394: ldp        x21, x22, [sp, #0x20]
-0x0000D398: ldp        x23, x24, [sp, #0x30]
-0x0000D39C: ldp        x25, x26, [sp, #0x40]
-0x0000D3A0: ldp        x27, x28, [sp, #0x50]
-0x0000D3A4: add        sp, sp, x12
-0x0000D3A8: ret        
-
-======================================================================
-_Z9CmdDecodePtPh VA=0x17560 SIZE=0x34
-======================================================================
-0x00017560: ldrb       w2, [x1]
-0x00017564: ldrb       w3, [x1, #1]
-0x00017568: ubfiz      w2, w2, #8, #8
-0x0001756C: add        w2, w2, w3
-0x00017570: ldrb       w3, [x1, #2]
-0x00017574: ldrb       w1, [x1, #3]
-0x00017578: mvn        w2, w2
-0x0001757C: ubfiz      w3, w3, #8, #8
-0x00017580: add        w1, w3, w1
-0x00017584: sub        w1, w2, w1
-0x00017588: and        w1, w1, #0xff
-0x0001758C: strh       w1, [x0]
-0x00017590: ret        
-
-===========================================================================
-ANALYSIS SUMMARY
-===========================================================================
-Instructions decoded: 0
-References detected: 0
-Targets inspected: 6
-Executable segments: 1
-
-IMPORTANT:
-No reference found does not prove data is unused.
-ADRP tracking is heuristic and may miss complex address calculations.
-All findings require manual validation.
-
-Report saved to: SONY_FULL_CHECK_REPORT.txt
+ВАЖНО: найденные строки и импорты сами по себе не доказывают
+наличие доступного интерфейса, уязвимости или возможность выполнения команды.
+Для выводов о проверках доступа нужны подтверждённые цепочки вызовов.
