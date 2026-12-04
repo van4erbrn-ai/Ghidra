@@ -1,0 +1,1717 @@
+LIBSENCORE AUTOMATIC ANALYSIS
+==============================================================================
+File: rootfs\lib\libsencore.so
+Size: 410296 bytes
+Machine: 183
+Architecture: AArch64
+
+LOAD SEGMENTS:
+VA=0x0 OFFSET=0x0 FILESIZE=0x615F7 FLAGS=0x5
+VA=0x72540 OFFSET=0x62540 FILESIZE=0x157C FLAGS=0x6
+
+SECTIONS:
+                       VA=0x0 OFFSET=0x0 SIZE=0x0
+.note.gnu.build-id     VA=0x1C8 OFFSET=0x1C8 SIZE=0x24
+.gnu.hash              VA=0x1F0 OFFSET=0x1F0 SIZE=0xAB0
+.dynsym                VA=0xCA0 OFFSET=0xCA0 SIZE=0x2FD0
+.dynstr                VA=0x3C70 OFFSET=0x3C70 SIZE=0x3538
+.gnu.version           VA=0x71A8 OFFSET=0x71A8 SIZE=0x3FC
+.gnu.version_r         VA=0x75A8 OFFSET=0x75A8 SIZE=0x120
+.rela.dyn              VA=0x76C8 OFFSET=0x76C8 SIZE=0x1788
+.rela.plt              VA=0x8E50 OFFSET=0x8E50 SIZE=0x1998
+.init                  VA=0xA7E8 OFFSET=0xA7E8 SIZE=0x14
+.plt                   VA=0xA800 OFFSET=0xA800 SIZE=0x1130
+.text                  VA=0xB930 OFFSET=0xB930 SIZE=0xCAD0
+.fini                  VA=0x18400 OFFSET=0x18400 SIZE=0x10
+.rodata                VA=0x18410 OFFSET=0x18410 SIZE=0x459D6
+.eh_frame_hdr          VA=0x5DDE8 OFFSET=0x5DDE8 SIZE=0x96C
+.eh_frame              VA=0x5E758 OFFSET=0x5E758 SIZE=0x2B10
+.gcc_except_table      VA=0x61268 OFFSET=0x61268 SIZE=0x38F
+.init_array            VA=0x72540 OFFSET=0x62540 SIZE=0x20
+.fini_array            VA=0x72560 OFFSET=0x62560 SIZE=0x8
+.data.rel.ro           VA=0x72568 OFFSET=0x62568 SIZE=0x640
+.dynamic               VA=0x72BA8 OFFSET=0x62BA8 SIZE=0x280
+.got                   VA=0x72E28 OFFSET=0x62E28 SIZE=0x1C0
+.got.plt               VA=0x72FE8 OFFSET=0x62FE8 SIZE=0x8A0
+.data                  VA=0x73888 OFFSET=0x63888 SIZE=0x234
+.bss                   VA=0x73AC0 OFFSET=0x63ABC SIZE=0x5E0
+.comment               VA=0x0 OFFSET=0x63ABC SIZE=0x3C
+.shstrtab              VA=0x0 OFFSET=0x63AF8 SIZE=0xFC
+
+
+PLT RESOLUTION
+==============================================================================
+0x0000A800 -> GOT 0x00073000 -> _Znam
+0x0000A810 -> GOT 0x00073008 -> __fxstat
+0x0000A820 -> GOT 0x00073010 -> testcmd_init
+0x0000A830 -> GOT 0x00073018 -> _Z12tlog_encoderP9StraceLog
+0x0000A840 -> GOT 0x00073020 -> _Z10cpp_logrechPKcjjj
+0x0000A850 -> GOT 0x00073028 -> _ZN13PluginCommandD1Ev
+0x0000A860 -> GOT 0x00073030 -> _ZN8DeviceIo12MappedMemoryD1Ev
+0x0000A870 -> GOT 0x00073038 -> _Z6xxkickPhS_S_Pm
+0x0000A880 -> GOT 0x00073040 -> _ZN8DeviceIo12MappedMemoryC1ERKS_lmii
+0x0000A890 -> GOT 0x00073048 -> memcpy
+0x0000A8A0 -> GOT 0x00073050 -> _ZNK8DeviceIo5writeEPKvm
+0x0000A8B0 -> GOT 0x00073058 -> _ZNK8DeviceIo4readEPvm
+0x0000A8C0 -> GOT 0x00073060 -> usbif_destroy
+0x0000A8D0 -> GOT 0x00073068 -> fread
+0x0000A8E0 -> GOT 0x00073070 -> _ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_
+0x0000A8F0 -> GOT 0x00073078 -> _ZN23__pthread_cleanup_classD1Ev
+0x0000A900 -> GOT 0x00073080 -> _Z23CleanupMassDataHandlersv
+0x0000A910 -> GOT 0x00073088 -> osal_wai_sem_tmo
+0x0000A920 -> GOT 0x00073090 -> _ZN10MemoryDataC1EPFiPhmEPvmPFvS3_E
+0x0000A930 -> GOT 0x00073098 -> _ZN8DeviceIo6attachEi
+0x0000A940 -> GOT 0x000730A0 -> _ZN8NoAction15DiscardRecvDataC1Ev
+0x0000A950 -> GOT 0x000730A8 -> osal_set_msg_src
+0x0000A960 -> GOT 0x000730B0 -> pthread_join
+0x0000A970 -> GOT 0x000730B8 -> pipe
+0x0000A980 -> GOT 0x000730C0 -> _ZNK8DeviceIo5ioctlEiPKv
+0x0000A990 -> GOT 0x000730C8 -> pthread_attr_setschedparam
+0x0000A9A0 -> GOT 0x000730D0 -> osal_snd_sync_direct
+0x0000A9B0 -> GOT 0x000730D8 -> isalnum
+0x0000A9C0 -> GOT 0x000730E0 -> pthread_mutex_lock
+0x0000A9D0 -> GOT 0x000730E8 -> strlen
+0x0000A9E0 -> GOT 0x000730F0 -> _ZN19WorkerThreadManager6cancelEv
+0x0000A9F0 -> GOT 0x000730F8 -> __open_2
+0x0000AA00 -> GOT 0x00073100 -> __stack_chk_fail
+0x0000AA10 -> GOT 0x00073108 -> _ZN3Usb5startEv
+0x0000AA20 -> GOT 0x00073110 -> _ZN3Usb22finalize_usb_interfaceEv
+0x0000AA30 -> GOT 0x00073118 -> _ZNK8DeviceIo5fstatER4stat
+0x0000AA40 -> GOT 0x00073120 -> EVP_PKEY_verify_recover
+0x0000AA50 -> GOT 0x00073128 -> pthread_attr_setinheritsched
+0x0000AA60 -> GOT 0x00073130 -> _ZN8DeviceIo4openEPKci
+0x0000AA70 -> GOT 0x00073138 -> __strncat_chk
+0x0000AA80 -> GOT 0x00073140 -> _ZN4Json5ValueixEPKc
+0x0000AA90 -> GOT 0x00073148 -> _ZN3Usb8InstanceEv
+0x0000AAA0 -> GOT 0x00073150 -> _Z7xxstep2PhS_S_PiS0_S_
+0x0000AAB0 -> GOT 0x00073158 -> open
+0x0000AAC0 -> GOT 0x00073160 -> strncat
+0x0000AAD0 -> GOT 0x00073168 -> _ZN4Json5ValueC1ENS_9ValueTypeE
+0x0000AAE0 -> GOT 0x00073170 -> pthread_attr_init
+0x0000AAF0 -> GOT 0x00073178 -> _Z13SenserIfStartR20InitiationDispatcherPFvvE20usb_port_selection_t
+0x0000AB00 -> GOT 0x00073180 -> _ZN18DynamicLinkLibrary5closeEv
+0x0000AB10 -> GOT 0x00073188 -> fclose
+0x0000AB20 -> GOT 0x00073190 -> _ZN20InitiationDispatcher16register_handlerER14IoEventHandler
+0x0000AB30 -> GOT 0x00073198 -> _ZN10MemoryDataD1Ev
+0x0000AB40 -> GOT 0x000731A0 -> sleep
+0x0000AB50 -> GOT 0x000731A8 -> sync
+0x0000AB60 -> GOT 0x000731B0 -> memcmp
+0x0000AB70 -> GOT 0x000731B8 -> dlsym
+0x0000AB80 -> GOT 0x000731C0 -> _ZN14ReadDeviceDataD1Ev
+0x0000AB90 -> GOT 0x000731C8 -> _ZN4Json5ValueD1Ev
+0x0000ABA0 -> GOT 0x000731D0 -> strtol
+0x0000ABB0 -> GOT 0x000731D8 -> _ZNSt6vectorI11HandlerSlotSaIS0_EE17_M_realloc_insertIJS0_EEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_
+0x0000ABC0 -> GOT 0x000731E0 -> __sprintf_chk
+0x0000ABD0 -> GOT 0x000731E8 -> _ZSt20__throw_length_errorPKc
+0x0000ABE0 -> GOT 0x000731F0 -> EVP_PKEY_CTX_new
+0x0000ABF0 -> GOT 0x000731F8 -> free
+0x0000AC00 -> GOT 0x00073200 -> rand
+0x0000AC10 -> GOT 0x00073208 -> memset
+0x0000AC20 -> GOT 0x00073210 -> _Z7xxjump2PhS_iS_PiPcmS_
+0x0000AC30 -> GOT 0x00073218 -> _ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+0x0000AC40 -> GOT 0x00073220 -> osal_snd_msg
+0x0000AC50 -> GOT 0x00073228 -> _ZNK8DeviceIo5fsyncEv
+0x0000AC60 -> GOT 0x00073230 -> pthread_mutex_unlock
+0x0000AC70 -> GOT 0x00073238 -> _ZN19WorkerThreadManager16setup_attributesEP14pthread_attr_t
+0x0000AC80 -> GOT 0x00073240 -> _ZNK8DeviceIo4pollEsi
+0x0000AC90 -> GOT 0x00073248 -> _Z16tlog_get_versionPhi
+0x0000ACA0 -> GOT 0x00073250 -> _ZN24HostCommunicationCommandD1Ev
+0x0000ACB0 -> GOT 0x00073258 -> dlerror
+0x0000ACC0 -> GOT 0x00073260 -> _ZN15DispatchCommandD1Ev
+0x0000ACD0 -> GOT 0x00073268 -> __cxa_finalize
+0x0000ACE0 -> GOT 0x00073270 -> __snprintf_chk
+0x0000ACF0 -> GOT 0x00073278 -> _ZNK4Json5Value9asCStringEv
+0x0000AD00 -> GOT 0x00073280 -> _ZNK4Json17CharReaderBuilder13newCharReaderEv
+0x0000AD10 -> GOT 0x00073288 -> _ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_
+0x0000AD20 -> GOT 0x00073290 -> _ZN18DynamicLinkLibrary4openEPKc
+0x0000AD30 -> GOT 0x00073298 -> _Z15tlog_file_existv
+0x0000AD40 -> GOT 0x000732A0 -> _ZSt24__throw_invalid_argumentPKc
+0x0000AD50 -> GOT 0x000732A8 -> srand
+0x0000AD60 -> GOT 0x000732B0 -> osal_rcv_msg_tmo
+0x0000AD70 -> GOT 0x000732B8 -> EVP_PKEY_free
+0x0000AD80 -> GOT 0x000732C0 -> EVP_DigestFinal_ex
+0x0000AD90 -> GOT 0x000732C8 -> __cxa_guard_release
+0x0000ADA0 -> GOT 0x000732D0 -> _Z12SendResponseP12SenserPacketP10PacketData
+0x0000ADB0 -> GOT 0x000732D8 -> _ZN29SubsystemCommunicationCommandD1Ev
+0x0000ADC0 -> GOT 0x000732E0 -> access
+0x0000ADD0 -> GOT 0x000732E8 -> sen_transfer
+0x0000ADE0 -> GOT 0x000732F0 -> pthread_mutex_init
+0x0000ADF0 -> GOT 0x000732F8 -> read
+0x0000AE00 -> GOT 0x00073300 -> _Z10cpp_logrechPKcjj
+0x0000AE10 -> GOT 0x00073308 -> _ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base
+0x0000AE20 -> GOT 0x00073310 -> _ZSt19__throw_logic_errorPKc
+0x0000AE30 -> GOT 0x00073318 -> _ZN6Thread6createEPFPvS0_ES0_PK14pthread_attr_t
+0x0000AE40 -> GOT 0x00073320 -> _ZN3Usb12open_channelEv
+0x0000AE50 -> GOT 0x00073328 -> osal_valloc_msg_wait
+0x0000AE60 -> GOT 0x00073330 -> _Z10cpp_logrechPKcj
+0x0000AE70 -> GOT 0x00073338 -> _Z19CreatePluginCommandPvtm
+0x0000AE80 -> GOT 0x00073340 -> closedir
+0x0000AE90 -> GOT 0x00073348 -> _ZN4Json17CharReaderBuilderD1Ev
+0x0000AEA0 -> GOT 0x00073350 -> pthread_attr_destroy
+0x0000AEB0 -> GOT 0x00073358 -> EVP_DigestInit_ex
+0x0000AEC0 -> GOT 0x00073360 -> _ZN8NoActionD1Ev
+0x0000AED0 -> GOT 0x00073368 -> ioctl
+0x0000AEE0 -> GOT 0x00073370 -> dlopen
+0x0000AEF0 -> GOT 0x00073378 -> _Z12SenserIfStopR20InitiationDispatcher
+0x0000AF00 -> GOT 0x00073380 -> remove
+0x0000AF10 -> GOT 0x00073388 -> logrec
+0x0000AF20 -> GOT 0x00073390 -> localtime
+0x0000AF30 -> GOT 0x00073398 -> _Z13tlog_get_datePhi
+0x0000AF40 -> GOT 0x000733A0 -> itoh
+0x0000AF50 -> GOT 0x000733A8 -> pthread_attr_setdetachstate
+0x0000AF60 -> GOT 0x000733B0 -> atoi
+0x0000AF70 -> GOT 0x000733B8 -> _Z25UnloadSenserPluginModulesv
+0x0000AF80 -> GOT 0x000733C0 -> _Z9SerializePFiPhmEPvm
+0x0000AF90 -> GOT 0x000733C8 -> GetSenserMode
+0x0000AFA0 -> GOT 0x000733D0 -> dlclose
+0x0000AFB0 -> GOT 0x000733D8 -> senif_destroy
+0x0000AFC0 -> GOT 0x000733E0 -> _ZN19WorkerThreadManager10run_workerEiPFPvS0_ES0_
+0x0000AFD0 -> GOT 0x000733E8 -> senif_init
+0x0000AFE0 -> GOT 0x000733F0 -> stm_system
+0x0000AFF0 -> GOT 0x000733F8 -> _ZN8DeviceIo5fcntlEii
+0x0000B000 -> GOT 0x00073400 -> LoadSenserMode
+0x0000B010 -> GOT 0x00073408 -> pthread_attr_setschedpolicy
+0x0000B020 -> GOT 0x00073410 -> getpid
+0x0000B030 -> GOT 0x00073418 -> _Z9CmdDecodePtPh
+0x0000B040 -> GOT 0x00073420 -> _ZdlPv
+0x0000B050 -> GOT 0x00073428 -> testcmd_run_scenario
+0x0000B060 -> GOT 0x00073430 -> SEN_SSL_DecryptData_Using_RSA_PublicKey
+0x0000B070 -> GOT 0x00073438 -> mmap
+0x0000B080 -> GOT 0x00073440 -> _ZN19WorkerThreadManager4joinEv
+0x0000B090 -> GOT 0x00073448 -> _Znwm
+0x0000B0A0 -> GOT 0x00073450 -> strncmp
+0x0000B0B0 -> GOT 0x00073458 -> _Z7xxkick2PhS_S_Pm
+0x0000B0C0 -> GOT 0x00073460 -> _ZdlPvm
+0x0000B0D0 -> GOT 0x00073468 -> readdir
+0x0000B0E0 -> GOT 0x00073470 -> strncpy
+0x0000B0F0 -> GOT 0x00073478 -> _ZN12Inconcurrent10resource_t4lockEPK12SenserPacket
+0x0000B100 -> GOT 0x00073480 -> _ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base
+0x0000B110 -> GOT 0x00073488 -> munmap
+0x0000B120 -> GOT 0x00073490 -> fsync
+0x0000B130 -> GOT 0x00073498 -> _Z20tlog_get_serial_codePhi
+0x0000B140 -> GOT 0x000734A0 -> opendir
+0x0000B150 -> GOT 0x000734A8 -> testcmd_sndmsg
+0x0000B160 -> GOT 0x000734B0 -> osal_dynamic_id
+0x0000B170 -> GOT 0x000734B8 -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_
+0x0000B180 -> GOT 0x000734C0 -> _Z6xxhop2PhPcmP8pubKeyIdmhS_Pa
+0x0000B190 -> GOT 0x000734C8 -> _ZN8DeviceIo5closeEv
+0x0000B1A0 -> GOT 0x000734D0 -> _Z9dmm_allocjPj
+0x0000B1B0 -> GOT 0x000734D8 -> _ZNSt10unique_ptrI10PacketDataSt14default_deleteIS0_EED1Ev
+0x0000B1C0 -> GOT 0x000734E0 -> EVP_MD_CTX_new
+0x0000B1D0 -> GOT 0x000734E8 -> __cxa_atexit
+0x0000B1E0 -> GOT 0x000734F0 -> _ZN18DynamicLinkLibrary13get_symbol_byEPKc
+0x0000B1F0 -> GOT 0x000734F8 -> _Z11FreeOsalMsgjPv
+0x0000B200 -> GOT 0x00073500 -> _ZN6Thread6cancelEv
+0x0000B210 -> GOT 0x00073508 -> EVP_PKEY_CTX_set_rsa_padding
+0x0000B220 -> GOT 0x00073510 -> _ZNK8DeviceIo4sizeEv
+0x0000B230 -> GOT 0x00073518 -> _ZN15WriteDeviceData7ReleaseEv
+0x0000B240 -> GOT 0x00073520 -> _Z15tlog_set_pcdatePh
+0x0000B250 -> GOT 0x00073528 -> _Z13tlog_get_destPhi
+0x0000B260 -> GOT 0x00073530 -> pthread_create
+0x0000B270 -> GOT 0x00073538 -> _Z15tlog_write_fileP9StraceLog
+0x0000B280 -> GOT 0x00073540 -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv
+0x0000B290 -> GOT 0x00073548 -> usleep
+0x0000B2A0 -> GOT 0x00073550 -> _Z16tlog_create_filev
+0x0000B2B0 -> GOT 0x00073558 -> memmove
+0x0000B2C0 -> GOT 0x00073560 -> _ZN3Usb4stopEPFv13__USBIF_EVENTP17usbif_event_paramiE
+0x0000B2D0 -> GOT 0x00073568 -> time
+0x0000B2E0 -> GOT 0x00073570 -> _ZN29SubsystemCommunicationCommand16TransactionStartEPK12SenserPacketPKvS4_
+0x0000B2F0 -> GOT 0x00073578 -> _ZdaPv
+0x0000B300 -> GOT 0x00073580 -> __errno_location
+0x0000B310 -> GOT 0x00073588 -> sched_yield
+0x0000B320 -> GOT 0x00073590 -> osal_unreg_msg_queue_cb
+0x0000B330 -> GOT 0x00073598 -> Regist_HaspId
+0x0000B340 -> GOT 0x000735A0 -> _Z15GetPluginModulePKcth
+0x0000B350 -> GOT 0x000735A8 -> _ZN7CommandD2Ev
+0x0000B360 -> GOT 0x000735B0 -> Read_Hasp
+0x0000B370 -> GOT 0x000735B8 -> mkdir
+0x0000B380 -> GOT 0x000735C0 -> _Z10cpp_logrechPKc
+0x0000B390 -> GOT 0x000735C8 -> pthread_setcancelstate
+0x0000B3A0 -> GOT 0x000735D0 -> _ZNSt6vectorIhSaIhEEC1EmRKS0_
+0x0000B3B0 -> GOT 0x000735D8 -> _ZN3Usb24initialize_usb_interfaceE20usb_port_selection_t
+0x0000B3C0 -> GOT 0x000735E0 -> _Z14cppdump_logrechPKcPhj
+0x0000B3D0 -> GOT 0x000735E8 -> _ZN8DeviceIo6detachEv
+0x0000B3E0 -> GOT 0x000735F0 -> _ZN24HostCommunicationCommandC1EPK12SenserPacketRK15CommandCodeType
+0x0000B3F0 -> GOT 0x000735F8 -> fopen
+0x0000B400 -> GOT 0x00073600 -> htoi
+0x0000B410 -> GOT 0x00073608 -> close
+0x0000B420 -> GOT 0x00073610 -> _ZNSt6vectorIhSaIhEE17_M_default_appendEm
+0x0000B430 -> GOT 0x00073618 -> _Z18ReceiveOsalMessageP26SubsystemCommunicationInfoPj
+0x0000B440 -> GOT 0x00073620 -> _ZSt20__throw_out_of_rangePKc
+0x0000B450 -> GOT 0x00073628 -> _ZN4Blog5writeEP12LOGREC_PARAM
+0x0000B460 -> GOT 0x00073630 -> RAND_bytes
+0x0000B470 -> GOT 0x00073638 -> _ZNSt10unique_ptrI10PacketDataSt14default_deleteIS0_EE5resetEPS0_
+0x0000B480 -> GOT 0x00073640 -> _ZNSt8_Rb_treeIiSt4pairIKiP14IoEventHandlerESt10_Select1stIS4_ESt4lessIiESaIS4_EE24_M_get_insert_unique_posERS1_
+0x0000B490 -> GOT 0x00073648 -> pthread_cancel
+0x0000B4A0 -> GOT 0x00073650 -> __xstat
+0x0000B4B0 -> GOT 0x00073658 -> Backup_nread
+0x0000B4C0 -> GOT 0x00073660 -> _Z16tlog_update_fileiP10StraceData
+0x0000B4D0 -> GOT 0x00073668 -> _ZN15WriteDeviceDataD1Ev
+0x0000B4E0 -> GOT 0x00073670 -> write
+0x0000B4F0 -> GOT 0x00073678 -> _Z15MakeOsalMessageP26SubsystemCommunicationInfo
+0x0000B500 -> GOT 0x00073680 -> _ZN19WorkerThreadManager20start_authenticationEPFvvE
+0x0000B510 -> GOT 0x00073688 -> _Z5ParsePK12SenserPacket
+0x0000B520 -> GOT 0x00073690 -> flock
+0x0000B530 -> GOT 0x00073698 -> malloc
+0x0000B540 -> GOT 0x000736A0 -> _ZN10MemoryData7ReleaseEv
+0x0000B550 -> GOT 0x000736A8 -> _Z12tlog_decoderP9StraceLog
+0x0000B560 -> GOT 0x000736B0 -> _Z13tlog_set_haspi
+0x0000B570 -> GOT 0x000736B8 -> _ZN3Usb15spin_wait_whileENS_10state_typeE
+0x0000B580 -> GOT 0x000736C0 -> _ZN18DynamicLinkLibrary14handle_dlerrorEv
+0x0000B590 -> GOT 0x000736C8 -> abort
+0x0000B5A0 -> GOT 0x000736D0 -> _Z8dmm_freej
+0x0000B5B0 -> GOT 0x000736D8 -> _Z14tlog_read_fileP9StraceLog
+0x0000B5C0 -> GOT 0x000736E0 -> EVP_PKEY_CTX_free
+0x0000B5D0 -> GOT 0x000736E8 -> _Z16tlog_set_apptypeh
+0x0000B5E0 -> GOT 0x000736F0 -> pthread_mutex_destroy
+0x0000B5F0 -> GOT 0x000736F8 -> _ZN6Thread4joinEPPv
+0x0000B600 -> GOT 0x00073700 -> __gxx_personality_v0
+0x0000B610 -> GOT 0x00073708 -> EVP_PKEY_verify_recover_init
+0x0000B620 -> GOT 0x00073710 -> _ZN3Usb13close_channelEv
+0x0000B630 -> GOT 0x00073718 -> __memcpy_chk
+0x0000B640 -> GOT 0x00073720 -> _ZNSt8_Rb_treeIiSt4pairIKiP14IoEventHandlerESt10_Select1stIS4_ESt4lessIiESaIS4_EE4findERS1_
+0x0000B650 -> GOT 0x00073728 -> fgetc
+0x0000B660 -> GOT 0x00073730 -> _ZNSt8_Rb_treeIiSt4pairIKiP14IoEventHandlerESt10_Select1stIS4_ESt4lessIiESaIS4_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS4_ERS1_
+0x0000B670 -> GOT 0x00073738 -> _ZN20InitiationDispatcher14remove_handlerER14IoEventHandler
+0x0000B680 -> GOT 0x00073740 -> _ZZN9__gnu_cxx6__stoaIlicJiEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_EN11_Save_errnoD1Ev
+0x0000B690 -> GOT 0x00073748 -> _Z9SerializeP10PacketDatam
+0x0000B6A0 -> GOT 0x00073750 -> _ZN10CoreModule4openEv
+0x0000B6B0 -> GOT 0x00073758 -> osal_reg_sync_msg_queue_cb
+0x0000B6C0 -> GOT 0x00073760 -> EVP_sha256
+0x0000B6D0 -> GOT 0x00073768 -> _ZN7CommandD1Ev
+0x0000B6E0 -> GOT 0x00073770 -> pthread_testcancel
+0x0000B6F0 -> GOT 0x00073778 -> usbif_initialize
+0x0000B700 -> GOT 0x00073780 -> osal_snd_sync_msg
+0x0000B710 -> GOT 0x00073788 -> pthread_self
+0x0000B720 -> GOT 0x00073790 -> poll
+0x0000B730 -> GOT 0x00073798 -> fwrite
+0x0000B740 -> GOT 0x000737A0 -> _Unwind_Resume
+0x0000B750 -> GOT 0x000737A8 -> _ZN12Inconcurrent10resource_t6unlockEv
+0x0000B760 -> GOT 0x000737B0 -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm
+0x0000B770 -> GOT 0x000737B8 -> EVP_MD_CTX_free
+0x0000B780 -> GOT 0x000737C0 -> getpagesize
+0x0000B790 -> GOT 0x000737C8 -> __cxa_guard_acquire
+0x0000B7A0 -> GOT 0x000737D0 -> _ZN7Command7ExecuteEP12SenserPacket
+0x0000B7B0 -> GOT 0x000737D8 -> PEM_read_PUBKEY
+0x0000B7C0 -> GOT 0x000737E0 -> _ZN4Json17CharReaderBuilderC1Ev
+0x0000B7D0 -> GOT 0x000737E8 -> pthread_attr_setscope
+0x0000B7E0 -> GOT 0x000737F0 -> strnlen
+0x0000B7F0 -> GOT 0x000737F8 -> __printf_chk
+0x0000B800 -> GOT 0x00073800 -> lseek
+0x0000B810 -> GOT 0x00073808 -> SEN_SSL_GenerateDigestData
+0x0000B820 -> GOT 0x00073810 -> _ZN19WorkerThreadManager11run_workersEv
+0x0000B830 -> GOT 0x00073818 -> fcntl
+0x0000B840 -> GOT 0x00073820 -> __gmon_start__
+0x0000B850 -> GOT 0x00073828 -> SEN_SSL_GenerateRandomData
+0x0000B860 -> GOT 0x00073830 -> _Z17tlog_set_userinfoPh
+0x0000B870 -> GOT 0x00073838 -> __cxa_pure_virtual
+0x0000B880 -> GOT 0x00073840 -> osal_sig_sem
+0x0000B890 -> GOT 0x00073848 -> _ZN15WriteDeviceDataC1EiPFiiEm
+0x0000B8A0 -> GOT 0x00073850 -> EVP_DigestUpdate
+0x0000B8B0 -> GOT 0x00073858 -> osal_free_msg
+0x0000B8C0 -> GOT 0x00073860 -> fmemopen
+0x0000B8D0 -> GOT 0x00073868 -> _ZNK3Usb4pushENS_10event_typeE
+0x0000B8E0 -> GOT 0x00073870 -> _ZN3UsbD1Ev
+0x0000B8F0 -> GOT 0x00073878 -> pthread_mutex_trylock
+0x0000B900 -> GOT 0x00073880 -> rmdir
+
+
+TARGET SYMBOLS
+==============================================================================
+[FOUND] SEN_SSL_GenerateRandomData VA=0x17F48 SIZE=0x38 TABLE=.dynsym
+[FOUND] SEN_SSL_DecryptData_Using_RSA_PublicKey VA=0x18100 SIZE=0x2DC TABLE=.dynsym
+[FOUND] _Z7xxstep2PhS_S_PiS0_S_ VA=0x17B38 SIZE=0x1B4 TABLE=.dynsym
+[FOUND] _Z7xxjump2PhS_iS_PiPcmS_ VA=0x17CEC SIZE=0x25C TABLE=.dynsym
+[FOUND] SEN_SSL_GenerateDigestData VA=0x17F80 SIZE=0x180 TABLE=.dynsym
+[FOUND] _Z7xxkick2PhS_S_Pm VA=0x178DC SIZE=0x88 TABLE=.dynsym
+[FOUND] _Z6xxkickPhS_S_Pm VA=0x177D4 SIZE=0x108 TABLE=.dynsym
+[FOUND] _Z6xxhop2PhPcmP8pubKeyIdmhS_Pa VA=0x17964 SIZE=0x1D4 TABLE=.dynsym
+
+
+FUNCTION DISASSEMBLY
+
+==============================================================================
+FUNCTION: SEN_SSL_GenerateRandomData
+VA: 0x00017F48 SIZE: 0x38
+FILE OFFSET: 0x17F48
+
+0x00017F48: cmp       x0, #0
+0x00017F4C: ccmp      x1, #0, #4, ne
+0x00017F50: b.eq      #0x17f74
+0x00017F54: stp       x29, x30, [sp, #-0x10]!
+0x00017F58: mov       x29, sp
+0x00017F5C: bl        #0xb480  ; PLT:_ZNSt8_Rb_treeIiSt4pairIKiP14IoEventHandlerESt10_Select1stIS4_ESt4lessIiESaIS4_EE24_M_get_insert_unique_posERS1_
+0x00017F60: cmp       w0, #0
+0x00017F64: ldp       x29, x30, [sp], #0x10
+0x00017F68: mov       w0, #-0xffffffff80000000
+0x00017F6C: csel      w0, w0, wzr, le
+0x00017F70: ret       
+0x00017F74: mov       w0, #2
+0x00017F78: movk      w0, #0x8000, lsl #16
+0x00017F7C: ret       
+
+CALLS:
+  0x17F5C -> 0xB480  PLT:_ZNSt8_Rb_treeIiSt4pairIKiP14IoEventHandlerESt10_Select1stIS4_ESt4lessIiESaIS4_EE24_M_get_insert_unique_posERS1_
+
+==============================================================================
+FUNCTION: SEN_SSL_DecryptData_Using_RSA_PublicKey
+VA: 0x00018100 SIZE: 0x2DC
+FILE OFFSET: 0x18100
+
+0x00018100: stp       x29, x30, [sp, #-0x90]!
+0x00018104: mov       w8, w0
+0x00018108: mov       x0, x1
+0x0001810C: mov       x29, sp
+0x00018110: stp       x19, x20, [sp, #0x10]
+0x00018114: mov       x19, x4
+0x00018118: adrp      x4, #0x72000
+0x0001811C: mov       x1, x2
+0x00018120: stp       x21, x22, [sp, #0x20]
+0x00018124: mov       x21, x3
+0x00018128: ldr       x2, [x4, #0xe58]
+0x0001812C: stp       x23, x24, [sp, #0x30]
+0x00018130: mov       x22, x5
+0x00018134: stp       x25, x26, [sp, #0x40]
+0x00018138: mov       x24, x6
+0x0001813C: stp       x27, x28, [sp, #0x50]
+0x00018140: add       x27, x19, #0xf
+0x00018144: ldr       x3, [x2]
+0x00018148: str       x3, [x29, #0x88]
+0x0001814C: mov       x3, #0
+0x00018150: sub       sp, sp, #0x10
+0x00018154: and       x3, x27, #0xffffffffffff0000
+0x00018158: and       x2, x27, #0xfffffffffffffff0
+0x0001815C: sub       x3, sp, x3
+0x00018160: stp       x4, x7, [x29, #0x70]
+0x00018164: cmp       sp, x3
+0x00018168: b.eq      #0x18178
+0x0001816C: sub       sp, sp, #0x10, lsl #12
+0x00018170: str       xzr, [sp, #0x400]
+0x00018174: b         #0x18164
+0x00018178: and       x2, x2, #0xffff
+0x0001817C: sub       sp, sp, x2
+0x00018180: cmp       x2, #0x400
+0x00018184: str       xzr, [sp]
+0x00018188: b.lo      #0x18190
+0x0001818C: str       xzr, [sp, #0x400]
+0x00018190: add       x26, sp, #0x10
+0x00018194: add       x2, sp, #0x11
+0x00018198: strb      wzr, [sp, #0x10]
+0x0001819C: add       x2, x2, #1
+0x000181A0: sub       x3, x19, x2
+0x000181A4: cmn       x26, x3
+0x000181A8: b.mi      #0x181b4
+0x000181AC: sturb     wzr, [x2, #-1]
+0x000181B0: b         #0x1819c
+0x000181B4: cmp       x0, #0
+0x000181B8: ccmp      w8, #1, #0, ne
+0x000181BC: b.eq      #0x181cc
+0x000181C0: mov       w19, #2
+0x000181C4: movk      w19, #0x8000, lsl #16
+0x000181C8: b         #0x18344
+0x000181CC: cmp       x1, #0
+0x000181D0: ccmp      x21, #0, #4, ne
+0x000181D4: b.eq      #0x181c0
+0x000181D8: cmp       x19, #0
+0x000181DC: ccmp      x22, #0, #4, ne
+0x000181E0: b.eq      #0x181c0
+0x000181E4: cbz       x24, #0x181c0
+0x000181E8: adrp      x2, #0x18000
+0x000181EC: add       x2, x2, #0x5bf
+0x000181F0: bl        #0xb8e0  ; PLT:_ZN3UsbD1Ev
+0x000181F4: mov       x25, x0
+0x000181F8: cbz       x0, #0x183b0
+0x000181FC: mov       x3, #0
+0x00018200: mov       x2, #0
+0x00018204: mov       x1, #0
+0x00018208: bl        #0xb7d0  ; PLT:pthread_attr_setscope
+0x0001820C: mov       x20, x0
+0x00018210: cbz       x0, #0x183a4
+0x00018214: and       x0, x27, #0xfffffffffffffff0
+0x00018218: and       x27, x27, #0xffffffffffff0000
+0x0001821C: mov       x28, sp
+0x00018220: sub       x27, sp, x27
+0x00018224: cmp       sp, x27
+0x00018228: b.eq      #0x18238
+0x0001822C: sub       sp, sp, #0x10, lsl #12
+0x00018230: str       xzr, [sp, #0x400]
+0x00018234: b         #0x18224
+0x00018238: and       x0, x0, #0xffff
+0x0001823C: sub       sp, sp, x0
+0x00018240: cmp       x0, #0x400
+0x00018244: str       xzr, [sp]
+0x00018248: b.lo      #0x18250
+0x0001824C: str       xzr, [sp, #0x400]
+0x00018250: add       x27, sp, #0x10
+0x00018254: add       x0, sp, #0x11
+0x00018258: strb      wzr, [sp, #0x10]
+0x0001825C: add       x0, x0, #1
+0x00018260: sub       x1, x19, x0
+0x00018264: cmn       x27, x1
+0x00018268: b.mi      #0x18274
+0x0001826C: sturb     wzr, [x0, #-1]
+0x00018270: b         #0x1825c
+0x00018274: mov       x0, x20
+0x00018278: mov       x1, #0
+0x0001827C: str       xzr, [x29, #0x80]
+0x00018280: bl        #0xac00  ; PLT:rand
+0x00018284: mov       x23, x0
+0x00018288: cbz       x0, #0x182b4
+0x0001828C: bl        #0xb630  ; PLT:__memcpy_chk
+0x00018290: cmp       w0, #0
+0x00018294: b.le      #0x182ac
+0x00018298: mov       x0, x23
+0x0001829C: mov       w1, #1
+0x000182A0: bl        #0xb230  ; PLT:_ZN15WriteDeviceData7ReleaseEv
+0x000182A4: cmp       w0, #0
+0x000182A8: b.gt      #0x182c0
+0x000182AC: mov       x0, x23
+0x000182B0: bl        #0xb5e0  ; PLT:pthread_mutex_destroy
+0x000182B4: mov       x21, #0
+0x000182B8: mov       w19, #-0x7ffffffd
+0x000182BC: b         #0x18308
+0x000182C0: add       x2, x29, #0x80
+0x000182C4: mov       x4, x19
+0x000182C8: mov       x3, x21
+0x000182CC: mov       x0, x23
+0x000182D0: mov       x1, #0
+0x000182D4: str       x2, [x29, #0x68]
+0x000182D8: bl        #0xaa60  ; PLT:_ZN8DeviceIo4openEPKci
+0x000182DC: cmp       w0, #0
+0x000182E0: ldr       x2, [x29, #0x68]
+0x000182E4: b.le      #0x182ac
+0x000182E8: ldr       x0, [x29, #0x80]
+0x000182EC: cmp       x19, x0
+0x000182F0: b.hs      #0x18364
+0x000182F4: mov       w19, #4
+0x000182F8: mov       x21, #0
+0x000182FC: movk      w19, #0x8000, lsl #16
+0x00018300: mov       x0, x23
+0x00018304: bl        #0xb5e0  ; PLT:pthread_mutex_destroy
+0x00018308: mov       x0, x20
+0x0001830C: mov       sp, x28
+0x00018310: bl        #0xad90  ; PLT:__cxa_guard_release
+0x00018314: mov       x0, x25
+0x00018318: bl        #0xab30  ; PLT:_ZN10MemoryDataD1Ev
+0x0001831C: cbnz      w19, #0x18344
+0x00018320: cmp       x24, x21
+0x00018324: b.lo      #0x181c0
+0x00018328: ldr       x0, [x29, #0x78]
+0x0001832C: cbz       x0, #0x18334
+0x00018330: str       x21, [x0]
+0x00018334: mov       x2, x21
+0x00018338: mov       x1, x26
+0x0001833C: mov       x0, x22
+0x00018340: bl        #0xa8b0  ; PLT:_ZNK8DeviceIo4readEPvm
+0x00018344: ldr       x0, [x29, #0x70]
+0x00018348: ldr       x0, [x0, #0xe58]
+0x0001834C: ldr       x1, [x29, #0x88]
+0x00018350: ldr       x2, [x0]
+0x00018354: subs      x1, x1, x2
+0x00018358: mov       x2, #0
+0x0001835C: b.eq      #0x183b8
+0x00018360: bl        #0xaa20  ; PLT:_ZN3Usb22finalize_usb_interfaceEv
+0x00018364: mov       x4, x19
+0x00018368: mov       x3, x21
+0x0001836C: mov       x1, x27
+0x00018370: mov       x0, x23
+0x00018374: bl        #0xaa60  ; PLT:_ZN8DeviceIo4openEPKci
+0x00018378: cmp       w0, #0
+0x0001837C: mov       x0, x23
+0x00018380: b.le      #0x182b0
+0x00018384: bl        #0xb5e0  ; PLT:pthread_mutex_destroy
+0x00018388: mov       w19, #0
+0x0001838C: ldr       x21, [x29, #0x80]
+0x00018390: mov       x1, x27
+0x00018394: mov       x0, x26
+0x00018398: mov       x2, x21
+0x0001839C: bl        #0xa8b0  ; PLT:_ZNK8DeviceIo4readEPvm
+0x000183A0: b         #0x18308
+0x000183A4: mov       x21, #0
+0x000183A8: mov       w19, #-0x7ffffffd
+0x000183AC: b         #0x18314
+0x000183B0: mov       w19, #4
+0x000183B4: b         #0x181c4
+0x000183B8: mov       sp, x29
+0x000183BC: mov       w0, w19
+0x000183C0: ldp       x19, x20, [sp, #0x10]
+0x000183C4: ldp       x21, x22, [sp, #0x20]
+0x000183C8: ldp       x23, x24, [sp, #0x30]
+0x000183CC: ldp       x25, x26, [sp, #0x40]
+0x000183D0: ldp       x27, x28, [sp, #0x50]
+0x000183D4: ldp       x29, x30, [sp], #0x90
+0x000183D8: ret       
+
+CALLS:
+  0x181F0 -> 0xB8E0  PLT:_ZN3UsbD1Ev
+  0x18208 -> 0xB7D0  PLT:pthread_attr_setscope
+  0x18280 -> 0xAC00  PLT:rand
+  0x1828C -> 0xB630  PLT:__memcpy_chk
+  0x182A0 -> 0xB230  PLT:_ZN15WriteDeviceData7ReleaseEv
+  0x182B0 -> 0xB5E0  PLT:pthread_mutex_destroy
+  0x182D8 -> 0xAA60  PLT:_ZN8DeviceIo4openEPKci
+  0x18304 -> 0xB5E0  PLT:pthread_mutex_destroy
+  0x18310 -> 0xAD90  PLT:__cxa_guard_release
+  0x18318 -> 0xAB30  PLT:_ZN10MemoryDataD1Ev
+  0x18340 -> 0xA8B0  PLT:_ZNK8DeviceIo4readEPvm
+  0x18360 -> 0xAA20  PLT:_ZN3Usb22finalize_usb_interfaceEv
+  0x18374 -> 0xAA60  PLT:_ZN8DeviceIo4openEPKci
+  0x18384 -> 0xB5E0  PLT:pthread_mutex_destroy
+  0x1839C -> 0xA8B0  PLT:_ZNK8DeviceIo4readEPvm
+
+==============================================================================
+FUNCTION: _Z7xxstep2PhS_S_PiS0_S_
+VA: 0x00017B38 SIZE: 0x1B4
+FILE OFFSET: 0x17B38
+
+0x00017B38: stp       x29, x30, [sp, #-0xc0]!
+0x00017B3C: mov       x29, sp
+0x00017B40: stp       x21, x22, [sp, #0x20]
+0x00017B44: adrp      x22, #0x72000
+0x00017B48: stp       x19, x20, [sp, #0x10]
+0x00017B4C: mov       x19, x0
+0x00017B50: mov       x20, x1
+0x00017B54: ldr       x0, [x22, #0xe58]
+0x00017B58: stp       x23, x24, [sp, #0x30]
+0x00017B5C: cmp       x19, #0
+0x00017B60: ldr       x1, [x0]
+0x00017B64: str       x1, [sp, #0xb8]
+0x00017B68: mov       x1, #0
+0x00017B6C: stp       x25, x26, [sp, #0x40]
+0x00017B70: ccmp      x20, #0, #4, ne
+0x00017B74: b.eq      #0x17ccc
+0x00017B78: cmp       x2, #0
+0x00017B7C: mov       x21, x2
+0x00017B80: mov       x23, x3
+0x00017B84: ccmp      x3, #0, #4, ne
+0x00017B88: b.eq      #0x17ccc
+0x00017B8C: cmp       x4, #0
+0x00017B90: mov       x25, x4
+0x00017B94: mov       x24, x5
+0x00017B98: ccmp      x5, #0, #4, ne
+0x00017B9C: b.eq      #0x17ccc
+0x00017BA0: mov       x2, #0x204
+0x00017BA4: mov       x0, x21
+0x00017BA8: bl        #0xac30  ; PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+0x00017BAC: str       wzr, [x23]
+0x00017BB0: str       wzr, [x25]
+0x00017BB4: mov       x2, #0x204
+0x00017BB8: mov       w1, #0
+0x00017BBC: mov       x0, x24
+0x00017BC0: add       x26, sp, #0x56
+0x00017BC4: bl        #0xac30  ; PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+0x00017BC8: mov       x0, x26
+0x00017BCC: mov       x1, x20
+0x00017BD0: strh      wzr, [sp, #0x56]
+0x00017BD4: bl        #0xb050  ; PLT:testcmd_run_scenario
+0x00017BD8: ldrh      w0, [sp, #0x56]
+0x00017BDC: cmp       w0, #9
+0x00017BE0: b.eq      #0x17c10
+0x00017BE4: mov       w0, #0
+0x00017BE8: mov       x1, x21
+0x00017BEC: bl        #0x174c8
+0x00017BF0: mov       w0, #-1
+0x00017BF4: ldr       x22, [x22, #0xe58]
+0x00017BF8: ldr       x1, [sp, #0xb8]
+0x00017BFC: ldr       x2, [x22]
+0x00017C00: subs      x1, x1, x2
+0x00017C04: mov       x2, #0
+0x00017C08: b.eq      #0x17cd4
+0x00017C0C: bl        #0xaa20  ; PLT:_ZN3Usb22finalize_usb_interfaceEv
+0x00017C10: mov       x0, x26
+0x00017C14: mov       x1, x19
+0x00017C18: bl        #0xb050  ; PLT:testcmd_run_scenario
+0x00017C1C: ldrh      w0, [sp, #0x56]
+0x00017C20: cmp       w0, #0xa
+0x00017C24: b.ne      #0x17be4
+0x00017C28: ldur      w0, [x19, #6]
+0x00017C2C: str       w0, [x25]
+0x00017C30: stp       xzr, xzr, [sp, #0x78]
+0x00017C34: ldrb      w0, [x19, #4]
+0x00017C38: stp       xzr, xzr, [sp, #0x88]
+0x00017C3C: cmp       w0, #4
+0x00017C40: stp       xzr, xzr, [sp, #0x98]
+0x00017C44: stp       xzr, xzr, [sp, #0xa8]
+0x00017C48: b.ls      #0x17be4
+0x00017C4C: and       x0, x0, #0xff
+0x00017C50: add       x20, x20, #0x19
+0x00017C54: add       x0, x0, #4
+0x00017C58: add       x1, sp, #0x78
+0x00017C5C: add       x19, x19, x0
+0x00017C60: mov       x5, #0
+0x00017C64: mov       x4, #0x20
+0x00017C68: mov       w0, #1
+0x00017C6C: ldp       x2, x3, [x19]
+0x00017C70: stp       x2, x3, [sp, #0x78]
+0x00017C74: ldp       x2, x3, [x19, #0x10]
+0x00017C78: stp       x2, x3, [sp, #0x88]
+0x00017C7C: add       x19, sp, #0x58
+0x00017C80: ldp       x2, x3, [x20]
+0x00017C84: stp       x2, x3, [sp, #0x98]
+0x00017C88: ldp       x2, x3, [x20, #0x10]
+0x00017C8C: stp       x2, x3, [x1, #0x30]
+0x00017C90: mov       x3, x19
+0x00017C94: mov       x2, #0x40
+0x00017C98: bl        #0xb830  ; PLT:fcntl
+0x00017C9C: mov       x0, #0
+0x00017CA0: ldrb      w1, [x19, x0]
+0x00017CA4: strb      w1, [x24, x0]
+0x00017CA8: add       x0, x0, #1
+0x00017CAC: cmp       x0, #0x20
+0x00017CB0: b.ne      #0x17ca0
+0x00017CB4: str       wzr, [x23]
+0x00017CB8: mov       w0, #0
+0x00017CBC: mov       x1, x21
+0x00017CC0: bl        #0x174c8
+0x00017CC4: mov       w0, #0
+0x00017CC8: b         #0x17bf4
+0x00017CCC: mov       w0, #-7
+0x00017CD0: b         #0x17bf4
+0x00017CD4: ldp       x19, x20, [sp, #0x10]
+0x00017CD8: ldp       x21, x22, [sp, #0x20]
+0x00017CDC: ldp       x23, x24, [sp, #0x30]
+0x00017CE0: ldp       x25, x26, [sp, #0x40]
+0x00017CE4: ldp       x29, x30, [sp], #0xc0
+0x00017CE8: ret       
+
+CALLS:
+  0x17BA8 -> 0xAC30  PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+  0x17BC4 -> 0xAC30  PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+  0x17BD4 -> 0xB050  PLT:testcmd_run_scenario
+  0x17BEC -> 0x174C8
+  0x17C0C -> 0xAA20  PLT:_ZN3Usb22finalize_usb_interfaceEv
+  0x17C18 -> 0xB050  PLT:testcmd_run_scenario
+  0x17C98 -> 0xB830  PLT:fcntl
+  0x17CC0 -> 0x174C8
+
+==============================================================================
+FUNCTION: _Z7xxjump2PhS_iS_PiPcmS_
+VA: 0x00017CEC SIZE: 0x25C
+FILE OFFSET: 0x17CEC
+
+0x00017CEC: stp       x29, x30, [sp, #-0xa0]!
+0x00017CF0: mov       x29, sp
+0x00017CF4: stp       x21, x22, [sp, #0x20]
+0x00017CF8: adrp      x22, #0x72000
+0x00017CFC: str       x27, [sp, #0x50]
+0x00017D00: mov       x27, x0
+0x00017D04: ldr       x0, [x22, #0xe58]
+0x00017D08: stp       x19, x20, [sp, #0x10]
+0x00017D0C: cmp       x27, #0
+0x00017D10: stp       x23, x24, [sp, #0x30]
+0x00017D14: mov       x23, x1
+0x00017D18: ccmp      x23, #0, #4, ne
+0x00017D1C: stp       x25, x26, [sp, #0x40]
+0x00017D20: sub       sp, sp, #0x10
+0x00017D24: ldr       x1, [x0]
+0x00017D28: str       x1, [x29, #0x98]
+0x00017D2C: mov       x1, #0
+0x00017D30: b.eq      #0x17f1c
+0x00017D34: cmp       w2, #0
+0x00017D38: mov       w19, w2
+0x00017D3C: mov       x26, x3
+0x00017D40: ccmp      x3, #0, #4, gt
+0x00017D44: b.eq      #0x17f1c
+0x00017D48: cmp       x4, #0
+0x00017D4C: mov       x21, x4
+0x00017D50: mov       x24, x5
+0x00017D54: ccmp      x5, #0, #4, ne
+0x00017D58: b.eq      #0x17f1c
+0x00017D5C: cmp       x6, #0
+0x00017D60: mov       x25, x6
+0x00017D64: mov       x20, x7
+0x00017D68: ccmp      x7, #0, #4, ne
+0x00017D6C: b.eq      #0x17f1c
+0x00017D70: mov       x2, #0x204
+0x00017D74: mov       x0, x7
+0x00017D78: bl        #0xac30  ; PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+0x00017D7C: strh      wzr, [x29, #0x6e]
+0x00017D80: add       x0, x29, #0x6e
+0x00017D84: mov       x1, x27
+0x00017D88: bl        #0xb050  ; PLT:testcmd_run_scenario
+0x00017D8C: ldrh      w0, [x29, #0x6e]
+0x00017D90: cmp       w0, #0xc
+0x00017D94: b.eq      #0x17dc0
+0x00017D98: mov       w19, #-1
+0x00017D9C: mov       x0, x20
+0x00017DA0: bl        #0x17498
+0x00017DA4: ldr       x22, [x22, #0xe58]
+0x00017DA8: ldr       x0, [x29, #0x98]
+0x00017DAC: ldr       x1, [x22]
+0x00017DB0: subs      x0, x0, x1
+0x00017DB4: mov       x1, #0
+0x00017DB8: b.eq      #0x17f24
+0x00017DBC: bl        #0xaa20  ; PLT:_ZN3Usb22finalize_usb_interfaceEv
+0x00017DC0: ldr       w0, [x21]
+0x00017DC4: sub       w19, w19, w0
+0x00017DC8: cmp       w19, #0x200
+0x00017DCC: b.le      #0x17dfc
+0x00017DD0: add       x1, x27, #4
+0x00017DD4: add       x0, x26, w0, sxtw
+0x00017DD8: mov       x2, #0x200
+0x00017DDC: bl        #0xa8b0  ; PLT:_ZNK8DeviceIo4readEPvm
+0x00017DE0: ldr       w0, [x21]
+0x00017DE4: mov       x1, x20
+0x00017DE8: mov       w19, #2
+0x00017DEC: add       w0, w0, #0x200
+0x00017DF0: str       w0, [x21]
+0x00017DF4: bl        #0x174c8
+0x00017DF8: b         #0x17da4
+0x00017DFC: cmp       w19, #0
+0x00017E00: b.le      #0x17d98
+0x00017E04: sxtw      x2, w19
+0x00017E08: add       x1, x27, #4
+0x00017E0C: add       x0, x26, w0, sxtw
+0x00017E10: bl        #0xa8b0  ; PLT:_ZNK8DeviceIo4readEPvm
+0x00017E14: ldr       w6, [x21]
+0x00017E18: stp       xzr, xzr, [x29, #0x78]
+0x00017E1C: add       w19, w19, w6
+0x00017E20: str       w19, [x21]
+0x00017E24: sxtw      x6, w19
+0x00017E28: mov       x19, sp
+0x00017E2C: add       x0, x6, #0xf
+0x00017E30: stp       xzr, xzr, [x29, #0x88]
+0x00017E34: and       x1, x0, #0xfffffffffffffff0
+0x00017E38: and       x0, x0, #0xffffffffffff0000
+0x00017E3C: sub       x0, sp, x0
+0x00017E40: cmp       sp, x0
+0x00017E44: b.eq      #0x17e54
+0x00017E48: sub       sp, sp, #0x10, lsl #12
+0x00017E4C: str       xzr, [sp, #0x400]
+0x00017E50: b         #0x17e40
+0x00017E54: and       x0, x1, #0xffff
+0x00017E58: sub       sp, sp, x0
+0x00017E5C: cmp       x0, #0x400
+0x00017E60: str       xzr, [sp]
+0x00017E64: b.lo      #0x17e6c
+0x00017E68: str       xzr, [sp, #0x400]
+0x00017E6C: add       x21, sp, #0x10
+0x00017E70: add       x0, sp, #0x11
+0x00017E74: strb      wzr, [sp, #0x10]
+0x00017E78: add       x0, x0, #1
+0x00017E7C: sub       x1, x6, x0
+0x00017E80: cmn       x21, x1
+0x00017E84: b.mi      #0x17e90
+0x00017E88: sturb     wzr, [x0, #-1]
+0x00017E8C: b         #0x17e78
+0x00017E90: add       x7, x29, #0x70
+0x00017E94: mov       x5, x21
+0x00017E98: mov       x4, x6
+0x00017E9C: mov       x3, x26
+0x00017EA0: mov       x2, x25
+0x00017EA4: mov       x1, x24
+0x00017EA8: mov       w0, #1
+0x00017EAC: str       xzr, [x29, #0x70]
+0x00017EB0: bl        #0xb080  ; PLT:_ZN19WorkerThreadManager4joinEv
+0x00017EB4: cbnz      w0, #0x17ee4
+0x00017EB8: ldr       x2, [x29, #0x70]
+0x00017EBC: cmp       x2, #0x20
+0x00017EC0: b.hi      #0x17ee4
+0x00017EC4: add       x1, x29, #0x78
+0x00017EC8: mov       x0, #0
+0x00017ECC: cmp       x2, x0
+0x00017ED0: b.eq      #0x17ef8
+0x00017ED4: ldrb      w3, [x21, x0]
+0x00017ED8: strb      w3, [x1, x0]
+0x00017EDC: add       x0, x0, #1
+0x00017EE0: b         #0x17ecc
+0x00017EE4: mov       sp, x19
+0x00017EE8: mov       x0, x20
+0x00017EEC: mov       w19, #-2
+0x00017EF0: bl        #0x17498
+0x00017EF4: b         #0x17da4
+0x00017EF8: mov       x0, x23
+0x00017EFC: mov       x2, #0x20
+0x00017F00: mov       sp, x19
+0x00017F04: bl        #0xab80  ; PLT:_ZN14ReadDeviceDataD1Ev
+0x00017F08: mov       w19, w0
+0x00017F0C: cbnz      w0, #0x17ee8
+0x00017F10: mov       x0, x20
+0x00017F14: bl        #0x17498
+0x00017F18: b         #0x17da4
+0x00017F1C: mov       w19, #-7
+0x00017F20: b         #0x17da4
+0x00017F24: mov       sp, x29
+0x00017F28: mov       w0, w19
+0x00017F2C: ldp       x19, x20, [sp, #0x10]
+0x00017F30: ldp       x21, x22, [sp, #0x20]
+0x00017F34: ldp       x23, x24, [sp, #0x30]
+0x00017F38: ldp       x25, x26, [sp, #0x40]
+0x00017F3C: ldr       x27, [sp, #0x50]
+0x00017F40: ldp       x29, x30, [sp], #0xa0
+0x00017F44: ret       
+
+CALLS:
+  0x17D78 -> 0xAC30  PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+  0x17D88 -> 0xB050  PLT:testcmd_run_scenario
+  0x17DA0 -> 0x17498
+  0x17DBC -> 0xAA20  PLT:_ZN3Usb22finalize_usb_interfaceEv
+  0x17DDC -> 0xA8B0  PLT:_ZNK8DeviceIo4readEPvm
+  0x17DF4 -> 0x174C8
+  0x17E10 -> 0xA8B0  PLT:_ZNK8DeviceIo4readEPvm
+  0x17EB0 -> 0xB080  PLT:_ZN19WorkerThreadManager4joinEv
+  0x17EF0 -> 0x17498
+  0x17F04 -> 0xAB80  PLT:_ZN14ReadDeviceDataD1Ev
+  0x17F14 -> 0x17498
+
+==============================================================================
+FUNCTION: SEN_SSL_GenerateDigestData
+VA: 0x00017F80 SIZE: 0x180
+FILE OFFSET: 0x17F80
+
+0x00017F80: stp       x29, x30, [sp, #-0xe0]!
+0x00017F84: mov       x29, sp
+0x00017F88: stp       x19, x20, [sp, #0x10]
+0x00017F8C: adrp      x20, #0x72000
+0x00017F90: stp       x23, x24, [sp, #0x30]
+0x00017F94: mov       x24, x1
+0x00017F98: cmp       x24, #0
+0x00017F9C: ldr       x1, [x20, #0xe58]
+0x00017FA0: stp       x25, x26, [sp, #0x40]
+0x00017FA4: mov       x25, x2
+0x00017FA8: ldr       x2, [x1]
+0x00017FAC: str       x2, [sp, #0xd8]
+0x00017FB0: mov       x2, #0
+0x00017FB4: stp       x21, x22, [sp, #0x20]
+0x00017FB8: ccmp      w0, #1, #0, ne
+0x00017FBC: stp       xzr, xzr, [sp, #0x58]
+0x00017FC0: stp       xzr, xzr, [sp, #0x68]
+0x00017FC4: stp       xzr, xzr, [sp, #0x78]
+0x00017FC8: stp       xzr, xzr, [sp, #0x88]
+0x00017FCC: b.eq      #0x17ff4
+0x00017FD0: mov       w0, #2
+0x00017FD4: movk      w0, #0x8000, lsl #16
+0x00017FD8: ldr       x20, [x20, #0xe58]
+0x00017FDC: ldr       x1, [sp, #0xd8]
+0x00017FE0: ldr       x2, [x20]
+0x00017FE4: subs      x1, x1, x2
+0x00017FE8: mov       x2, #0
+0x00017FEC: b.eq      #0x180e8
+0x00017FF0: bl        #0xaa20  ; PLT:_ZN3Usb22finalize_usb_interfaceEv
+0x00017FF4: cmp       x25, #0
+0x00017FF8: mov       x21, x3
+0x00017FFC: ccmp      x3, #0, #4, ne
+0x00018000: b.eq      #0x17fd0
+0x00018004: mov       x23, x4
+0x00018008: cbz       x4, #0x17fd0
+0x0001800C: mov       x22, x5
+0x00018010: bl        #0xb6e0  ; PLT:pthread_testcancel
+0x00018014: mov       x26, x0
+0x00018018: str       wzr, [sp, #0x54]
+0x0001801C: stp       xzr, xzr, [sp, #0x98]
+0x00018020: stp       xzr, xzr, [sp, #0xa8]
+0x00018024: stp       xzr, xzr, [sp, #0xb8]
+0x00018028: stp       xzr, xzr, [sp, #0xc8]
+0x0001802C: bl        #0xb1e0  ; PLT:_ZN18DynamicLinkLibrary13get_symbol_byEPKc
+0x00018030: mov       x19, x0
+0x00018034: cbz       x0, #0x1806c
+0x00018038: mov       x1, x26
+0x0001803C: mov       x2, #0
+0x00018040: bl        #0xaed0  ; PLT:ioctl
+0x00018044: cmp       w0, #0
+0x00018048: b.le      #0x18064
+0x0001804C: mov       x2, x25
+0x00018050: mov       x1, x24
+0x00018054: mov       x0, x19
+0x00018058: bl        #0xb8c0  ; PLT:fmemopen
+0x0001805C: cmp       w0, #0
+0x00018060: b.gt      #0x18074
+0x00018064: mov       x0, x19
+0x00018068: bl        #0xb790  ; PLT:__cxa_guard_acquire
+0x0001806C: mov       w0, #-0x7ffffffd
+0x00018070: b         #0x17fd8
+0x00018074: add       x24, sp, #0x98
+0x00018078: add       x2, sp, #0x54
+0x0001807C: mov       x1, x24
+0x00018080: mov       x0, x19
+0x00018084: bl        #0xada0  ; PLT:_Z12SendResponseP12SenserPacketP10PacketData
+0x00018088: cmp       w0, #0
+0x0001808C: mov       x0, x19
+0x00018090: b.le      #0x18068
+0x00018094: bl        #0xb790  ; PLT:__cxa_guard_acquire
+0x00018098: ldr       w19, [sp, #0x54]
+0x0001809C: cbz       w19, #0x1806c
+0x000180A0: add       x4, sp, #0x58
+0x000180A4: mov       w19, w19
+0x000180A8: mov       x0, x4
+0x000180AC: mov       x2, x19
+0x000180B0: mov       x1, x24
+0x000180B4: mov       x3, #0x40
+0x000180B8: bl        #0xb650  ; PLT:fgetc
+0x000180BC: mov       x4, x0
+0x000180C0: cmp       x23, x19
+0x000180C4: b.lo      #0x17fd0
+0x000180C8: cbz       x22, #0x180d0
+0x000180CC: str       x19, [x22]
+0x000180D0: mov       x2, x19
+0x000180D4: mov       x1, x4
+0x000180D8: mov       x0, x21
+0x000180DC: bl        #0xa8b0  ; PLT:_ZNK8DeviceIo4readEPvm
+0x000180E0: mov       w0, #0
+0x000180E4: b         #0x17fd8
+0x000180E8: ldp       x19, x20, [sp, #0x10]
+0x000180EC: ldp       x21, x22, [sp, #0x20]
+0x000180F0: ldp       x23, x24, [sp, #0x30]
+0x000180F4: ldp       x25, x26, [sp, #0x40]
+0x000180F8: ldp       x29, x30, [sp], #0xe0
+0x000180FC: ret       
+
+CALLS:
+  0x17FF0 -> 0xAA20  PLT:_ZN3Usb22finalize_usb_interfaceEv
+  0x18010 -> 0xB6E0  PLT:pthread_testcancel
+  0x1802C -> 0xB1E0  PLT:_ZN18DynamicLinkLibrary13get_symbol_byEPKc
+  0x18040 -> 0xAED0  PLT:ioctl
+  0x18058 -> 0xB8C0  PLT:fmemopen
+  0x18068 -> 0xB790  PLT:__cxa_guard_acquire
+  0x18084 -> 0xADA0  PLT:_Z12SendResponseP12SenserPacketP10PacketData
+  0x18094 -> 0xB790  PLT:__cxa_guard_acquire
+  0x180B8 -> 0xB650  PLT:fgetc
+  0x180DC -> 0xA8B0  PLT:_ZNK8DeviceIo4readEPvm
+
+==============================================================================
+FUNCTION: _Z7xxkick2PhS_S_Pm
+VA: 0x000178DC SIZE: 0x88
+FILE OFFSET: 0x178DC
+
+0x000178DC: cmp       x0, #0
+0x000178E0: ccmp      x1, #0, #4, ne
+0x000178E4: b.eq      #0x1795c
+0x000178E8: stp       x29, x30, [sp, #-0x30]!
+0x000178EC: cmp       x2, #0
+0x000178F0: ccmp      x3, #0, #4, ne
+0x000178F4: mov       x29, sp
+0x000178F8: stp       x19, x20, [sp, #0x10]
+0x000178FC: mov       x19, x2
+0x00017900: str       x21, [sp, #0x20]
+0x00017904: mov       x21, x3
+0x00017908: b.eq      #0x17948
+0x0001790C: mov       x4, x1
+0x00017910: mov       x20, x0
+0x00017914: mov       x2, #0x204
+0x00017918: mov       x0, x4
+0x0001791C: mov       w1, #0
+0x00017920: bl        #0xac30  ; PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+0x00017924: strb      wzr, [x19]
+0x00017928: mov       x3, x21
+0x0001792C: mov       x2, x19
+0x00017930: mov       x1, x0
+0x00017934: mov       x0, x20
+0x00017938: ldp       x19, x20, [sp, #0x10]
+0x0001793C: ldr       x21, [sp, #0x20]
+0x00017940: ldp       x29, x30, [sp], #0x30
+0x00017944: b         #0xa890
+0x00017948: mov       w0, #-7
+0x0001794C: ldp       x19, x20, [sp, #0x10]
+0x00017950: ldr       x21, [sp, #0x20]
+0x00017954: ldp       x29, x30, [sp], #0x30
+0x00017958: ret       
+0x0001795C: mov       w0, #-7
+0x00017960: ret       
+
+CALLS:
+  0x17920 -> 0xAC30  PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+
+==============================================================================
+FUNCTION: _Z6xxkickPhS_S_Pm
+VA: 0x000177D4 SIZE: 0x108
+FILE OFFSET: 0x177D4
+
+0x000177D4: stp       x29, x30, [sp, #-0x50]!
+0x000177D8: mov       x29, sp
+0x000177DC: stp       x21, x22, [sp, #0x20]
+0x000177E0: adrp      x22, #0x72000
+0x000177E4: mov       x21, x2
+0x000177E8: stp       x19, x20, [sp, #0x10]
+0x000177EC: mov       x20, x0
+0x000177F0: ldr       x0, [x22, #0xe58]
+0x000177F4: stp       x23, x24, [sp, #0x30]
+0x000177F8: mov       x23, x1
+0x000177FC: ldr       x1, [x0]
+0x00017800: str       x1, [sp, #0x48]
+0x00017804: mov       x1, #0
+0x00017808: mov       x24, x3
+0x0001780C: add       x0, sp, #0x46
+0x00017810: mov       x1, x20
+0x00017814: strh      wzr, [sp, #0x46]
+0x00017818: bl        #0xb050  ; PLT:testcmd_run_scenario
+0x0001781C: ldrb      w0, [x20, #4]
+0x00017820: cmp       w0, #0xff
+0x00017824: b.ne      #0x178b8
+0x00017828: ldrh      w0, [sp, #0x46]
+0x0001782C: cmp       w0, #5
+0x00017830: b.eq      #0x178b0
+0x00017834: cmp       w0, #7
+0x00017838: b.ne      #0x178c0
+0x0001783C: ldrh      w0, [x20, #0x202]
+0x00017840: ldr       x19, [x24]
+0x00017844: add       x1, x20, #0xa
+0x00017848: cmp       x19, x0
+0x0001784C: csel      x19, x19, x0, ls
+0x00017850: mov       x0, x21
+0x00017854: mov       x2, x19
+0x00017858: bl        #0xa8b0  ; PLT:_ZNK8DeviceIo4readEPvm
+0x0001785C: mov       x2, #0x204
+0x00017860: mov       w1, #0
+0x00017864: mov       x0, x23
+0x00017868: bl        #0xac30  ; PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+0x0001786C: mov       x1, x23
+0x00017870: mov       w0, #6
+0x00017874: bl        #0x17398
+0x00017878: add       x0, x23, #4
+0x0001787C: mov       x1, #0x200
+0x00017880: bl        #0x172b0
+0x00017884: mov       w0, #1
+0x00017888: strb      w0, [x23, #4]
+0x0001788C: mov       w0, #0
+0x00017890: str       x19, [x24]
+0x00017894: ldr       x1, [x22, #0xe58]
+0x00017898: ldr       x2, [sp, #0x48]
+0x0001789C: ldr       x3, [x1]
+0x000178A0: subs      x2, x2, x3
+0x000178A4: mov       x3, #0
+0x000178A8: b.eq      #0x178c8
+0x000178AC: bl        #0xaa20  ; PLT:_ZN3Usb22finalize_usb_interfaceEv
+0x000178B0: mov       x0, #2
+0x000178B4: b         #0x17840
+0x000178B8: mov       x19, #0
+0x000178BC: b         #0x1785c
+0x000178C0: mov       w0, #-1
+0x000178C4: b         #0x17894
+0x000178C8: ldp       x19, x20, [sp, #0x10]
+0x000178CC: ldp       x21, x22, [sp, #0x20]
+0x000178D0: ldp       x23, x24, [sp, #0x30]
+0x000178D4: ldp       x29, x30, [sp], #0x50
+0x000178D8: ret       
+
+CALLS:
+  0x17818 -> 0xB050  PLT:testcmd_run_scenario
+  0x17858 -> 0xA8B0  PLT:_ZNK8DeviceIo4readEPvm
+  0x17868 -> 0xAC30  PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+  0x17874 -> 0x17398
+  0x17880 -> 0x172B0
+  0x178AC -> 0xAA20  PLT:_ZN3Usb22finalize_usb_interfaceEv
+
+==============================================================================
+FUNCTION: _Z6xxhop2PhPcmP8pubKeyIdmhS_Pa
+VA: 0x00017964 SIZE: 0x1D4
+FILE OFFSET: 0x17964
+
+0x00017964: stp       x29, x30, [sp, #-0x70]!
+0x00017968: mov       x29, sp
+0x0001796C: stp       x23, x24, [sp, #0x30]
+0x00017970: adrp      x23, #0x72000
+0x00017974: stp       x27, x28, [sp, #0x50]
+0x00017978: mov       x27, x0
+0x0001797C: cmp       x27, #0
+0x00017980: ldr       x0, [x23, #0xe58]
+0x00017984: stp       x21, x22, [sp, #0x20]
+0x00017988: mov       x21, x1
+0x0001798C: ldr       x1, [x0]
+0x00017990: str       x1, [sp, #0x68]
+0x00017994: mov       x1, #0
+0x00017998: stp       x19, x20, [sp, #0x10]
+0x0001799C: ccmp      x21, #0, #4, ne
+0x000179A0: stp       x25, x26, [sp, #0x40]
+0x000179A4: b.eq      #0x17b14
+0x000179A8: cmp       x2, #0
+0x000179AC: mov       x22, x2
+0x000179B0: mov       x19, x3
+0x000179B4: ccmp      x3, #0, #4, ne
+0x000179B8: b.eq      #0x17b14
+0x000179BC: cmp       x4, #0
+0x000179C0: mov       x26, x4
+0x000179C4: mov       x20, x6
+0x000179C8: ccmp      x6, #0, #4, ne
+0x000179CC: b.eq      #0x17b14
+0x000179D0: mov       x24, x7
+0x000179D4: cbz       x7, #0x17b14
+0x000179D8: and       w25, w5, #0xff
+0x000179DC: mov       x0, x6
+0x000179E0: mov       x2, #0x204
+0x000179E4: bl        #0xac30  ; PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+0x000179E8: mov       w0, #1
+0x000179EC: strb      w0, [x24]
+0x000179F0: mov       x0, x19
+0x000179F4: mov       w28, #-1
+0x000179F8: mov       x1, #0
+0x000179FC: ldr       w2, [x0]
+0x00017A00: cmp       w2, #1
+0x00017A04: b.ne      #0x17a0c
+0x00017A08: ldr       w28, [x0, #4]
+0x00017A0C: add       x1, x1, #1
+0x00017A10: add       x0, x0, #8
+0x00017A14: cmp       x26, x1
+0x00017A18: b.ne      #0x179fc
+0x00017A1C: add       x0, sp, #0x66
+0x00017A20: mov       x1, x27
+0x00017A24: strh      wzr, [sp, #0x66]
+0x00017A28: bl        #0xb050  ; PLT:testcmd_run_scenario
+0x00017A2C: ldrh      w0, [sp, #0x66]
+0x00017A30: cmp       w0, #1
+0x00017A34: b.eq      #0x17a70
+0x00017A38: mov       x0, x21
+0x00017A3C: mov       x4, x20
+0x00017A40: mov       w2, w28
+0x00017A44: mov       x1, x22
+0x00017A48: mov       w3, #0
+0x00017A4C: bl        #0x1741c
+0x00017A50: mov       w0, #-1
+0x00017A54: ldr       x23, [x23, #0xe58]
+0x00017A58: ldr       x1, [sp, #0x68]
+0x00017A5C: ldr       x2, [x23]
+0x00017A60: subs      x1, x1, x2
+0x00017A64: mov       x2, #0
+0x00017A68: b.eq      #0x17b1c
+0x00017A6C: bl        #0xaa20  ; PLT:_ZN3Usb22finalize_usb_interfaceEv
+0x00017A70: ldrb      w1, [x27, #4]
+0x00017A74: cmp       w1, #0x42
+0x00017A78: b.eq      #0x17aac
+0x00017A7C: cmp       w1, #0x43
+0x00017A80: b.eq      #0x17b00
+0x00017A84: cmp       w1, #0x41
+0x00017A88: b.eq      #0x17b0c
+0x00017A8C: mov       x4, x20
+0x00017A90: mov       w3, #0
+0x00017A94: mov       x0, x21
+0x00017A98: mov       w2, w28
+0x00017A9C: mov       x1, x22
+0x00017AA0: bl        #0x1741c
+0x00017AA4: mov       w0, #-3
+0x00017AA8: b         #0x17a54
+0x00017AAC: mov       w25, w0
+0x00017AB0: mov       w27, #2
+0x00017AB4: mov       w2, #-1
+0x00017AB8: mov       x0, #0
+0x00017ABC: ldr       w1, [x19]
+0x00017AC0: cmp       w27, w1
+0x00017AC4: b.ne      #0x17acc
+0x00017AC8: ldr       w2, [x19, #4]
+0x00017ACC: add       x0, x0, #1
+0x00017AD0: add       x19, x19, #8
+0x00017AD4: cmp       x26, x0
+0x00017AD8: b.hi      #0x17abc
+0x00017ADC: mov       x4, x20
+0x00017AE0: mov       w3, w25
+0x00017AE4: tbnz      w2, #0x1f, #0x17a94
+0x00017AE8: mov       x0, x21
+0x00017AEC: mov       x1, x22
+0x00017AF0: bl        #0x1741c
+0x00017AF4: strb      w27, [x24]
+0x00017AF8: mov       w0, #0
+0x00017AFC: b         #0x17a54
+0x00017B00: mov       w25, w0
+0x00017B04: mov       w27, w0
+0x00017B08: b         #0x17ab4
+0x00017B0C: mov       w27, #3
+0x00017B10: b         #0x17ab4
+0x00017B14: mov       w0, #-7
+0x00017B18: b         #0x17a54
+0x00017B1C: ldp       x19, x20, [sp, #0x10]
+0x00017B20: ldp       x21, x22, [sp, #0x20]
+0x00017B24: ldp       x23, x24, [sp, #0x30]
+0x00017B28: ldp       x25, x26, [sp, #0x40]
+0x00017B2C: ldp       x27, x28, [sp, #0x50]
+0x00017B30: ldp       x29, x30, [sp], #0x70
+0x00017B34: ret       
+
+CALLS:
+  0x179E4 -> 0xAC30  PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev
+  0x17A28 -> 0xB050  PLT:testcmd_run_scenario
+  0x17A4C -> 0x1741C
+  0x17A6C -> 0xAA20  PLT:_ZN3Usb22finalize_usb_interfaceEv
+  0x17AA0 -> 0x1741C
+  0x17AF0 -> 0x1741C
+
+
+CUSTOM ADDRESS RANGES
+
+==============================================================================
+RANGE: RANDOM_DATA_HELPER
+VA: 0x172B0 - 0x17398
+
+==============================================================================
+FUNCTION: RANDOM_DATA_HELPER
+VA: 0x000172B0 SIZE: 0xE8
+FILE OFFSET: 0x172B0
+
+0x000172B0: stp       x29, x30, [sp, #-0x70]!
+0x000172B4: mov       x29, sp
+0x000172B8: stp       x19, x20, [sp, #0x10]
+0x000172BC: adrp      x20, #0x72000
+0x000172C0: mov       x19, x0
+0x000172C4: ldr       x2, [x20, #0xe58]
+0x000172C8: stp       x21, x22, [sp, #0x20]
+0x000172CC: mov       x21, x1
+0x000172D0: ldr       x3, [x2]
+0x000172D4: str       x3, [sp, #0x68]
+0x000172D8: mov       x3, #0
+0x000172DC: stp       x23, x24, [sp, #0x30]
+0x000172E0: stp       x25, x26, [sp, #0x40]
+0x000172E4: bl        #0xb870  ; PLT:__cxa_pure_virtual
+0x000172E8: cbz       w0, #0x17364
+0x000172EC: adrp      x25, #0x5d000
+0x000172F0: adrp      x24, #0x5d000
+0x000172F4: add       x25, x25, #0x794
+0x000172F8: add       x24, x24, #0x7e2
+0x000172FC: add       x26, sp, #0x60
+0x00017300: mov       x22, #0
+0x00017304: mov       w23, #0
+0x00017308: str       wzr, [sp, #0x60]
+0x0001730C: ldrb      w4, [x25, x22]
+0x00017310: mov       x3, x24
+0x00017314: mov       x2, #4
+0x00017318: mov       w1, #1
+0x0001731C: mov       x0, x26
+0x00017320: add       x22, x22, #1
+0x00017324: bl        #0xabe0  ; PLT:EVP_PKEY_CTX_new
+0x00017328: mov       x0, x26
+0x0001732C: bl        #0xaf80  ; PLT:_Z9SerializePFiPhmEPvm
+0x00017330: cmp       x22, #0x4d
+0x00017334: add       w23, w23, w0
+0x00017338: b.ne      #0x1730c
+0x0001733C: add       x0, sp, #0x58
+0x00017340: bl        #0xb2f0  ; PLT:_ZdaPv
+0x00017344: ldr       x0, [sp, #0x58]
+0x00017348: add       x21, x19, x21
+0x0001734C: add       w0, w23, w0, lsl #3
+0x00017350: bl        #0xad70  ; PLT:EVP_PKEY_free
+0x00017354: bl        #0xac20  ; PLT:_Z7xxjump2PhS_iS_PiPcmS_
+0x00017358: strb      w0, [x19], #1
+0x0001735C: cmp       x19, x21
+0x00017360: b.ne      #0x17354
+0x00017364: ldr       x20, [x20, #0xe58]
+0x00017368: ldr       x0, [sp, #0x68]
+0x0001736C: ldr       x1, [x20]
+0x00017370: subs      x0, x0, x1
+0x00017374: mov       x1, #0
+0x00017378: b.eq      #0x17380
+0x0001737C: bl        #0xaa20  ; PLT:_ZN3Usb22finalize_usb_interfaceEv
+0x00017380: ldp       x19, x20, [sp, #0x10]
+0x00017384: ldp       x21, x22, [sp, #0x20]
+0x00017388: ldp       x23, x24, [sp, #0x30]
+0x0001738C: ldp       x25, x26, [sp, #0x40]
+0x00017390: ldp       x29, x30, [sp], #0x70
+0x00017394: ret       
+
+CALLS:
+  0x172E4 -> 0xB870  PLT:__cxa_pure_virtual
+  0x17324 -> 0xABE0  PLT:EVP_PKEY_CTX_new
+  0x1732C -> 0xAF80  PLT:_Z9SerializePFiPhmEPvm
+  0x17340 -> 0xB2F0  PLT:_ZdaPv
+  0x17350 -> 0xAD70  PLT:EVP_PKEY_free
+  0x17354 -> 0xAC20  PLT:_Z7xxjump2PhS_iS_PiPcmS_
+  0x1737C -> 0xAA20  PLT:_ZN3Usb22finalize_usb_interfaceEv
+
+==============================================================================
+RANGE: PROTOCOL_RESPONSE_HELPERS
+VA: 0x17398 - 0x17518
+
+==============================================================================
+FUNCTION: PROTOCOL_RESPONSE_HELPERS
+VA: 0x00017398 SIZE: 0x180
+FILE OFFSET: 0x17398
+
+0x00017398: stp       x29, x30, [sp, #-0x40]!
+0x0001739C: mov       x29, sp
+0x000173A0: stp       x19, x20, [sp, #0x10]
+0x000173A4: adrp      x20, #0x72000
+0x000173A8: and       w19, w0, #0xffff
+0x000173AC: ldr       x20, [x20, #0xe58]
+0x000173B0: str       xzr, [sp, #0x30]
+0x000173B4: ldr       x0, [x20]
+0x000173B8: str       x0, [sp, #0x38]
+0x000173BC: mov       x0, #0
+0x000173C0: str       x21, [sp, #0x20]
+0x000173C4: add       x0, sp, #0x30
+0x000173C8: mov       x21, x1
+0x000173CC: mov       x1, #8
+0x000173D0: bl        #0x172b0
+0x000173D4: ldr       x0, [sp, #0x30]
+0x000173D8: and       x0, x0, #0x7ffff
+0x000173DC: add       x19, x0, w19, uxth
+0x000173E0: rev16     w0, w0
+0x000173E4: mvn       x19, x19
+0x000173E8: strh      w0, [x21, #2]
+0x000173EC: rev16     w19, w19
+0x000173F0: strh      w19, [x21]
+0x000173F4: ldr       x0, [sp, #0x38]
+0x000173F8: ldr       x1, [x20]
+0x000173FC: subs      x0, x0, x1
+0x00017400: mov       x1, #0
+0x00017404: b.eq      #0x1740c
+0x00017408: bl        #0xaa20  ; PLT:_ZN3Usb22finalize_usb_interfaceEv
+0x0001740C: ldp       x19, x20, [sp, #0x10]
+0x00017410: ldr       x21, [sp, #0x20]
+0x00017414: ldp       x29, x30, [sp], #0x40
+0x00017418: ret       
+0x0001741C: stp       x29, x30, [sp, #-0x40]!
+0x00017420: mov       x29, sp
+0x00017424: stp       x19, x20, [sp, #0x10]
+0x00017428: mov       x19, x4
+0x0001742C: mov       x20, x1
+0x00017430: mov       x1, x4
+0x00017434: stp       x21, x22, [sp, #0x20]
+0x00017438: mov       w21, w2
+0x0001743C: mov       x22, x0
+0x00017440: mov       w0, #9
+0x00017444: str       x23, [sp, #0x30]
+0x00017448: and       w23, w3, #0xff
+0x0001744C: bl        #0x17398
+0x00017450: add       x0, x19, #4
+0x00017454: mov       x1, #0x200
+0x00017458: bl        #0x172b0
+0x0001745C: mov       x2, x20
+0x00017460: add       x20, x19, x20
+0x00017464: mov       w0, #2
+0x00017468: strb      w0, [x19, #4]
+0x0001746C: mov       x1, x22
+0x00017470: add       x0, x19, #5
+0x00017474: bl        #0xa8b0  ; PLT:_ZNK8DeviceIo4readEPvm
+0x00017478: strb      wzr, [x20, #5]
+0x0001747C: strb      w23, [x19, #0x39]
+0x00017480: ldr       x23, [sp, #0x30]
+0x00017484: stur      w21, [x19, #0x15]
+0x00017488: ldp       x19, x20, [sp, #0x10]
+0x0001748C: ldp       x21, x22, [sp, #0x20]
+0x00017490: ldp       x29, x30, [sp], #0x40
+0x00017494: ret       
+0x00017498: stp       x29, x30, [sp, #-0x20]!
+0x0001749C: mov       x1, x0
+0x000174A0: mov       x29, sp
+0x000174A4: str       x19, [sp, #0x10]
+0x000174A8: mov       x19, x0
+0x000174AC: mov       w0, #4
+0x000174B0: bl        #0x17398
+0x000174B4: add       x0, x19, #4
+0x000174B8: mov       x1, #0x200
+0x000174BC: ldr       x19, [sp, #0x10]
+0x000174C0: ldp       x29, x30, [sp], #0x20
+0x000174C4: b         #0x172b0
+0x000174C8: stp       x29, x30, [sp, #-0x20]!
+0x000174CC: mov       x29, sp
+0x000174D0: stp       x19, x20, [sp, #0x10]
+0x000174D4: mov       x19, x1
+0x000174D8: mov       w20, w0
+0x000174DC: mov       w0, #0xb
+0x000174E0: bl        #0x17398
+0x000174E4: mov       x1, #0x200
+0x000174E8: add       x0, x19, #4
+0x000174EC: bl        #0x172b0
+0x000174F0: ldrb      w1, [x19, #4]
+0x000174F4: cbnz      w1, #0x17504
+0x000174F8: mov       w0, #1
+0x000174FC: mov       w1, #1
+0x00017500: strb      w0, [x19, #4]
+0x00017504: add       x1, x19, w1, uxtb
+0x00017508: str       w20, [x1, #4]
+0x0001750C: ldp       x19, x20, [sp, #0x10]
+0x00017510: ldp       x29, x30, [sp], #0x20
+0x00017514: ret       
+
+CALLS:
+  0x173D0 -> 0x172B0
+  0x17408 -> 0xAA20  PLT:_ZN3Usb22finalize_usb_interfaceEv
+  0x1744C -> 0x17398
+  0x17458 -> 0x172B0
+  0x17474 -> 0xA8B0  PLT:_ZNK8DeviceIo4readEPvm
+  0x174B0 -> 0x17398
+  0x174E0 -> 0x17398
+  0x174EC -> 0x172B0
+
+
+CALL GRAPH
+==============================================================================
+SEN_SSL_GenerateRandomData: 0x17F5C -> 0xB480 [PLT:_ZNSt8_Rb_treeIiSt4pairIKiP14IoEventHandlerESt10_Select1stIS4_ESt4lessIiESaIS4_EE24_M_get_insert_unique_posERS1_]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x181F0 -> 0xB8E0 [PLT:_ZN3UsbD1Ev]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x18208 -> 0xB7D0 [PLT:pthread_attr_setscope]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x18280 -> 0xAC00 [PLT:rand]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x1828C -> 0xB630 [PLT:__memcpy_chk]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x182A0 -> 0xB230 [PLT:_ZN15WriteDeviceData7ReleaseEv]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x182B0 -> 0xB5E0 [PLT:pthread_mutex_destroy]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x182D8 -> 0xAA60 [PLT:_ZN8DeviceIo4openEPKci]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x18304 -> 0xB5E0 [PLT:pthread_mutex_destroy]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x18310 -> 0xAD90 [PLT:__cxa_guard_release]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x18318 -> 0xAB30 [PLT:_ZN10MemoryDataD1Ev]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x18340 -> 0xA8B0 [PLT:_ZNK8DeviceIo4readEPvm]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x18360 -> 0xAA20 [PLT:_ZN3Usb22finalize_usb_interfaceEv]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x18374 -> 0xAA60 [PLT:_ZN8DeviceIo4openEPKci]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x18384 -> 0xB5E0 [PLT:pthread_mutex_destroy]
+SEN_SSL_DecryptData_Using_RSA_PublicKey: 0x1839C -> 0xA8B0 [PLT:_ZNK8DeviceIo4readEPvm]
+_Z7xxstep2PhS_S_PiS0_S_: 0x17BA8 -> 0xAC30 [PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev]
+_Z7xxstep2PhS_S_PiS0_S_: 0x17BC4 -> 0xAC30 [PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev]
+_Z7xxstep2PhS_S_PiS0_S_: 0x17BD4 -> 0xB050 [PLT:testcmd_run_scenario]
+_Z7xxstep2PhS_S_PiS0_S_: 0x17BEC -> 0x174C8
+_Z7xxstep2PhS_S_PiS0_S_: 0x17C0C -> 0xAA20 [PLT:_ZN3Usb22finalize_usb_interfaceEv]
+_Z7xxstep2PhS_S_PiS0_S_: 0x17C18 -> 0xB050 [PLT:testcmd_run_scenario]
+_Z7xxstep2PhS_S_PiS0_S_: 0x17C98 -> 0xB830 [PLT:fcntl]
+_Z7xxstep2PhS_S_PiS0_S_: 0x17CC0 -> 0x174C8
+_Z7xxjump2PhS_iS_PiPcmS_: 0x17D78 -> 0xAC30 [PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev]
+_Z7xxjump2PhS_iS_PiPcmS_: 0x17D88 -> 0xB050 [PLT:testcmd_run_scenario]
+_Z7xxjump2PhS_iS_PiPcmS_: 0x17DA0 -> 0x17498
+_Z7xxjump2PhS_iS_PiPcmS_: 0x17DBC -> 0xAA20 [PLT:_ZN3Usb22finalize_usb_interfaceEv]
+_Z7xxjump2PhS_iS_PiPcmS_: 0x17DDC -> 0xA8B0 [PLT:_ZNK8DeviceIo4readEPvm]
+_Z7xxjump2PhS_iS_PiPcmS_: 0x17DF4 -> 0x174C8
+_Z7xxjump2PhS_iS_PiPcmS_: 0x17E10 -> 0xA8B0 [PLT:_ZNK8DeviceIo4readEPvm]
+_Z7xxjump2PhS_iS_PiPcmS_: 0x17EB0 -> 0xB080 [PLT:_ZN19WorkerThreadManager4joinEv]
+_Z7xxjump2PhS_iS_PiPcmS_: 0x17EF0 -> 0x17498
+_Z7xxjump2PhS_iS_PiPcmS_: 0x17F04 -> 0xAB80 [PLT:_ZN14ReadDeviceDataD1Ev]
+_Z7xxjump2PhS_iS_PiPcmS_: 0x17F14 -> 0x17498
+SEN_SSL_GenerateDigestData: 0x17FF0 -> 0xAA20 [PLT:_ZN3Usb22finalize_usb_interfaceEv]
+SEN_SSL_GenerateDigestData: 0x18010 -> 0xB6E0 [PLT:pthread_testcancel]
+SEN_SSL_GenerateDigestData: 0x1802C -> 0xB1E0 [PLT:_ZN18DynamicLinkLibrary13get_symbol_byEPKc]
+SEN_SSL_GenerateDigestData: 0x18040 -> 0xAED0 [PLT:ioctl]
+SEN_SSL_GenerateDigestData: 0x18058 -> 0xB8C0 [PLT:fmemopen]
+SEN_SSL_GenerateDigestData: 0x18068 -> 0xB790 [PLT:__cxa_guard_acquire]
+SEN_SSL_GenerateDigestData: 0x18084 -> 0xADA0 [PLT:_Z12SendResponseP12SenserPacketP10PacketData]
+SEN_SSL_GenerateDigestData: 0x18094 -> 0xB790 [PLT:__cxa_guard_acquire]
+SEN_SSL_GenerateDigestData: 0x180B8 -> 0xB650 [PLT:fgetc]
+SEN_SSL_GenerateDigestData: 0x180DC -> 0xA8B0 [PLT:_ZNK8DeviceIo4readEPvm]
+_Z7xxkick2PhS_S_Pm: 0x17920 -> 0xAC30 [PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev]
+_Z6xxkickPhS_S_Pm: 0x17818 -> 0xB050 [PLT:testcmd_run_scenario]
+_Z6xxkickPhS_S_Pm: 0x17858 -> 0xA8B0 [PLT:_ZNK8DeviceIo4readEPvm]
+_Z6xxkickPhS_S_Pm: 0x17868 -> 0xAC30 [PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev]
+_Z6xxkickPhS_S_Pm: 0x17874 -> 0x17398
+_Z6xxkickPhS_S_Pm: 0x17880 -> 0x172B0
+_Z6xxkickPhS_S_Pm: 0x178AC -> 0xAA20 [PLT:_ZN3Usb22finalize_usb_interfaceEv]
+_Z6xxhop2PhPcmP8pubKeyIdmhS_Pa: 0x179E4 -> 0xAC30 [PLT:_ZNSt10unique_ptrI29SubsystemCommunicationCommandSt14default_deleteIS0_EED1Ev]
+_Z6xxhop2PhPcmP8pubKeyIdmhS_Pa: 0x17A28 -> 0xB050 [PLT:testcmd_run_scenario]
+_Z6xxhop2PhPcmP8pubKeyIdmhS_Pa: 0x17A4C -> 0x1741C
+_Z6xxhop2PhPcmP8pubKeyIdmhS_Pa: 0x17A6C -> 0xAA20 [PLT:_ZN3Usb22finalize_usb_interfaceEv]
+_Z6xxhop2PhPcmP8pubKeyIdmhS_Pa: 0x17AA0 -> 0x1741C
+_Z6xxhop2PhPcmP8pubKeyIdmhS_Pa: 0x17AF0 -> 0x1741C
+RANDOM_DATA_HELPER: 0x172E4 -> 0xB870 [PLT:__cxa_pure_virtual]
+RANDOM_DATA_HELPER: 0x17324 -> 0xABE0 [PLT:EVP_PKEY_CTX_new]
+RANDOM_DATA_HELPER: 0x1732C -> 0xAF80 [PLT:_Z9SerializePFiPhmEPvm]
+RANDOM_DATA_HELPER: 0x17340 -> 0xB2F0 [PLT:_ZdaPv]
+RANDOM_DATA_HELPER: 0x17350 -> 0xAD70 [PLT:EVP_PKEY_free]
+RANDOM_DATA_HELPER: 0x17354 -> 0xAC20 [PLT:_Z7xxjump2PhS_iS_PiPcmS_]
+RANDOM_DATA_HELPER: 0x1737C -> 0xAA20 [PLT:_ZN3Usb22finalize_usb_interfaceEv]
+PROTOCOL_RESPONSE_HELPERS: 0x173D0 -> 0x172B0
+PROTOCOL_RESPONSE_HELPERS: 0x17408 -> 0xAA20 [PLT:_ZN3Usb22finalize_usb_interfaceEv]
+PROTOCOL_RESPONSE_HELPERS: 0x1744C -> 0x17398
+PROTOCOL_RESPONSE_HELPERS: 0x17458 -> 0x172B0
+PROTOCOL_RESPONSE_HELPERS: 0x17474 -> 0xA8B0 [PLT:_ZNK8DeviceIo4readEPvm]
+PROTOCOL_RESPONSE_HELPERS: 0x174B0 -> 0x17398
+PROTOCOL_RESPONSE_HELPERS: 0x174E0 -> 0x17398
+PROTOCOL_RESPONSE_HELPERS: 0x174EC -> 0x172B0
+
+
+CRYPTOGRAPHIC IMPORTS
+==============================================================================
+EVP_DigestFinal_ex
+EVP_DigestInit_ex
+EVP_DigestUpdate
+EVP_MD_CTX_free
+EVP_MD_CTX_new
+EVP_PKEY_CTX_free
+EVP_PKEY_CTX_new
+EVP_PKEY_CTX_set_rsa_padding
+EVP_PKEY_free
+EVP_PKEY_verify_recover
+EVP_PKEY_verify_recover_init
+EVP_sha256
+RAND_bytes
+SEN_SSL_DecryptData_Using_RSA_PublicKey
+SEN_SSL_GenerateDigestData
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_
+_ZZN9__gnu_cxx6__stoaIlicJiEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_EN11_Save_errnoD1Ev
+
+
+INTERESTING STRINGS
+==============================================================================
+OFFSET=0x3D02 VA=0x3D02 senser_usb_mode_start
+OFFSET=0x3D2D VA=0x3D2D _Z13SenserIfStartR20InitiationDispatcherPFvvE20usb_port_selection_t
+OFFSET=0x477B VA=0x477B _ZN19WorkerThreadManager12registHaspIdEi
+OFFSET=0x47A4 VA=0x47A4 Regist_HaspId
+OFFSET=0x49A4 VA=0x49A4 _ZN19WorkerThreadManager20start_authenticationEPFvvE
+OFFSET=0x4B95 VA=0x4B95 _ZNK3Usb10get_deviceEv
+OFFSET=0x4BAC VA=0x4BAC _ZN3Usb16no_event_handlerE13__USBIF_EVENTP17usbif_event_parami
+OFFSET=0x4BEB VA=0x4BEB _ZN3UsbD2Ev
+OFFSET=0x4BF7 VA=0x4BF7 _ZTV3Usb
+OFFSET=0x4C00 VA=0x4C00 _ZN3UsbD1Ev
+OFFSET=0x4C0C VA=0x4C0C _ZN3UsbD0Ev
+OFFSET=0x4C73 VA=0x4C73 _ZN3Usb5startEv
+OFFSET=0x4C83 VA=0x4C83 _ZN3Usb14start_callbackE13__USBIF_EVENTP17usbif_event_parami
+OFFSET=0x4CC0 VA=0x4CC0 _ZN3Usb4stopEPFv13__USBIF_EVENTP17usbif_event_paramiE
+OFFSET=0x4CF6 VA=0x4CF6 _ZNK3Usb4pushENS_10event_typeE
+OFFSET=0x4D15 VA=0x4D15 _ZN3Usb8InstanceEv
+OFFSET=0x4D50 VA=0x4D50 _ZN3Usb24connection_event_handlerE13__USBIF_EVENTP17usbif_event_parami
+OFFSET=0x4D97 VA=0x4D97 _ZN3Usb13stop_callbackE13__USBIF_EVENTP17usbif_event_parami
+OFFSET=0x4DD3 VA=0x4DD3 _ZN3Usb19synch_stop_callbackE13__USBIF_EVENTP17usbif_event_parami
+OFFSET=0x4E15 VA=0x4E15 _ZN3Usb20active_event_handlerE15__SENIF_EVENT_TPhmi
+OFFSET=0x4E49 VA=0x4E49 _ZN3Usb22inactive_event_handlerE15__SENIF_EVENT_TPhmi
+OFFSET=0x4E7F VA=0x4E7F _ZN3Usb24onCompleteAuthenticationEv
+OFFSET=0x4EA3 VA=0x4EA3 _ZN3Usb12open_channelEv
+OFFSET=0x4ED6 VA=0x4ED6 _ZN3Usb13close_channelEv
+OFFSET=0x4EEF VA=0x4EEF _ZN3Usb24initialize_usb_interfaceE20usb_port_selection_t
+OFFSET=0x4F28 VA=0x4F28 _ZN3Usb20senif_event_handlersE
+OFFSET=0x4F47 VA=0x4F47 senif_init
+OFFSET=0x4F52 VA=0x4F52 _ZN3Usb20usbif_event_handlersE
+OFFSET=0x4F71 VA=0x4F71 usbif_initialize
+OFFSET=0x4F82 VA=0x4F82 senif_destroy
+OFFSET=0x4F90 VA=0x4F90 usbif_destroy
+OFFSET=0x4F9E VA=0x4F9E _ZN3Usb15spin_wait_whileENS_10state_typeE
+OFFSET=0x4FCF VA=0x4FCF _ZN3Usb12handle_inputER20InitiationDispatcher
+OFFSET=0x5024 VA=0x5024 _ZN3Usb22finalize_usb_interfaceEv
+OFFSET=0x51A8 VA=0x51A8 _ZTS3Usb
+OFFSET=0x51B1 VA=0x51B1 _ZTI3Usb
+OFFSET=0x678C VA=0x678C ptbl_senif
+OFFSET=0x6797 VA=0x6797 usb_senif_pub
+OFFSET=0x6888 VA=0x6888 _ZN10CoreModule14usb_mode_startER20InitiationDispatcher
+OFFSET=0x6E76 VA=0x6E76 SEN_SSL_GenerateRandomData
+OFFSET=0x6ED4 VA=0x6ED4 SEN_SSL_GenerateDigestData
+OFFSET=0x6F08 VA=0x6F08 SEN_SSL_DecryptData_Using_RSA_PublicKey
+OFFSET=0x6F3B VA=0x6F3B EVP_sha256
+OFFSET=0x6F55 VA=0x6F55 EVP_DigestInit_ex
+OFFSET=0x6F67 VA=0x6F67 EVP_DigestUpdate
+OFFSET=0x6F88 VA=0x6F88 EVP_DigestFinal_ex
+OFFSET=0x6FC1 VA=0x6FC1 EVP_PKEY_CTX_new
+OFFSET=0x6FD2 VA=0x6FD2 EVP_PKEY_verify_recover_init
+OFFSET=0x6FEF VA=0x6FEF EVP_PKEY_CTX_set_rsa_padding
+OFFSET=0x700C VA=0x700C EVP_PKEY_CTX_free
+OFFSET=0x701E VA=0x701E EVP_PKEY_verify_recover
+OFFSET=0x7066 VA=0x7066 libInfraUsbCmn.so
+OFFSET=0x185AD VA=0x185AD NIN_THREAD_END-%d
+OFFSET=0x185D1 VA=0x185D1 NIN_THREAD_START-%d
+OFFSET=0x185E5 VA=0x185E5 NIN_THREAD_HOP
+OFFSET=0x185F4 VA=0x185F4 NIN_THREAD_HOP_ERR-%d
+OFFSET=0x1860A VA=0x1860A NIN_THREAD_STEP
+OFFSET=0x1861A VA=0x1861A NIN_THREAD_STEP_ERR-%d
+OFFSET=0x18631 VA=0x18631 NIN_THREAD_JUMP
+OFFSET=0x18641 VA=0x18641 NIN_THREAD_JUMP_ERR-%d
+OFFSET=0x18658 VA=0x18658 NIN_THREAD_KICK
+OFFSET=0x18668 VA=0x18668 NIN_THREAD_KICK_ERR_STATUS
+OFFSET=0x18683 VA=0x18683 NIN_THREAD_KICK_NO_ERROR
+OFFSET=0x1869C VA=0x1869C NIN_THREAD_KICK_ERR-%d
+OFFSET=0x186B3 VA=0x186B3 NIN_THREAD_ERR_UNKNOWN_CMD
+OFFSET=0x18714 VA=0x18714 /usr/share/data/key_C_public.json
+OFFSET=0x18814 VA=0x18814 /usr/share/data/key_B_public.json
+OFFSET=0x18914 VA=0x18914 /usr/share/data/key_A_public.json
+OFFSET=0x18A40 VA=0x18A40 senif object is NULL
+OFFSET=0x18A55 VA=0x18A55 USB_CONNECT
+OFFSET=0x18A61 VA=0x18A61 USB IF SelectPort Failed
+OFFSET=0x18A7A VA=0x18A7A USB IF Start Failed
+OFFSET=0x18A8E VA=0x18A8E Start (USB Stop)
+OFFSET=0x18A9F VA=0x18A9F USB IF Stop Failed
+OFFSET=0x18AB2 VA=0x18AB2 USB_DISCONNECT
+OFFSET=0x18AC1 VA=0x18AC1 USB_CALLBACK_ERROR
+OFFSET=0x18AD4 VA=0x18AD4 USB Event: CONNECT PORT: %d
+OFFSET=0x18AF0 VA=0x18AF0 USB Event: DISCONNECT PORT: %d
+OFFSET=0x18B0F VA=0x18B0F USB Event: invalid param
+OFFSET=0x18B28 VA=0x18B28 USB Event: invalid id
+OFFSET=0x18B3E VA=0x18B3E USB Communication is Completed
+OFFSET=0x18B5D VA=0x18B5D USB Communication is Stopped 1
+OFFSET=0x18B7C VA=0x18B7C USB Communication is Stopped 2
+OFFSET=0x18B9B VA=0x18B9B USB Event: ACTIVE
+OFFSET=0x18BAD VA=0x18BAD SENIF Event: invalid id
+OFFSET=0x18BC5 VA=0x18BC5 USB Event: INACTIVE
+OFFSET=0x18BD9 VA=0x18BD9 USB Event: COMPLETE_AUTHENTICATION
+OFFSET=0x18BFC VA=0x18BFC (USB) pipe open error!
+OFFSET=0x18C13 VA=0x18C13 senif init failed!
+OFFSET=0x18C26 VA=0x18C26 usbif init failed!
+OFFSET=0x18C39 VA=0x18C39 USB Interface Init (0x%08x)
+OFFSET=0x18C55 VA=0x18C55 usbif open failed!
+OFFSET=0x18C78 VA=0x18C78 REACTOR_USB_EVENT(%d/%d)
+OFFSET=0x18CC3 VA=0x18CC3 USB Interface Finalize Start (0x%08x, %d)
+OFFSET=0x18CED VA=0x18CED USB Interface Destroy Start (0x%08x)
+OFFSET=0x18D12 VA=0x18D12 USB Interface Close
+OFFSET=0x18D26 VA=0x18D26 USB Interface Destroy
+OFFSET=0x18DB8 VA=0x18DB8 3Usb
+OFFSET=0x25D60 VA=0x25D60 S_POWERSAVE_OFF
+OFFSET=0x29CA8 VA=0x29CA8 C_PEAK_CHECK_VERIFY
+OFFSET=0x2AD88 VA=0x2AD88 READ_NFLASHA8
+OFFSET=0x2B99F VA=0x2B99F @UD_GET_VERIFYSIGN
+OFFSET=0x2C498 VA=0x2C498 USB_SERIAL_DAT
+OFFSET=0x2C4DF VA=0x2C4DF @USB_SET_PORT
+OFFSET=0x2C528 VA=0x2C528 USB_TEST_VBUS
+OFFSET=0x2C5FF VA=0x2C5FF @USB_BUSPOWER_SUPPLY_CONTROL
+OFFSET=0x2C648 VA=0x2C648 USB_ETHER_FORCE_MODE_SET
+OFFSET=0x2C690 VA=0x2C690 USB_HOST_TEST
+OFFSET=0x2C6D8 VA=0x2C6D8 USB_GET_SPEED
+OFFSET=0x2C720 VA=0x2C720 USB_TYPEC_ACCY_MODE_ADJUST
+OFFSET=0x2C768 VA=0x2C768 USB_SEL_ALT_MODE
+OFFSET=0x2C7AF VA=0x2C7AF @JET_RADIO_LAW
+OFFSET=0x2C7F7 VA=0x2C7F7 @JET_VELOCIMETRY_START
+OFFSET=0x2C83F VA=0x2C83F @JET_VELOCIMETRY_STOP
+OFFSET=0x2C887 VA=0x2C887 @JET_VELOCIMETRY_RESULT
+OFFSET=0x2C8CF VA=0x2C8CF @JET_VELOCIMETRY_AUTO_TEST
+OFFSET=0x2C917 VA=0x2C917 @JET_VELOCIMETRY_AUTO_RESULT
+OFFSET=0x2C95F VA=0x2C95F @JET_AUTHENTICATION
+OFFSET=0x2C9A7 VA=0x2C9A7 @JET_SCSI_START_STOP
+OFFSET=0x2C9EE VA=0x2C9EE  @JET_GET_TXGAIN
+OFFSET=0x2CA36 VA=0x2CA36 !@JET_GET_OWNUID
+OFFSET=0x2CA7E VA=0x2CA7E "@JET_GET_RSSI
+OFFSET=0x2CAC6 VA=0x2CAC6 #@JET_GET_OBEX_TRANSRATE
+OFFSET=0x2CB0F VA=0x2CB0F HUSB_JET_JET_JET_ADJ_SCENARIO
+OFFSET=0x2CB58 VA=0x2CB58 USB_KIKILOG_DELETE
+OFFSET=0x2CBA0 VA=0x2CBA0 USB_KIKILOG_DELETE_ID
+OFFSET=0x2CBE8 VA=0x2CBE8 USB_KIKILOG_GET
+OFFSET=0x2CC30 VA=0x2CC30 USB_KIKILOG_GET_VERSION
+OFFSET=0x2CC78 VA=0x2CC78 USB_KIKILOG_GET_CATECODE
+OFFSET=0x2CCC0 VA=0x2CCC0 USB_KIKILOG_GET_SYSTEM_GZ
+OFFSET=0x2CD08 VA=0x2CD08 USB_KIKILOG_DELETE_ERROR
+OFFSET=0x2DF96 VA=0x2DF96 0@MPR_CMD_JET_TEST_START
+OFFSET=0x2DFDE VA=0x2DFDE 1@MPR_CMD_JET_TEST_STOP
+OFFSET=0x2E026 VA=0x2E026 2@MPR_CMD_JET_TEST_RESULT
+OFFSET=0x2E06E VA=0x2E06E 3@MPR_CMD_JET_AUTO_TEST
+OFFSET=0x2E0B6 VA=0x2E0B6 4@MPR_CMD_JET_AUTO_TEST_RESULT
+OFFSET=0x35887 VA=0x35887 @USB_CHG_IC_SET
+OFFSET=0x38618 VA=0x38618 G_READ_JAGUAR_SHADOW
+OFFSET=0x38660 VA=0x38660 G_WRITE_JAGUAR_SHADOW
+OFFSET=0x386A8 VA=0x386A8 G_INITIALIZE_PRESET_SHADOW
+OFFSET=0x386F0 VA=0x386F0 G_INITIALIZE_ADJ_SHADOW
+OFFSET=0x3B58B VA=0x3B58B /dev/nflasha5
+OFFSET=0x3B93A VA=0x3B93A /dev/nflasha8
+OFFSET=0x47DE4 VA=0x47DE4 S_POWERSAVE_OFF
+OFFSET=0x4BD2C VA=0x4BD2C C_PEAK_CHECK_VERIFY
+OFFSET=0x4CE0C VA=0x4CE0C READ_NFLASHA8
+OFFSET=0x4DA23 VA=0x4DA23 @UD_GET_VERIFYSIGN
+OFFSET=0x4E51C VA=0x4E51C USB_SERIAL_DAT
+OFFSET=0x4E563 VA=0x4E563 @USB_SET_PORT
+OFFSET=0x4E5AC VA=0x4E5AC USB_TEST_VBUS
+OFFSET=0x4E683 VA=0x4E683 @USB_BUSPOWER_SUPPLY_CONTROL
+OFFSET=0x4E6CC VA=0x4E6CC USB_ETHER_FORCE_MODE_SET
+OFFSET=0x4E714 VA=0x4E714 USB_HOST_TEST
+OFFSET=0x4E75C VA=0x4E75C USB_GET_SPEED
+OFFSET=0x4E7A4 VA=0x4E7A4 USB_TYPEC_ACCY_MODE_ADJUST
+OFFSET=0x4E7EC VA=0x4E7EC USB_SEL_ALT_MODE
+OFFSET=0x4E833 VA=0x4E833 @JET_RADIO_LAW
+OFFSET=0x4E87B VA=0x4E87B @JET_VELOCIMETRY_START
+OFFSET=0x4E8C3 VA=0x4E8C3 @JET_VELOCIMETRY_STOP
+OFFSET=0x4E90B VA=0x4E90B @JET_VELOCIMETRY_RESULT
+OFFSET=0x4E953 VA=0x4E953 @JET_VELOCIMETRY_AUTO_TEST
+OFFSET=0x4E99B VA=0x4E99B @JET_VELOCIMETRY_AUTO_RESULT
+OFFSET=0x4E9E3 VA=0x4E9E3 @JET_AUTHENTICATION
+OFFSET=0x4EA2B VA=0x4EA2B @JET_SCSI_START_STOP
+OFFSET=0x4EA72 VA=0x4EA72  @JET_GET_TXGAIN
+OFFSET=0x4EABA VA=0x4EABA !@JET_GET_OWNUID
+OFFSET=0x4EB02 VA=0x4EB02 "@JET_GET_RSSI
+OFFSET=0x4EB4A VA=0x4EB4A #@JET_GET_OBEX_TRANSRATE
+OFFSET=0x4EB93 VA=0x4EB93 HUSB_JET_JET_JET_ADJ_SCENARIO
+OFFSET=0x4EBDC VA=0x4EBDC USB_KIKILOG_DELETE
+OFFSET=0x4EC24 VA=0x4EC24 USB_KIKILOG_DELETE_ID
+OFFSET=0x4EC6C VA=0x4EC6C USB_KIKILOG_GET
+OFFSET=0x4ECB4 VA=0x4ECB4 USB_KIKILOG_GET_VERSION
+OFFSET=0x4ECFC VA=0x4ECFC USB_KIKILOG_GET_CATECODE
+OFFSET=0x4ED44 VA=0x4ED44 USB_KIKILOG_GET_SYSTEM_GZ
+OFFSET=0x4ED8C VA=0x4ED8C USB_KIKILOG_DELETE_ERROR
+OFFSET=0x5001A VA=0x5001A 0@MPR_CMD_JET_TEST_START
+OFFSET=0x50062 VA=0x50062 1@MPR_CMD_JET_TEST_STOP
+OFFSET=0x500AA VA=0x500AA 2@MPR_CMD_JET_TEST_RESULT
+OFFSET=0x500F2 VA=0x500F2 3@MPR_CMD_JET_AUTO_TEST
+OFFSET=0x5013A VA=0x5013A 4@MPR_CMD_JET_AUTO_TEST_RESULT
+OFFSET=0x5790B VA=0x5790B @USB_CHG_IC_SET
+OFFSET=0x5A69C VA=0x5A69C G_READ_JAGUAR_SHADOW
+OFFSET=0x5A6E4 VA=0x5A6E4 G_WRITE_JAGUAR_SHADOW
+OFFSET=0x5A72C VA=0x5A72C G_INITIALIZE_PRESET_SHADOW
+OFFSET=0x5A774 VA=0x5A774 G_INITIALIZE_ADJ_SHADOW
+OFFSET=0x5D65B VA=0x5D65B senser_usb_mode_start
+
+
+SUMMARY
+==============================================================================
+ELF size: 410296
+PLT entries: 273
+Target functions found: 8
+Interesting strings: 187
+Direct calls recorded: 73
