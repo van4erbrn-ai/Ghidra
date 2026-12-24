@@ -1,0 +1,620 @@
+# OVERALL WORK SUMMARY: JIRITSU + MSC/SENSER (A7V / ILCE-7M5, FW 2.00)
+
+> **Note:** References like §13.3, §13.5, §10, §4, etc. point to the companion document **MSC-NATIVE ENDGAME** (`file.txt`), which is not included in this file.
+
+---
+
+## 1. Executive Summary
+
+A full static analysis of `libJiritsu.so` was performed, the Senser handler `AdjustControlFunc` (pFunc `0x40`) was decompiled, and the Senser packet framing was confirmed via dry-run. The main practical finding: **Senser pFunc `0xFF01` (FileControl) is not registered in the handler table** — the request returns `0x80` (NoAction/DiscardRecvData), so "reading camera files by name without address-width limits" via `0xFF01` is **not possible**. The real file grammar exists only in **Jiritsu** (`get_jiritsu_area_filename` @ `0x109798`, table `0x14AAF0`, 5 base + 34 additional entries; read via `adj_cmd_get_file` @ `0x109BD8`).
+
+---
+
+## 2. STATICALLY CONFIRMED
+
+### 2.1 Senser: handler table (`0x1739B8`)
+
+Via the GOT entry `0x72EA0`, the table pointer `0x1739B8` was obtained. Entry format (16 bytes): `pFunc u16 @+0`, `handler u64 @+8`.
+
+| # | pFunc | Handler | Role |
+|---|---|---|---|
+| 00 | `0x0040` | `0x111BA4` (`AdjustControlFunc`) | AdjustControl |
+| — | `0xFF01` | **absent** | FileControl not registered |
+| — | `0xFF03` | present (TransactionStart branch @ `0x113C8`) | MemoryDump (forwarder to subsystem `0x421`) |
+
+`Parse()` (`0x1012C`) walks the table comparing `ldrh [pkt,#4]` (pFunc u16 LE). On no match, it allocates `NoAction::DiscardRecvData` → response status **`0x80`**. This matches the live test: `0xFF01` → `response status = 0x80`.
+
+### 2.2 `AdjustControlFunc` (pFunc `0x40`, handler `0x111BA4`)
+
+Decompilation: the function serializes a 4-byte payload via `SenserIfReceive`, logs `cppdump_logrec(0x83, "ADJ_CTRL", ...)`, allocates a `SubsystemCommunicationCommand` (`0x318` bytes), performs `Inconcurrent::resource_t::lock` and `SubsystemCommunicationCommand::TransactionStart`. On failure — `NoAction::DiscardRecvData` with code `0xA0`. This confirms: real Senser operations go through `TransactionStart` → subsystem, not inline.
+
+### 2.3 Jiritsu: full file grammar
+
+| Component | Address | Purpose |
+|---|---|---|
+| `get_jiritsu_area_filename` | `0x109798` | ID → path resolution (table `0x14AAF0`) |
+| `adj_cmd_set_file` | `0x1098B4` | Write file by ID |
+| `adj_cmd_get_file` | `0x109BD8` | Read file by ID |
+| `cmd_high_capacity_send_file` | `0x10B8AC` | PTP dispatcher (sub-codes `0x06/0x07/0x0C/0x0F/0x10`) |
+| `jit_thread` | `0x10C73C` | Main JIT loop (22 states) |
+| `libCommuTalk` | `0x112F18` | AES-256-CTR, key `SHA256("jiritsu team")` |
+
+Base IDs: `0x00` `tmmc.jit`, `0x01` `DIAC.csv`, **`0x02` `libJit.so`**, `0x03` `jit.log` (locked), `0x04` `history.txt` (locked). Additional IDs `0x05–0x26` — calibration `REQ_CC_*.bin` / `RES_CC_*.bin`.
+
+**Jiritsu vulnerabilities** (from the report):
+
+- `libJit.so` is loaded without signature verification via `dlopen` from the RAM disk (`/tmp/jiritsu/ramdsk_libJit/libJit.so`).
+- Autostart via `/tmp/jmode` (`J:FUNC()`).
+- Static encryption key `"jiritsu team"`.
+- Crash flag `/tmp/jiritsu/jinit` blocks loading (boot-loop protection).
+
+**Status**: `libJit.so` is not found in the firmware — it is loaded externally via PTP `0x9280` (sub-code `0x07`, ID `0x02`).
+
+---
+
+## 3. LIVE-CONFIRMED (MSC/Senser)
+
+### 3.1 MSC 0x7A — write-only aimed door
+
+- **dst0/dst1/dst4** — read surface is fixed (zero-slab / 8K XML plist), **does not reflect arbitrary DRAM**. Fingerprint scanning is impossible.
+- **Write** — one successful write (`csw=0`) per fresh door; subsequent OUTs return `csw=1` until physical replug. Blob budget — **≤ ~8 KB** (50 KB caused `CSW Overflow` and a reboot).
+- **4124 B blob** (`poc_portwake.py`, span `0x0C00AB80..0x0C00BB9C`) landed first-try (`csw=0, residue=0`), containing:
+  - `memcmp@plt` (`0x0C00AB80`) → `mov w0,#0; ret`;
+  - `decrypt@plt` (`0x0C00B080`) → `mov w0,#0; ret`;
+  - `normal_mode_start` (`0x0C00BB98`) → `mov w2,#0` (port 0).
+
+### 3.2 Full auth chain (live-confirmed, `hopfix6`)
+
+```text
+MSC 0x0F4F : 0x7A WRITE 4124 B @ 0x0C00AB80   → csw=0
+StartSenser (0x43,1,0x37FF,0xD7AA)            → cycle GONE → 0x96F → GONE → MSC
+HOP   (cmd=1,'C')  → ret=9, keyId=3, camNonce[32] @ data[0x15:0x35]
+STEP  (cmd=0x0A)   → ret=0x0B
+JUMP  (cmd=0x0C)   → ret=4 (single 512B chunk)
+KICK  (cmd=0x7)    → ret=6, data[0]=1   ⇒ SERVICE MODE AUTHENTICATED
+PROMOTION: MSC 0x0F4F → 0x0336 (vendor 0xff, EPs 0x02↔0x81, 0x04↔0x83)
+```
+
+Signature: `RSASSA-PKCS1v15-SHA256` over `sha256(hostNonce || camNonce)`, key `analysis/keys/our_senser_private.pem` (RSA-4096). Passing the gate proves **all three patches landed**: `memcmp@plt` and `decrypt@plt` return 0 (gate `cbnz` checks do not fire), the port patch makes the service bind port 0.
+
+### 3.3 Critical issue: pFunc readback does not work
+
+After successful promotion to `0x0336`:
+
+| Request | OUT | IN `0x81` | IN `0x83` |
+|---|---|---|---|
+| ProductInfo (`0x10`) | accepted | **silence** | **silence** |
+| MemoryDump (`0xFF03`) | accepted | **silence** | **silence** |
+| AdjustControl (`0x40`) | accepted | **silence** | **silence** |
+
+`INirq = []` — no interrupt endpoints. After the first writes the session parks (`Errno 60`), the camera goes GONE until physical replug.
+
+**Two causes, both unresolved:**
+
+1. **Framing was wrong** (§13.3): `TransactionStart` computes `len = size - 0x10` for memdump and `len = size - 4` for generic. Previously `size = payload_len` (8/3) was always sent → negative → unsigned-huge → clamped to 292 B → malformed forward → silent drop. **Fixed in `poc_window_probe.py`**: `size=16` for memdump (`{base u32, size u32, pad u64}`), `size=4` for generic (`{cat u16, cmd u16}`), `flag` in byte 8 (`version`), not in `response`.
+2. **Senser-mode file gate** (§13.5): `NinThread` reads the channel only in senser mode; the mode is persistently stored in `/setting/sen/smode` (fallback `/boot/sen/smode`, runtime `/var/.sen/.smode`). Cold boot → file missing → mode=0 → normal port-1 → channel dead → HOP timeout. `sen.elf` (`bin/sen.elf`, stripped PIE) is a separate daemon with its own global `[PIE+0x16018]`; it **deletes** the smode file on normalization (`@0x2a60`), so cold boots are always dead.
+
+---
+
+## 4. PLAN A: pFunc probe in the KICK→promotion window
+
+**Hypothesis**: the handler table is already installed (`onCompleteAuthentication` copies `0x72EA0` → `*0x72EC0`), but USB re-enumeration has not started yet — a window of ~hundreds of ms in which pFuncs can be sent on **the same MSC handle**.
+
+**Implementation**: `poc_window_probe.py` (13 974 B) — self-contained script:
+
+- optionally writes the 4124 B blob via MSC 0x7A;
+- `StartSenser` → wait for GONE → settle MSC `0x0F4F`;
+- HOP/STEP/JUMP/KICK on the same handle;
+- **immediately after `KICK r=6 data0=1`** (no find/reset/claim) — `probe_window` sends pFunc candidates with correct framing (`product s4`, `memdump s16`, `adjctl s4`, then `v1` variants), with drain of both EPs before each candidate, `tmo_read=25` ms, logging `@+X.XXXs` from the KICK instant.
+
+**Dry-run confirmed framing** (no camera, `struct` only):
+
+```text
+product s4 v0      len= 16  04000000100001000000000000000000
+memdump s16 v0     len= 28  1000000003ff010000000000b07e010c200000000000000000000000
+adjctl  s4 v0      len= 16  04000000400002000000000003060100
+```
+
+**How to read the result**:
+
+| Log | Conclusion |
+|---|---|
+| `*** RESP 0x81 <- ...` | Table is live, framing is correct → Plan A works; next `memdump` on `gate @0x0C017EB0` (expect `20 00 80 52 1f 20 03 d5 ...`). |
+| `OUT err` immediately | Window < probe time (~50–100 ms), promotion is instant → Plan A not feasible → Jiritsu path. |
+| `OUT ok, NO resp` on all 6 | Window exists but the pFunc channel on the MSC handle is silent → problem is not the table but the channel/framing → Jiritsu path. |
+| `AUTH FAILED` on HOP | Service not up (mode-file normal) → need StartSenser cycle or smode patch. |
+
+---
+
+## 5. RISKS AND RECOVERY
+
+**The script does NOT write to flash** and does not change persistent settings (`nflasha6`, `libsencore.so` on NAND, `/setting/sen/smode` are untouched). No irreversible "brick" will occur.
+
+| Scenario | Probability | Consequence | Recovery |
+|---|---|---|---|
+| Blob with a wrong patch in DRAM | Low (blob is verified) | Camera hangs until power-cycle | Off/on |
+| Second StartSenser on a live service | Low (script sends one) | Service dead until reboot | Power-cycle |
+| Parked `0x336` | Medium (after a successful session) | Camera does not respond over USB | Physical replug / port-reset |
+| NAND / smode write | **No** (script does not do it) | — | — |
+
+**Standard recovery**: turn the camera off → disconnect USB → remove the battery (~10–15 s) → reinsert → turn on. DRAM is fully cleared, live patches disappear, the USB stack restarts, the parked `0x336` is released. Persistent firmware and the smode file are untouched — the camera returns to its original state.
+
+**Pre-run recommendations**:
+
+1. First run — **without `--blob`** (effectively read-only: auth + pFunc probes).
+2. Blob — only the verified 4124 B from `poc_portwake.py` (not experimental).
+3. Camera on the table, with physical replug possible.
+4. Do not kill the script mid-run (`Ctrl+C` during readback parks the gadget).
+5. One run at a time, no parallel USB tools.
+6. Camera in MSC `0x0F4F`, not `0x336`/`0x0F50`/`0x0FC6`/`0x96F`.
+
+---
+
+## 6. FINAL CONCLUSIONS
+
+1. **Senser `0xFF01` (FileControl) is dead** — not registered in table `0x1739B8`, returns `0x80`. Reading files by name via Senser is impossible.
+2. **The file grammar exists only in Jiritsu** — `get_jiritsu_area_filename` (`0x109798`), table `0x14AAF0` (5 + 34 entries), read via `adj_cmd_get_file` (`0x109BD8`), write via `adj_cmd_set_file` (`0x1098B4`). Limitation: files in `/tmp/jiritsu/` and calibration `REQ_CC_*/RES_CC_*.bin`; arbitrary NAND/firmware access is not claimed.
+3. **MSC 0x7A is a write-only aimed door**. Read surface is fixed (zero-slab / XML plist); DRAM scanning is impossible. Write — one per fresh door, budget ≤ ~8 KB.
+4. **Auth chain (MSC → StartSenser → HOP/STEP/JUMP/KICK → 0x336)** is proven and reproducible. The 4124 B blob (PLT stubs + port patch) lands first-try, the gate passes, promotion to `0x336` is confirmed.
+5. **pFunc readback (MemoryDump/ProductInfo/AdjustControl) has never been confirmed** — neither on `0x81`, nor on `0x83`, nor on an interrupt EP. Two causes: (a) framing was wrong (fixed in `poc_window_probe.py`), (b) the senser-mode file gate (`/setting/sen/smode`) keeps the channel closed on cold boot.
+6. **Plan A** (pFunc probe in the KICK→promotion window on the same MSC handle) is a low-risk diagnostic experiment. Framing dry-run passed. Requires a live camera in MSC `0x0F4F`.
+7. **Brick risk is low** — the script does not write to flash; the worst case is temporary USB unresponsiveness until power-cycle/replug. Standard recovery: off → remove battery → on.
+8. **Next step** — run `poc_window_probe.py` on a live camera (first without `--blob`), read the `@+X.XXXs` log to estimate the window duration, interpret per the table in §4. If Plan A fails — switch to the Jiritsu path (`adj_cmd_get_file` + table `0x14AAF0`).
+
+---
+
+## 7. KEY ADDRESSES (summary)
+
+| Address | What |
+|---|---|
+| `0x72EA0` / `0x72EC0` | GOT pointer to table / live handler table |
+| `0x1739B8` | pFunc→handler table (16 B entry) |
+| `0x111BA4` | `AdjustControlFunc` (pFunc `0x40`) |
+| `0x1012C` | `Parse()` — pFunc dispatcher |
+| `0x113C8` | `TransactionStart` — `0xFF03` branch |
+| `0x0C017EB0` | Gate (RSA verify) in `libsencore.so` (base `0x0C000000`) |
+| `0x0C00AB80` | `memcmp@plt` (stub in 4124 B blob) |
+| `0x0C00B080` | `decrypt@plt` (stub in 4124 B blob) |
+| `0x0C00BB98` | `normal_mode_start` (port patch) |
+| `0x0C072EA0` / `0x0C072EC0` | Runtime addresses of table/pointer |
+| `0x0C073AB8` | `GetSenserMode` global (libsencore) |
+| `0x109798` | `get_jiritsu_area_filename` |
+| `0x14AAF0` | Jiritsu file table |
+| `0x1098B4` / `0x109BD8` | `adj_cmd_set_file` / `adj_cmd_get_file` |
+| `0x10C73C` | `jit_thread` (22 states) |
+| `0x112F18` | `libCommuTalk` (AES-256-CTR, key `SHA256("jiritsu team")`) |
+
+---
+
+**End of summary.**
+
+---
+
+## Appendix A: `poc_window_probe.py` — Plan A implementation
+
+### A.1 Purpose
+
+`poc_window_probe.py` implements **Plan A**: pFunc probes in the narrow window between a successful `KICK` (`r=6, data0=1`) and USB re-enumeration to PID `0x0336`. The hypothesis: at that instant the handler table is already installed (`onCompleteAuthentication` copies `0x72EA0` → `*0x72EC0`), but the USB stack has not yet re-enumerated — so pFuncs sent on the **same MSC handle** may be answered.
+
+### A.2 Full listing
+
+```python
+#!/usr/bin/env python3
+"""
+poc_window_probe.py — Plan A: pFunc probes in the KICK->promotion window.
+
+Flow:
+  1. (optional) 4124 B endgame blob write @0x0C00AB80 via MSC 0x7A
+  2. StartSenser -> wait GONE -> settle MSC 0x0F4F
+  3. HOP -> STEP -> JUMP -> KICK on the SAME MSC handle
+  4. IMMEDIATELY after KICK r=6 data0=1: probe pFuncs in the window
+     BEFORE the USB stack re-enumerates to 0x336
+
+Correct framing (per §13.3 TransactionStart decode):
+  - memdump:  size==16, payload {base u32, size u32, pad u64}
+  - generic:  size==4,  payload {cat u16, cmd u16}
+  - flag lives in header byte[8] (version), NOT byte[11] (response)
+
+Usage:
+  sudo python3 poc_window_probe.py --key analysis/keys/our_senser_private.pem
+  sudo python3 poc_window_probe.py --key ... --blob blob_4124.bin --blob-va 0x0C00AB80
+"""
+
+import argparse, hashlib, struct, sys, time
+import usb.core
+import usb.util
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding
+
+MSC_PID    = 0x0F4F
+SENSER_PID = 0x0336
+SETTLE_MAX_S = 30.0
+
+# ---------------------------------------------------------------- SenserPacket
+# Header LE 12 bytes: size u32, pFunc u16, seq u16, version u8, micon u8,
+#                     offsetType u8, response u8
+
+def sph(size, pfunc, seq, version=0, micon=0, offset_type=0, response=0):
+    return struct.pack('<IHHBBBB', size, pfunc, seq,
+                       version, micon, offset_type, response)
+
+def pkt_memdump(base, size, seq, version=0):
+    """Clean path: size==16, payload={base u32, size u32, pad u64}."""
+    return (sph(16, 0xFF03, seq, version=version)
+            + struct.pack('<II', base, size) + b'\x00' * 8)
+
+def pkt_productinfo(seq, version=0):
+    """Clean path: size==4, payload={cat u16, cmd u16}=0,0."""
+    return sph(4, 0x10, seq, version=version) + struct.pack('<HH', 0, 0)
+
+def pkt_adjctl(cat, cmd, seq, version=0):
+    """Clean path: size==4, payload={cat u16, cmd u16}."""
+    return sph(4, 0x40, seq, version=version) + struct.pack('<HH', cat, cmd)
+
+# ---------------------------------------------------------------- AuthPacket
+# BE 516 B: cmd i16 = ~c, salt u16 = 0, data[512]
+
+def auth_pkt(cmd, data=b''):
+    return struct.pack('>hH', ~cmd, 0) + bytes(data[:512]).ljust(512, b'\x00')
+
+def decode_auth_ret(resp):
+    if len(resp) < 4:
+        return None, b''
+    cmd_raw = struct.unpack('>h', resp[:2])[0]
+    return (~cmd_raw) & 0xFFFF, resp[4:516]
+
+# ---------------------------------------------------------------- USB helpers
+
+def find_stable(dev_pids, settle=2.0, max_wait=SETTLE_MAX_S, quiet=False):
+    """Wait for a PID stable for `settle` sec, tolerating GONE/transient PIDs."""
+    t0 = time.time()
+    last_pid, last_change = None, t0
+    while time.time() - t0 < max_wait:
+        dev = None
+        for pid in dev_pids:
+            dev = usb.core.find(idVendor=0x054C, idProduct=pid)
+            if dev is not None:
+                break
+        if dev is None:
+            last_pid = None
+            time.sleep(0.3)
+            continue
+        cur = dev.idProduct
+        if cur != last_pid:
+            last_pid, last_change = cur, time.time()
+            if not quiet:
+                print(f"[find] PID=0x{cur:04x} @+{time.time()-t0:.1f}s")
+        elif time.time() - last_change >= settle:
+            if not quiet:
+                print(f"[find] settled PID=0x{cur:04x}")
+            return dev
+        time.sleep(0.3)
+    return None
+
+def claim(dev):
+    try:
+        if dev.is_kernel_driver_active(0):
+            dev.detach_kernel_driver(0)
+    except Exception:
+        pass
+    try:
+        usb.util.claim_interface(dev, 0)
+    except usb.core.USBError:
+        usb.util.dispose_resources(dev)
+        usb.util.claim_interface(dev, 0)
+
+def get_eps(dev):
+    cfg = dev.get_active_configuration()
+    intf = cfg[(0, 0)]
+    ep_out, ep_ins = None, []
+    for ep in intf:
+        a = ep.bEndpointAddress
+        if (a & 0x80) == 0 and ep_out is None:
+            ep_out = ep
+        elif (a & 0x80) != 0:
+            ep_ins.append(ep)
+    ep_ins.sort(key=lambda e: e.bEndpointAddress)
+    return ep_out, ep_ins
+
+def drain(ep, tmo_ms=10, max_reads=4):
+    n = 0
+    while n < max_reads:
+        try:
+            d = bytes(ep.read(512, tmo_ms))
+            if not d:
+                break
+            n += 1
+        except usb.core.USBTimeoutError:
+            break
+        except Exception:
+            break
+
+# ---------------------------------------------------------------- MSC 0x7A
+# CBW 31 B: signature 'USBC', tag, dlen, flags, lun, cblen, cdb16
+# CDB 8 B:  0x7A, dst, 6 zeros
+# blob:     dsize u32 = 16+len, cmd u16=0x04F0, dir u16=1, rsv u64,
+#           addr u64 LE, len u64 LE, body
+
+def msc_write_0x7a(ep_out, ep_in, addr, body, tag=1):
+    blob  = struct.pack('<IHH', 16 + len(body), 0x04F0, 0x0001)
+    blob += b'\x00' * 8
+    blob += struct.pack('<QQ', addr, len(body))
+    blob += body
+
+    cdb = bytes([0x7A, 0x01]) + b'\x00' * 6
+    cbw = (struct.pack('<IIIBBB', 0x43425355, tag, len(blob), 0x00, 0, 8)
+           + cdb + b'\x00' * 8)                       # 31 B total
+
+    ep_out.write(cbw,  2000)
+    ep_out.write(blob, 4000)
+
+    csw = bytes(ep_in.read(13, 2000))
+    if len(csw) != 13:
+        return None
+    sig, ctag, residue, status = struct.unpack('<IIIB', csw)
+    if sig != 0x53425355:
+        return None
+    return {'tag': ctag, 'residue': residue, 'status': status}
+
+# ---------------------------------------------------------------- StartSenser
+
+def start_senser(dev):
+    """Vendor 0x43, wValue=0x37FF, wIndex=0xD7AA. May raise (expected)."""
+    try:
+        dev.ctrl_transfer(0x40, 0x43, 0x37FF, 0xD7AA, None, 2000)
+    except usb.core.USBError as e:
+        print(f"[StartSenser] {e} (expected)")
+
+# ---------------------------------------------------------------- window probe
+
+def probe_window(ep_out, ep_ins, t_ref, tmo_read=25, log=print):
+    """
+    Called IMMEDIATELY after KICK r=6 data0=1 on the SAME handle.
+    Order: cheapest clean-path generic first, then memdump, then flag variants.
+    """
+    candidates = [
+        ("product s4 v0",   pkt_productinfo(seq=1, version=0)),
+        ("memdump s16 v0",  pkt_memdump(0x0C017EB0, 0x20, seq=1, version=0)),
+        ("adjctl  s4 v0",   pkt_adjctl(0x0603, 1, seq=2, version=0)),
+        ("product s4 v1",   pkt_productinfo(seq=3, version=1)),   # flag-in-version
+        ("memdump s16 v1",  pkt_memdump(0x0C017EB0, 0x20, seq=3, version=1)),
+        ("adjctl  s4 v1",   pkt_adjctl(0x0603, 1, seq=4, version=1)),
+    ]
+
+    hits, alive = [], True
+    for name, pkt in candidates:
+        if not alive:
+            break
+
+        # 1) drain both IN EPs so we never misattribute a stale reply
+        for ep in ep_ins:
+            drain(ep, tmo_ms=10, max_reads=4)
+
+        # 2) OUT — failure here means promotion already started
+        try:
+            ep_out.write(pkt, 150)
+            dt_w = time.time() - t_ref
+        except usb.core.USBTimeoutError:
+            log(f"[window] {name}: OUT tmo @+{time.time()-t_ref:.3f}s -> closed")
+            alive = False
+            break
+        except Exception as e:
+            log(f"[window] {name}: OUT err {e} @+{time.time()-t_ref:.3f}s -> closed")
+            alive = False
+            break
+
+        # 3) IN — short timeout, both EPs, no misattribution thanks to drain
+        got = False
+        for ep in ep_ins:
+            try:
+                d = bytes(ep.read(512, tmo_read))
+                if d:
+                    dt_r = time.time() - t_ref
+                    log(f"[window] *** RESP 0x{ep.bEndpointAddress:02x} <- {name} "
+                        f"@+{dt_r:.3f}s len={len(d)}: {d.hex()[:120]}")
+                    hits.append((name, ep.bEndpointAddress, d, dt_r))
+                    got = True
+            except usb.core.USBTimeoutError:
+                pass
+            except Exception as e:
+                log(f"[window] {name} IN 0x{ep.bEndpointAddress:02x}: {e}")
+                alive = False
+                break
+
+        if not got and alive:
+            log(f"[window] {name}: NO resp (w @+{dt_w:.3f}s)")
+    return hits
+
+# ---------------------------------------------------------------- auth chain
+
+def do_auth_chain(ep_out, ep_in, key_path):
+    priv = serialization.load_pem_private_key(
+        open(key_path, 'rb').read(), password=None)
+
+    # HOP
+    ep_out.write(auth_pkt(1, b'C'), 2000)
+    resp = bytes(ep_in.read(516, 2000))
+    ret, data = decode_auth_ret(resp)
+    print(f"[auth] HOP ret={ret} data[:20]={data[:20].hex()}")
+    if ret != 9:
+        return False, None, f"HOP ret={ret}"
+    key_id    = struct.unpack('<I', data[0x11:0x15])[0]
+    cam_nonce = data[0x15:0x35]
+    print(f"[auth] keyId={key_id} camNonce={cam_nonce.hex()}")
+
+    # STEP
+    host_nonce = hashlib.sha256(
+        b'poc' + time.time_ns().to_bytes(8, 'little')).digest()
+    step_data = struct.pack('<HI', 0x0006, 512) + host_nonce
+    ep_out.write(auth_pkt(0x0A, step_data), 2000)
+    resp = bytes(ep_in.read(516, 2000))
+    ret, _ = decode_auth_ret(resp)
+    print(f"[auth] STEP ret={ret} (expect 11)")
+    if ret != 0x0B:
+        return False, None, f"STEP ret={ret}"
+
+    # JUMP
+    sig = priv.sign(host_nonce + cam_nonce,
+                    padding.PKCS1v15(), hashes.SHA256())
+    assert len(sig) == 512, f"sig len={len(sig)} != 512"
+    ep_out.write(auth_pkt(0x0C, sig), 2000)
+    resp = bytes(ep_in.read(516, 2000))
+    ret, _ = decode_auth_ret(resp)
+    print(f"[auth] JUMP ret={ret} (expect 4)")
+    if ret != 4:
+        return False, None, f"JUMP ret={ret}"
+
+    # KICK — timestamp AFTER the read returns: that is the instant we KNOW
+    # the gadget accepted the KICK. The window opens now.
+    ep_out.write(auth_pkt(7, b'\xff' + b'\x00' * 0x1FF), 2000)
+    resp = bytes(ep_in.read(516, 2000))
+    t_kick = time.time()
+    ret, data = decode_auth_ret(resp)
+    print(f"[auth] KICK ret={ret} data[:8]={data[:8].hex()}")
+    if ret != 6 or data[0] != 1:
+        return False, t_kick, f"KICK ret={ret} data0={data[0] if data else None}"
+    return True, t_kick, {'cam_nonce': cam_nonce, 'host_nonce': host_nonce,
+                          'key_id': key_id}
+
+# ---------------------------------------------------------------- main
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--key', required=True, help='RSA-4096 private key PEM')
+    ap.add_argument('--blob', help='optional 4124 B endgame blob to write first')
+    ap.add_argument('--blob-va', type=lambda x: int(x, 0), default=0x0C00AB80)
+    ap.add_argument('--skip-start', action='store_true')
+    ap.add_argument('--skip-wait',  action='store_true')
+    ap.add_argument('--tmo-read', type=int, default=25,
+                    help='IN read timeout per EP, ms (default 25)')
+    args = ap.parse_args()
+
+    print("=" * 70)
+    print("Plan A: pFunc probe in KICK->promotion window")
+    print("=" * 70)
+
+    dev = find_stable((MSC_PID, SENSER_PID), settle=2.0)
+    if dev is None:
+        print("no camera")
+        return 1
+    print(f"device PID=0x{dev.idProduct:04x}")
+
+    claim(dev)
+    ep_out, ep_ins = get_eps(dev)
+    if not ep_ins:
+        print("no IN endpoints")
+        return 5
+    print(f"EP_OUT=0x{ep_out.bEndpointAddress:02x} "
+          f"EP_INs={[hex(e.bEndpointAddress) for e in ep_ins]}")
+
+    # optional blob write (must happen before StartSenser, on fresh door)
+    if args.blob:
+        body = open(args.blob, 'rb').read()
+        print(f"blob write: {len(body)}B @0x{args.blob_va:08x}")
+        try:
+            r = msc_write_0x7a(ep_out, ep_ins[0], args.blob_va, body)
+        except Exception as e:
+            print(f"blob write exception: {e}")
+            return 2
+        print(f"CSW: {r}")
+        if r is None or r['status'] != 0:
+            print("blob write failed (door wedged?)")
+            return 2
+
+    # StartSenser + cycle wait
+    if not args.skip_start:
+        print("StartSenser ...")
+        start_senser(dev)
+        try:
+            usb.util.dispose_resources(dev)
+        except Exception:
+            pass
+        if not args.skip_wait:
+            print("waiting for GONE ...")
+            t0, gone = time.time(), False
+            while time.time() - t0 < 20.0:
+                if usb.core.find(idVendor=0x054C, idProduct=MSC_PID) is None:
+                    gone = True
+                    print(f"GONE @+{time.time()-t0:.1f}s")
+                    break
+                time.sleep(0.3)
+            if not gone:
+                print("no GONE (service may already be up)")
+        dev = find_stable((MSC_PID,), settle=2.0)
+        if dev is None:
+            print("no camera after cycle")
+            return 3
+        print(f"settled PID=0x{dev.idProduct:04x}")
+        claim(dev)
+        ep_out, ep_ins = get_eps(dev)
+        print(f"EP_OUT=0x{ep_out.bEndpointAddress:02x} "
+              f"EP_INs={[hex(e.bEndpointAddress) for e in ep_ins]}")
+
+    # auth chain
+    print("auth chain ...")
+    ok, t_kick, info = do_auth_chain(ep_out, ep_ins[0], args.key)
+    if not ok:
+        print(f"AUTH FAILED: {info}")
+        return 4
+    print(f"AUTH OK t_kick={t_kick:.3f}")
+
+    # PROBE WINDOW — SAME handle, NO find/reset/claim, NO sleep
+    print("probing window (same handle) ...")
+    hits = probe_window(ep_out, ep_ins, t_kick, tmo_read=args.tmo_read)
+
+    if hits:
+        print(f"=== {len(hits)} HITS ===")
+        for name, ep_addr, data, dt in hits:
+            print(f"  {name} @0x{ep_addr:02x} @+{dt:.3f}s: {data.hex()[:200]}")
+    else:
+        print("no hits in window")
+
+    print("done")
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())
+```
+
+### A.3 What the script verifies
+
+| Check | How | Expected |
+|---|---|---|
+| Framing correctness | `pkt_productinfo` (size=4), `pkt_memdump` (size=16), `pkt_adjctl` (size=4) | dry-run: 16 / 28 / 16 bytes, LE |
+| Window duration | `t_kick` set after KICK read; every write/read logs `@+X.XXXs` | see how many ms the window lasts |
+| Table liveness | `probe_window` sends candidates on the **same MSC handle** | `*** RESP` = table live |
+| Channel liveness | both IN EPs drained and read | response on `0x81` and/or `0x83` |
+| Flag position | `version=1` variants (`v1`) | flag in byte 8, not byte 11 |
+| Handle survival | `OUT err` / `IN err` → `alive=False` | window closed |
+
+### A.4 How to run
+
+```cmd
+cd /d Z:\a7v\ghidra_scripts
+"C:\Users\1\AppData\Local\Programs\Python\Launcher\py.exe" poc_window_probe.py ^
+    --key analysis\keys\our_senser_private.pem
+```
+
+Optional blob write (only with the verified 4124 B blob, fresh door):
+
+```cmd
+"C:\Users\1\AppData\Local\Programs\Python\Launcher\py.exe" poc_window_probe.py ^
+    --key analysis\keys\our_senser_private.pem ^
+    --blob blob_4124.bin --blob-va 0x0C00AB80
+```
+
+Dependencies: `pyusb`, `cryptography`. Python 3.10.0 at `C:\Users\1\AppData\Local\Programs\Python\Launcher\py.exe` (not in PATH — use full path).
+
+### A.5 Expected outcomes
+
+| Log line | Meaning | Next step |
+|---|---|---|
+| `*** RESP 0x81 <- memdump s16 v0 ...` | Table live, framing correct, Plan A works | `memdump` on `gate @0x0C017EB0` (expect `20 00 80 52 1f 20 03 d5 ...`) |
+| `OUT err ... -> closed` on first candidate | Window < probe time (~50–100 ms) | Plan A not feasible → Jiritsu path |
+| `OUT ok, NO resp` on all 6 | Window exists, pFunc channel silent | Problem is channel/framing, not table → Jiritsu path |
+| `AUTH FAILED: HOP ret=...` | Service not up (mode-file normal) | StartSenser cycle or smode patch |
+| `no camera` / `no IN endpoints` | Camera not in MSC `0x0F4F`, or USB held by another process | Replug, close Explorer/disk, retry |
+
+---
+
+**End of Appendix A.**
