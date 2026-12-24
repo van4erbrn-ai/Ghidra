@@ -1,0 +1,1188 @@
+========== 001098b4 ==========
+43972: FUNCTION 327 / 565
+43973: ================================================================================
+43974: NAME: adj_cmd_set_file
+43975: ENTRY: 001098b4
+43976: BODY: [[001098b4, 00109bd7]]
+43977: SIGNATURE: undefined adj_cmd_set_file(void)
+43978: RETURN TYPE: undefined
+43979: THUNK: false
+43980: CALLING CONVENTION: unknown
+43981: 
+43982: --- INCOMING REFERENCES ---
+43983: Entry Point -> 001098b4 [EXTERNAL]
+43984: 0014b578 -> 001098b4 [DATA]
+43985: 00106b0c -> 001098b4 [COMPUTED_CALL]
+43986: 0013794c -> 001098b4 [INDIRECTION]
+43987: 001385e0 -> 001098b4 [DATA]
+43988: 
+43989: --- DISASSEMBLY ---
+43990: 001098b4  stp x29,x30,[sp, #-0x140]!
+43991:        -> Stack[-0x140] [WRITE]
+43992: 001098b8  mov x29,sp
+43993: 001098bc  stp x21,x22,[sp, #0x20]
+43994:        -> Stack[-0x120] [WRITE]
+43995: 001098c0  adrp x22,0x14a000
+43996: 001098c4  stp x19,x20,[sp, #0x10]
+43997:        -> Stack[-0x130] [WRITE]
+43998: 001098c8  mov x20,x0
+43999: 001098cc  ldr x0,[x22, #0xf90]
+44000:        -> 0014af90 [READ]
+44001: 001098d0  stp x23,x24,[sp, #0x30]
+44002:        -> Stack[-0x110] [WRITE]
+44003: 001098d4  mov x23,x1
+44004: 001098d8  stp x25,x26,[sp, #0x40]
+44005:        -> Stack[-0x100] [WRITE]
+44006: 001098dc  stp x27,x28,[sp, #0x50]
+44007:        -> Stack[-0xf0] [WRITE]
+44008: 001098e0  ldr x1,[x0]
+44009:        -> 0014c0c8 [READ]
+44010: 001098e4  str x1,[sp, #0x138]
+44011:        -> Stack[-0x8] [WRITE]
+44012: 001098e8  mov x1,#0x0
+44013: 001098ec  ldrb w0,[x20, #0x28]
+44014: 001098f0  cbz w0,0x00109900
+44015:        -> 00109900 [CONDITIONAL_JUMP]
+44016: 001098f4  mov w19,#0x0
+44017: 001098f8  mov w1,#0x201
+44018: 001098fc  b 0x001099bc
+44019:        -> 001099bc [UNCONDITIONAL_JUMP]
+44020: 00109900  ldr w26,[x20, #0x20]
+44021: 00109904  adrp x1,0x113000
+44022: 00109908  adrp x0,0x113000
+44023: 0010990c  add x1,x1,#0x485
+44024:        -> 00113485 [PARAM]
+44025: 00109910  add x0,x0,#0x4af
+44026:        -> 001134af [PARAM]
+44027: 00109914  bl 0x00106130
+44028:        -> 00106130 [UNCONDITIONAL_CALL]
+44029: 00109918  mov w19,w0
+44030: 0010991c  cbnz w0,0x00109b3c
+44031:        -> 00109b3c [CONDITIONAL_JUMP]
+44032: 00109920  ldrb w0,[x20, #0x29]
+44033: 00109924  bl 0x001064d0
+44034:        -> 001064d0 [UNCONDITIONAL_CALL]
+44035: 00109928  ldrb w1,[x0]
+44036: 0010992c  mov x21,x0
+44037: 00109930  cbz w1,0x001098f4
+44038:        -> 001098f4 [CONDITIONAL_JUMP]
+44039: 00109934  adrp x1,0x113000
+44040: 00109938  add x1,x1,#0x9e9
+44041:        -> 001139e9 [PARAM]
+44042: 0010993c  bl 0x00106cd0
+44043:        -> 00106cd0 [UNCONDITIONAL_CALL]
+44044: 00109940  cbz w0,0x001098f4
+44045:        -> 001098f4 [CONDITIONAL_JUMP]
+44046: 00109944  adrp x1,0x113000
+44047: 00109948  mov x0,x21
+44048: 0010994c  add x1,x1,#0x9fe
+44049:        -> 001139fe [PARAM]
+44050: 00109950  bl 0x00106cd0
+44051:        -> 00106cd0 [UNCONDITIONAL_CALL]
+44052: 00109954  cbz w0,0x001098f4
+44053:        -> 001098f4 [CONDITIONAL_JUMP]
+44054: 00109958  adrp x24,0x113000
+44055: 0010995c  mov x0,x21
+44056: 00109960  add x1,x24,#0x9d2
+44057:        -> 001139d2 [PARAM]
+44058: 00109964  bl 0x00106cd0
+44059:        -> 00106cd0 [UNCONDITIONAL_CALL]
+44060: 00109968  cbnz w0,0x00109b4c
+44061:        -> 00109b4c [CONDITIONAL_JUMP]
+44062: 0010996c  adrp x0,0x113000
+44063: 00109970  add x0,x0,#0x4f4
+44064:        -> 001134f4 [PARAM]
+44065: 00109974  bl 0x00106170
+44066:        -> 00106170 [UNCONDITIONAL_CALL]
+44067: 00109978  mov w19,w0
+44068: 0010997c  cbnz w0,0x00109b4c
+44069:        -> 00109b4c [CONDITIONAL_JUMP]
+44070: 00109980  mov w1,#0x11
+44071: 00109984  b 0x001099bc
+44072:        -> 001099bc [UNCONDITIONAL_JUMP]
+44073: 00109988  mov x0,x28
+44074: 0010998c  bl 0x00106f30
+44075:        -> 00106f30 [UNCONDITIONAL_CALL]
+44076: 00109990  sub w25,w26,#0x3
+44077: 00109994  mov w0,#0x1800000
+44078: 00109998  sub w0,w0,w27
+44079: 0010999c  cmp w0,w25
+44080: 001099a0  b.cs 0x001099c4
+44081:        -> 001099c4 [CONDITIONAL_JUMP]
+44082: 001099a4  mov w2,w25
+44083: 001099a8  adrp x1,0x113000
+44084: 001099ac  mov w0,#0xffffff81
+44085: 001099b0  add x1,x1,#0xa2c
+44086:        -> 00113a2c [PARAM]
+44087: 001099b4  bl 0x00106150
+44088:        -> 00106150 [UNCONDITIONAL_CALL]
+44089: 001099b8  mov w1,#0xf
+44090: 001099bc  movk w1,#0x1000, LSL #16
+44091: 001099c0  b 0x00109b10
+44092:        -> 00109b10 [UNCONDITIONAL_JUMP]
+44093: 001099c4  ldrb w0,[x20, #0x2a]
+44094: 001099c8  cmp w0,#0x1
+44095: 001099cc  cset w0,eq
+44096: 001099d0  madd w0,w0,w25,w25
+44097: 001099d4  bl 0x001062a0
+44098:        -> 001062a0 [UNCONDITIONAL_CALL]
+44099: 001099d8  mov w1,w0
+44100: 001099dc  mov x0,x23
+44101: 001099e0  bl 0x001067c0
+44102:        -> 001067c0 [UNCONDITIONAL_CALL]
+44103: 001099e4  cbnz w0,0x00109b44
+44104:        -> 00109b44 [CONDITIONAL_JUMP]
+44105: 001099e8  ldr x0,[x23]
+44106: 001099ec  ldr x27,[x0, #0x8]
+44107: 001099f0  ldrb w0,[x20, #0x2a]
+44108: 001099f4  cmp w0,#0x1
+44109: 001099f8  b.ne 0x00109a0c
+44110:        -> 00109a0c [CONDITIONAL_JUMP]
+44111: 001099fc  mov w2,w25
+44112: 00109a00  add x1,x27,w26, UXTW 
+44113: 00109a04  add x0,x27,#0x3
+44114: 00109a08  bl 0x00106540
+44115:        -> 00106540 [UNCONDITIONAL_CALL]
+44116: 00109a0c  mov x0,x21
+44117: 00109a10  mov w2,#0x1ed
+44118: 00109a14  mov w1,#0x241
+44119: 00109a18  bl 0x001062e0
+44120:        -> 001062e0 [UNCONDITIONAL_CALL]
+44121: 00109a1c  mov w23,w0
+44122: 00109a20  tbz w0,#0x1f,0x00109a60
+44123:        -> 00109a60 [CONDITIONAL_JUMP]
+44124: 00109a24  mov w2,w0
+44125: 00109a28  adrp x1,0x113000
+44126: 00109a2c  add x1,x1,#0xa5b
+44127:        -> 00113a5b [PARAM]
+44128: 00109a30  mov w0,#0xffffff81
+44129: 00109a34  bl 0x00106150
+44130:        -> 00106150 [UNCONDITIONAL_CALL]
+44131: 00109a38  mov x0,x21
+44132: 00109a3c  bl 0x00106220
+44133:        -> 00106220 [UNCONDITIONAL_CALL]
+44134: 00109a40  mov w3,w0
+44135: 00109a44  mov x2,x21
+44136: 00109a48  adrp x1,0x113000
+44137: 00109a4c  mov w0,#0xffffff84
+44138: 00109a50  add x1,x1,#0xa82
+44139:        -> 00113a82 [PARAM]
+44140: 00109a54  bl 0x00106a20
+44141:        -> 00106a20 [UNCONDITIONAL_CALL]
+44142: 00109a58  mov w1,#0x8
+44143: 00109a5c  b 0x001099bc
+44144:        -> 001099bc [UNCONDITIONAL_JUMP]
+44145: 00109a60  ldrb w1,[x20, #0x2a]
+44146: 00109a64  mov w2,w25
+44147: 00109a68  cmp w1,#0x1
+44148: 00109a6c  b.ne 0x00109ab0
+44149:        -> 00109ab0 [CONDITIONAL_JUMP]
+44150: 00109a70  add x1,x27,w26, UXTW 
+44151: 00109a74  bl 0x00106d40
+44152:        -> 00106d40 [UNCONDITIONAL_CALL]
+44153: 00109a78  mov w19,w0
+44154: 00109a7c  mov w0,w23
+44155: 00109a80  bl 0x00106970
+44156:        -> 00106970 [UNCONDITIONAL_CALL]
+44157: 00109a84  mov w0,w23
+44158: 00109a88  bl 0x00106ca0
+44159:        -> 00106ca0 [UNCONDITIONAL_CALL]
+44160: 00109a8c  cmp w19,w25
+44161: 00109a90  b.eq 0x00109ab8
+44162:        -> 00109ab8 [CONDITIONAL_JUMP]
+44163: 00109a94  mov w2,w25
+44164: 00109a98  adrp x1,0x113000
+44165: 00109a9c  mov w0,#0xffffff81
+44166: 00109aa0  add x1,x1,#0xa99
+44167:        -> 00113a99 [PARAM]
+44168: 00109aa4  bl 0x00106150
+44169:        -> 00106150 [UNCONDITIONAL_CALL]
+44170: 00109aa8  mov w1,#0x9
+44171: 00109aac  b 0x001099bc
+44172:        -> 001099bc [UNCONDITIONAL_JUMP]
+44173: 00109ab0  add x1,x27,#0x3
+44174: 00109ab4  b 0x00109a74
+44175:        -> 00109a74 [UNCONDITIONAL_JUMP]
+44176: 00109ab8  add x24,x24,#0x9d2
+44177: 00109abc  mov x0,x21
+44178: 00109ac0  mov x1,x24
+44179:        -> 001139d2 [PARAM]
+44180: 00109ac4  bl 0x00106cd0
+44181:        -> 00106cd0 [UNCONDITIONAL_CALL]
+44182: 00109ac8  cbnz w0,0x00109b34
+44183:        -> 00109b34 [CONDITIONAL_JUMP]
+44184: 00109acc  mov x2,x24
+44185:        -> 001139d2 [PARAM]
+44186: 00109ad0  adrp x21,0x113000
+44187: 00109ad4  mov w3,#0x16
+44188: 00109ad8  add x21,x21,#0xa82
+44189: 00109adc  mov x1,x21
+44190:        -> 00113a82 [PARAM]
+44191: 00109ae0  mov w0,#0xffffff84
+44192: 00109ae4  bl 0x00106a20
+44193:        -> 00106a20 [UNCONDITIONAL_CALL]
+44194: 00109ae8  mov x0,x24
+44195:        -> 001139d2 [PARAM]
+44196: 00109aec  mov w1,#0x1
+44197: 00109af0  bl 0x00106740
+44198:        -> 00106740 [UNCONDITIONAL_CALL]
+44199: 00109af4  cbnz x0,0x00109b30
+44200:        -> 00109b30 [CONDITIONAL_JUMP]
+44201: 00109af8  mov x1,x21
+44202:        -> 00113a82 [PARAM]
+44203: 00109afc  mov x2,x24
+44204:        -> 001139d2 [PARAM]
+44205: 00109b00  mov w3,#0x16
+44206: 00109b04  mov w0,#0xffffff84
+44207: 00109b08  bl 0x00106a20
+44208:        -> 00106a20 [UNCONDITIONAL_CALL]
+44209: 00109b0c  mov w1,#0x10000000
+44210: 00109b10  ldr x22,[x22, #0xf90]
+44211:        -> 0014af90 [READ]
+44212: 00109b14  str w1,[x20, #0x1c]
+44213: 00109b18  ldr x0,[sp, #0x138]
+44214:        -> Stack[-0x8] [READ]
+44215: 00109b1c  ldr x1,[x22]
+44216:        -> 0014c0c8 [READ]
+44217: 00109b20  subs x0,x0,x1
+44218: 00109b24  mov x1,#0x0
+44219: 00109b28  b.eq 0x00109bb8
+44220:        -> 00109bb8 [CONDITIONAL_JUMP]
+44221: 00109b2c  bl 0x00106260
+44222:        -> 00106260 [UNCONDITIONAL_CALL]
+44223: 00109b30  bl 0x001067f0
+44224:        -> 001067f0 [UNCONDITIONAL_CALL]
+44225: 00109b34  mov w1,#0x0
+44226: 00109b38  b 0x00109b10
+44227:        -> 00109b10 [UNCONDITIONAL_JUMP]
+44228: 00109b3c  mov w1,#0x4
+44229: 00109b40  b 0x001099bc
+44230:        -> 001099bc [UNCONDITIONAL_JUMP]
+44231: 00109b44  mov w1,#0x15
+44232: 00109b48  b 0x001099bc
+44233:        -> 001099bc [UNCONDITIONAL_JUMP]
+44234: 00109b4c  ldrb w0,[x20, #0x2a]
+44235: 00109b50  cmp w0,#0x1
+44236: 00109b54  b.hi 0x001098f8
+44237:        -> 001098f8 [CONDITIONAL_JUMP]
+44238: 00109b58  add x28,sp,#0x70
+44239: 00109b5c  mov w1,#0x0
+44240: 00109b60  mov x3,x28
+44241: 00109b64  mov x2,#0x0
+44242: 00109b68  adrp x0,0x113000
+44243: 00109b6c  add x0,x0,#0xa1d
+44244:        -> 00113a1d [PARAM]
+44245: 00109b70  bl 0x00106950
+44246:        -> 00106950 [UNCONDITIONAL_CALL]
+44247: 00109b74  mov w25,#0x0
+44248: 00109b78  add x1,sp,#0xb8
+44249: 00109b7c  mov w27,#0x0
+44250: 00109b80  ldr x0,[sp, #0x70]
+44251:        -> Stack[-0xd0] [READ]
+44252: 00109b84  mov w2,w25
+44253: 00109b88  cmp x0,w25, UXTW 
+44254: 00109b8c  b.ls 0x00109988
+44255:        -> 00109988 [CONDITIONAL_JUMP]
+44256: 00109b90  ldr x0,[sp, #0x78]
+44257:        -> Stack[-0xc8] [READ]
+44258: 00109b94  str x1,[sp, #0x68]
+44259:        -> Stack[-0xd8] [WRITE]
+44260: 00109b98  ldr x0,[x0, x2, LSL #0x3]
+44261: 00109b9c  bl 0x00113148
+44262:        -> 00113148 [UNCONDITIONAL_CALL]
+44263: 00109ba0  ldr x1,[sp, #0x68]
+44264:        -> Stack[-0xd8] [READ]
+44265: 00109ba4  cbnz w0,0x00109bb0
+44266:        -> 00109bb0 [CONDITIONAL_JUMP]
+44267: 00109ba8  ldr x0,[sp, #0xe8]
+44268:        -> Stack[-0x58] [READ]
+44269: 00109bac  add w27,w27,w0
+44270: 00109bb0  add w25,w25,#0x1
+44271: 00109bb4  b 0x00109b80
+44272:        -> 00109b80 [UNCONDITIONAL_JUMP]
+44273: 00109bb8  mov w0,w19
+44274: 00109bbc  ldp x19,x20,[sp, #0x10]
+44275:        -> Stack[-0x130] [READ]
+44276: 00109bc0  ldp x21,x22,[sp, #0x20]
+44277:        -> Stack[-0x120] [READ]
+44278: 00109bc4  ldp x23,x24,[sp, #0x30]
+44279:        -> Stack[-0x110] [READ]
+44280: 00109bc8  ldp x25,x26,[sp, #0x40]
+44281:        -> Stack[-0x100] [READ]
+44282: 00109bcc  ldp x27,x28,[sp, #0x50]
+44283:        -> Stack[-0xf0] [READ]
+44284: 00109bd0  ldp x29,x30,[sp], #0x140
+44285:        -> Stack[-0x140] [DATA]
+44286: 00109bd4  ret
+44287: 
+44288: --- DECOMPILED C ---
+44289: 
+44290: ulong adj_cmd_set_file(long param_1,DmmMgr *param_2)
+44291: 
+44292: {
+44293:   uint uVar1;
+44294:   undefined *puVar2;
+44295:   int iVar3;
+44296:   uint uVar4;
+44297:   int iVar5;
+44298:   ulong uVar6;
+44299:   uchar *__s1;
+44300:   size_t sVar7;
+44301:   uint uVar8;
+44302:   void *__buf;
+44303:   ulong uVar9;
+44304:   long lVar10;
+44305:   glob_t local_d0 [2];
+44306:   long local_8;
+44307:   
+44308:   local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+44309:   if (*(char *)(param_1 + 0x28) == '\0') {
+44310:     uVar8 = *(uint *)(param_1 + 0x20);
+44311:     uVar6 = sys_mount("/dev/nflasha6",&DAT_00113485);
+44312:     uVar9 = uVar6 & 0xffffffff;
+44313:     if ((int)uVar6 == 0) {
+44314:       __s1 = (uchar *)get_jiritsu_area_filename(*(undefined1 *)(param_1 + 0x29));
+44315:       if (((*__s1 == '\0') || (iVar3 = strcmp((char *)__s1,"/tmp/jiritsu/jit.log"), iVar3 == 0)) ||
+44316:          (iVar3 = strcmp((char *)__s1,"/tmp/jiritsu/history.txt"), iVar3 == 0)) goto LAB_001098f4;
+44317:       iVar3 = strcmp((char *)__s1,"/tmp/jiritsu/libJit.so");
+44318:       if (iVar3 == 0) {
+44319:         uVar6 = sys_file_chk_exist("/tmp/jbusy");
+44320:         uVar9 = uVar6 & 0xffffffff;
+44321:         if ((int)uVar6 == 0) {
+44322:           uVar8 = 0x11;
+44323:           goto LAB_001099bc;
+44324:         }
+44325:       }
+44326:       if (*(byte *)(param_1 + 0x2a) < 2) {
+44327:         glob("/tmp/jiritsu/*",0,(__errfunc *)0x0,local_d0);
+44328:         iVar3 = 0;
+44329:         for (uVar6 = 0; uVar6 < local_d0[0].gl_pathc; uVar6 = (ulong)((int)uVar6 + 1)) {
+44330:           iVar5 = FUN_00113148(local_d0[0].gl_pathv[uVar6]);
+44331:           if (iVar5 == 0) {
+44332:             iVar3 = iVar3 + (int)local_d0[1].gl_opendir;
+44333:           }
+44334:         }
+44335:         globfree(local_d0);
+44336:         uVar1 = uVar8 - 3;
+44337:         if (0x1800000U - iVar3 < uVar1) {
+44338:           jiritsu_cpp_logrec(0x81,"adj_cmd_set_file: file size over err size = %u",uVar1);
+44339:           uVar8 = 0xf;
+44340:         }
+44341:         else {
+44342:           uVar4 = DmmMgr::CheckUnitType
+44343:                             ((ulong)(uVar1 + (*(char *)(param_1 + 0x2a) == '\x01') * uVar1));
+44344:           iVar3 = DmmMgr::dmm_alloc(param_2,uVar4);
+44345:           if (iVar3 == 0) {
+44346:             lVar10 = *(long *)(*(long *)param_2 + 8);
+44347:             if (*(char *)(param_1 + 0x2a) == '\x01') {
+44348:               libCommuTalk(lVar10 + 3,lVar10 + (ulong)uVar8,uVar1);
+44349:             }
+44350:             uVar4 = open((char *)__s1,0x241,0x1ed);
+44351:             if ((int)uVar4 < 0) {
+44352:               jiritsu_cpp_logrec(0x81,"adj_cmd_set_file: open err fd_mem = %d",uVar4);
+44353:               sVar7 = strlen((char *)__s1);
+44354:               jiritsu_cppdump_logrec(0x84,"adj_cmd_set_file: file",__s1,(uint)sVar7);
+44355:               uVar8 = 8;
+44356:             }
+44357:             else {
+44358:               if (*(char *)(param_1 + 0x2a) == '\x01') {
+44359:                 __buf = (void *)(lVar10 + (ulong)uVar8);
+44360:               }
+44361:               else {
+44362:                 __buf = (void *)(lVar10 + 3);
+44363:               }
+44364:               uVar6 = write(uVar4,__buf,(ulong)uVar1);
+44365:               uVar9 = uVar6 & 0xffffffff;
+44366:               fsync(uVar4);
+44367:               close(uVar4);
+44368:               if ((uint)uVar6 == uVar1) {
+44369:                 iVar3 = strcmp((char *)__s1,"/tmp/jiritsu/libJit.so");
+44370:                 if (iVar3 == 0) {
+44371:                   jiritsu_cppdump_logrec
+44372:                             (0x84,"adj_cmd_set_file: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16);
+44373:                   lVar10 = dlopen("/tmp/jiritsu/libJit.so",1);
+44374:                   if (lVar10 == 0) {
+44375:                     jiritsu_cppdump_logrec
+44376:                               (0x84,"adj_cmd_set_file: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16)
+44377:                     ;
+44378:                     uVar8 = 0x10000000;
+44379:                     goto LAB_00109b10;
+44380:                   }
+44381:                   dlclose();
+44382:                 }
+44383:                 uVar8 = 0;
+44384:                 goto LAB_00109b10;
+44385:               }
+44386:               jiritsu_cpp_logrec(0x81,"adj_cmd_set_file: write err fd_mem = %u",uVar1);
+44387:               uVar8 = 9;
+44388:             }
+44389:           }
+44390:           else {
+44391:             uVar8 = 0x15;
+44392:           }
+44393:         }
+44394:         goto LAB_001099bc;
+44395:       }
+44396:       goto LAB_001098f8;
+44397:     }
+44398:     uVar8 = 4;
+44399:   }
+44400:   else {
+44401: LAB_001098f4:
+44402:     uVar9 = 0;
+44403: LAB_001098f8:
+44404:     uVar8 = 0x201;
+44405:   }
+44406: LAB_001099bc:
+44407:   uVar8 = uVar8 | 0x10000000;
+44408: LAB_00109b10:
+44409:   puVar2 = PTR___stack_chk_guard_0014af90;
+44410:   *(uint *)(param_1 + 0x1c) = uVar8;
+44411:   if (local_8 - *(long *)puVar2 != 0) {
+44412:                     /* WARNING: Subroutine does not return */
+44413:     __stack_chk_fail(local_8 - *(long *)puVar2,0);
+44414:   }
+44415:   return uVar9;
+44416: }
+44417: 
+44418: 
+44419: 
+44420: 
+44421: ================================================================================
+========== 0010a744 ==========
+46015: FUNCTION 333 / 565
+46016: ================================================================================
+46017: NAME: adj_cmd_set_file2
+46018: ENTRY: 0010a744
+46019: BODY: [[0010a744, 0010aba7] [0010abbc, 0010abdf]]
+46020: SIGNATURE: undefined adj_cmd_set_file2(void)
+46021: RETURN TYPE: undefined
+46022: THUNK: false
+46023: CALLING CONVENTION: unknown
+46024: 
+46025: --- INCOMING REFERENCES ---
+46026: Entry Point -> 0010a744 [EXTERNAL]
+46027: 0014b2c0 -> 0010a744 [DATA]
+46028: 0010659c -> 0010a744 [COMPUTED_CALL]
+46029: 0013797c -> 0010a744 [INDIRECTION]
+46030: 00138764 -> 0010a744 [DATA]
+46031: 00139a6b -> 0010a744 [DATA]
+46032: 
+46033: --- DISASSEMBLY ---
+46034: 0010a744  sub sp,sp,#0xac0
+46035: 0010a748  stp x29,x30,[sp]
+46036:        -> Stack[-0xac0] [WRITE]
+46037: 0010a74c  mov x29,sp
+46038: 0010a750  stp x19,x20,[sp, #0x10]
+46039:        -> Stack[-0xab0] [WRITE]
+46040: 0010a754  adrp x19,0x14a000
+46041: 0010a758  mov x20,x0
+46042: 0010a75c  ldr x0,[x19, #0xf90]
+46043:        -> 0014af90 [READ]
+46044: 0010a760  stp x21,x22,[sp, #0x20]
+46045:        -> Stack[-0xaa0] [WRITE]
+46046: 0010a764  add x22,sp,#0x78
+46047: 0010a768  stp x23,x24,[sp, #0x30]
+46048:        -> Stack[-0xa90] [WRITE]
+46049: 0010a76c  add x23,sp,#0x8b0
+46050: 0010a770  stp x25,x26,[sp, #0x40]
+46051:        -> Stack[-0xa80] [WRITE]
+46052: 0010a774  mov x26,x1
+46053: 0010a778  stp x27,x28,[sp, #0x50]
+46054:        -> Stack[-0xa70] [WRITE]
+46055: 0010a77c  ldr x1,[x0]
+46056:        -> 0014c0c8 [READ]
+46057: 0010a780  str x1,[sp, #0xab8]
+46058:        -> Stack[-0x8] [WRITE]
+46059: 0010a784  mov x1,#0x0
+46060: 0010a788  mov x0,x22
+46061: 0010a78c  bl 0x00106ab0
+46062:        -> 00106ab0 [UNCONDITIONAL_CALL]
+46063: 0010a790  mov x0,x23
+46064: 0010a794  mov x2,#0x202
+46065: 0010a798  mov w1,#0x0
+46066: 0010a79c  bl 0x00106460
+46067:        -> 00106460 [UNCONDITIONAL_CALL]
+46068: 0010a7a0  ldrb w0,[x20, #0x28]
+46069: 0010a7a4  ldr w27,[x20, #0x20]
+46070: 0010a7a8  str x19,[sp, #0x68]
+46071:        -> Stack[-0xa58] [WRITE]
+46072: 0010a7ac  cmp w0,#0x1
+46073: 0010a7b0  sub w21,w27,#0x3
+46074: 0010a7b4  b.eq 0x0010a860
+46075:        -> 0010a860 [CONDITIONAL_JUMP]
+46076: 0010a7b8  cmp w0,#0xff
+46077: 0010a7bc  b.eq 0x0010a874
+46078:        -> 0010a874 [CONDITIONAL_JUMP]
+46079: 0010a7c0  cbnz w0,0x0010a7d0
+46080:        -> 0010a7d0 [CONDITIONAL_JUMP]
+46081: 0010a7c4  ldrb w0,[x20, #0x29]
+46082: 0010a7c8  cmp w0,#0x2
+46083: 0010a7cc  b.ne 0x0010a81c
+46084:        -> 0010a81c [CONDITIONAL_JUMP]
+46085: 0010a7d0  mov w19,#0x0
+46086: 0010a7d4  mov w21,#0x201
+46087: 0010a7d8  movk w21,#0x1000, LSL #16
+46088: 0010a7dc  adrp x23,0x14b000
+46089: 0010a7e0  ldr x0,[x23, #0x848]
+46090:        -> 0014b848 [READ]
+46091: 0010a7e4  cbz x0,0x0010a7f0
+46092:        -> 0010a7f0 [CONDITIONAL_JUMP]
+46093: 0010a7e8  bl 0x00106440
+46094:        -> 00106440 [UNCONDITIONAL_CALL]
+46095: 0010a7ec  str xzr,[x23, #0x848]
+46096:        -> 0014b848 [WRITE]
+46097: 0010a7f0  str w21,[x20, #0x1c]
+46098: 0010a7f4  mov x0,x22
+46099: 0010a7f8  bl 0x00106eb0
+46100:        -> 00106eb0 [UNCONDITIONAL_CALL]
+46101: 0010a7fc  ldr x0,[sp, #0x68]
+46102:        -> Stack[-0xa58] [READ]
+46103: 0010a800  ldr x0,[x0, #0xf90]
+46104:        -> 0014af90 [READ]
+46105:        -> 0014c0c8 [PARAM]
+46106: 0010a804  ldr x1,[sp, #0xab8]
+46107:        -> Stack[-0x8] [READ]
+46108: 0010a808  ldr x2,[x0]
+46109:        -> 0014c0c8 [READ]
+46110: 0010a80c  subs x1,x1,x2
+46111: 0010a810  mov x2,#0x0
+46112: 0010a814  b.eq 0x0010abbc
+46113:        -> 0010abbc [CONDITIONAL_JUMP]
+46114: 0010a818  bl 0x00106260
+46115:        -> 00106260 [UNCONDITIONAL_CALL]
+46116: 0010a81c  adrp x24,0x113000
+46117: 0010a820  adrp x0,0x113000
+46118: 0010a824  add x1,x24,#0x485
+46119:        -> 00113485 [PARAM]
+46120: 0010a828  add x0,x0,#0x4af
+46121:        -> 001134af [PARAM]
+46122: 0010a82c  bl 0x00106130
+46123:        -> 00106130 [UNCONDITIONAL_CALL]
+46124: 0010a830  mov w19,w0
+46125: 0010a834  cbnz w0,0x0010ab64
+46126:        -> 0010ab64 [CONDITIONAL_JUMP]
+46127: 0010a838  add x24,x24,#0x485
+46128: 0010a83c  ldrb w0,[x20, #0x2a]
+46129: 0010a840  cmp w0,#0x1
+46130: 0010a844  b.hi 0x0010a7d0
+46131:        -> 0010a7d0 [CONDITIONAL_JUMP]
+46132: 0010a848  ldrb w0,[x20, #0x29]
+46133: 0010a84c  mov x2,x23
+46134: 0010a850  mov x1,x24
+46135:        -> 00113485 [PARAM]
+46136:        -> 00113754 [PARAM]
+46137: 0010a854  mov w3,#0x202
+46138: 0010a858  bl 0x00106e30
+46139:        -> 00106e30 [UNCONDITIONAL_CALL]
+46140: 0010a85c  b 0x0010a954
+46141:        -> 0010a954 [UNCONDITIONAL_JUMP]
+46142: 0010a860  mov w0,#0xffffffff
+46143: 0010a864  adrp x24,0x113000
+46144: 0010a868  add x24,x24,#0x754
+46145: 0010a86c  strb w0,[x20, #0x29]
+46146: 0010a870  b 0x0010a83c
+46147:        -> 0010a83c [UNCONDITIONAL_JUMP]
+46148: 0010a874  mov w25,w21
+46149: 0010a878  mov x0,x25
+46150: 0010a87c  bl 0x001062a0
+46151:        -> 001062a0 [UNCONDITIONAL_CALL]
+46152: 0010a880  mov w1,w0
+46153: 0010a884  mov x0,x26
+46154: 0010a888  bl 0x001067c0
+46155:        -> 001067c0 [UNCONDITIONAL_CALL]
+46156: 0010a88c  mov w19,w0
+46157: 0010a890  cbnz w0,0x0010ab6c
+46158:        -> 0010ab6c [CONDITIONAL_JUMP]
+46159: 0010a894  ldrb w27,[x20, #0x2a]
+46160: 0010a898  cmp w21,#0x500, LSL #12
+46161: 0010a89c  ccmp w27,#0x11,#0x2,ls
+46162: 0010a8a0  b.hi 0x0010a7d0
+46163:        -> 0010a7d0 [CONDITIONAL_JUMP]
+46164: 0010a8a4  adrp x24,0x14b000
+46165: 0010a8a8  ldr x0,[x24, #0xc58]
+46166:        -> 0014bc58 [READ]
+46167: 0010a8ac  ldr x0,[x0]
+46168: 0010a8b0  cbz x0,0x0010ab78
+46169:        -> 0010ab78 [CONDITIONAL_JUMP]
+46170: 0010a8b4  ldr x1,[x26]
+46171: 0010a8b8  ldrb w23,[x20, #0x29]
+46172: 0010a8bc  ldr x28,[x1, #0x8]
+46173: 0010a8c0  ldrb w1,[x20, #0x29]
+46174: 0010a8c4  add x1,x0,x1, LSL #0x3
+46175: 0010a8c8  ldr x0,[x1, #0x28]
+46176: 0010a8cc  cbz x0,0x0010a8f0
+46177:        -> 0010a8f0 [CONDITIONAL_JUMP]
+46178: 0010a8d0  ldr x1,[x1, #0x1028]
+46179: 0010a8d4  cmp x25,x1
+46180: 0010a8d8  b.ls 0x0010a918
+46181:        -> 0010a918 [CONDITIONAL_JUMP]
+46182: 0010a8dc  bl 0x00106ba0
+46183:        -> 00106ba0 [UNCONDITIONAL_CALL]
+46184: 0010a8e0  ldr x0,[x24, #0xc58]
+46185:        -> 0014bc58 [READ]
+46186: 0010a8e4  ldr x0,[x0]
+46187: 0010a8e8  add x0,x0,x23, LSL #0x3
+46188: 0010a8ec  str xzr,[x0, #0x28]
+46189: 0010a8f0  ldr x0,[x24, #0xc58]
+46190:        -> 0014bc58 [READ]
+46191: 0010a8f4  ldr x26,[x0]
+46192: 0010a8f8  mov x0,x25
+46193: 0010a8fc  bl 0x00106020
+46194:        -> 00106020 [UNCONDITIONAL_CALL]
+46195: 0010a900  add x26,x26,x23, LSL #0x3
+46196: 0010a904  str x0,[x26, #0x28]
+46197: 0010a908  ldr x0,[x24, #0xc58]
+46198:        -> 0014bc58 [READ]
+46199: 0010a90c  ldr x0,[x0]
+46200: 0010a910  add x0,x0,x23, LSL #0x3
+46201: 0010a914  str x25,[x0, #0x1028]
+46202: 0010a918  ldr x24,[x24, #0xc58]
+46203:        -> 0014bc58 [READ]
+46204: 0010a91c  mov x2,x25
+46205: 0010a920  add x1,x28,#0x3
+46206: 0010a924  ldr x0,[x24]
+46207: 0010a928  add x0,x0,x23, LSL #0x3
+46208: 0010a92c  ldr x0,[x0, #0x28]
+46209: 0010a930  bl 0x00106080
+46210:        -> 00106080 [UNCONDITIONAL_CALL]
+46211: 0010a934  ldr x0,[x24]
+46212: 0010a938  add x0,x0,x23, LSL #0x2
+46213: 0010a93c  str w21,[x0, #0xc28]
+46214: 0010a940  ldr x0,[x24]
+46215: 0010a944  add x23,x0,x23, LSL #0x2
+46216: 0010a948  str w27,[x23, #0x828]
+46217: 0010a94c  mov w21,#0x0
+46218: 0010a950  b 0x0010a7dc
+46219:        -> 0010a7dc [UNCONDITIONAL_JUMP]
+46220: 0010a954  ldrb w0,[sp, #0x8b0]
+46221:        -> Stack[-0x210] [READ]
+46222: 0010a958  cbz w0,0x0010a7d0
+46223:        -> 0010a7d0 [CONDITIONAL_JUMP]
+46224: 0010a95c  adrp x1,0x113000
+46225: 0010a960  mov x0,x23
+46226: 0010a964  add x1,x1,#0x9e9
+46227:        -> 001139e9 [PARAM]
+46228: 0010a968  bl 0x00106cd0
+46229:        -> 00106cd0 [UNCONDITIONAL_CALL]
+46230: 0010a96c  cbz w0,0x0010a7d0
+46231:        -> 0010a7d0 [CONDITIONAL_JUMP]
+46232: 0010a970  adrp x1,0x113000
+46233: 0010a974  mov x0,x23
+46234: 0010a978  add x1,x1,#0x9fe
+46235:        -> 001139fe [PARAM]
+46236: 0010a97c  bl 0x00106cd0
+46237:        -> 00106cd0 [UNCONDITIONAL_CALL]
+46238: 0010a980  cbz w0,0x0010a7d0
+46239:        -> 0010a7d0 [CONDITIONAL_JUMP]
+46240: 0010a984  adrp x25,0x113000
+46241: 0010a988  mov x0,x23
+46242: 0010a98c  add x1,x25,#0x9d2
+46243:        -> 001139d2 [PARAM]
+46244: 0010a990  bl 0x00106cd0
+46245:        -> 00106cd0 [UNCONDITIONAL_CALL]
+46246: 0010a994  cbnz w0,0x0010a9b4
+46247:        -> 0010a9b4 [CONDITIONAL_JUMP]
+46248: 0010a998  adrp x0,0x113000
+46249: 0010a99c  add x0,x0,#0x4f4
+46250:        -> 001134f4 [PARAM]
+46251: 0010a9a0  bl 0x00106170
+46252:        -> 00106170 [UNCONDITIONAL_CALL]
+46253: 0010a9a4  mov w19,w0
+46254: 0010a9a8  cbnz w0,0x0010a9b8
+46255:        -> 0010a9b8 [CONDITIONAL_JUMP]
+46256: 0010a9ac  mov w21,#0x11
+46257: 0010a9b0  b 0x0010a7d8
+46258:        -> 0010a7d8 [UNCONDITIONAL_JUMP]
+46259: 0010a9b4  mov w19,#0x0
+46260: 0010a9b8  ldrb w0,[x20, #0x28]
+46261: 0010a9bc  cbnz w0,0x0010a9f4
+46262:        -> 0010a9f4 [CONDITIONAL_JUMP]
+46263: 0010a9c0  mov x0,x24
+46264:        -> 00113485 [PARAM]
+46265: 0010a9c4  mov w1,#0x1
+46266: 0010a9c8  bl 0x00107040
+46267:        -> 00107040 [UNCONDITIONAL_CALL]
+46268: 0010a9cc  mov w1,#0x1800000
+46269: 0010a9d0  sub w1,w1,w0
+46270: 0010a9d4  cmp w1,w21
+46271: 0010a9d8  b.cs 0x0010a9f4
+46272:        -> 0010a9f4 [CONDITIONAL_JUMP]
+46273: 0010a9dc  adrp x1,0x113000
+46274: 0010a9e0  mov w2,w21
+46275: 0010a9e4  add x1,x1,#0xbbf
+46276:        -> 00113bbf [PARAM]
+46277: 0010a9e8  mov w0,#0xffffff81
+46278: 0010a9ec  bl 0x00106150
+46279:        -> 00106150 [UNCONDITIONAL_CALL]
+46280: 0010a9f0  b 0x0010ab80
+46281:        -> 0010ab80 [UNCONDITIONAL_JUMP]
+46282: 0010a9f4  mov x0,x23
+46283: 0010a9f8  bl 0x00106ae0
+46284:        -> 00106ae0 [UNCONDITIONAL_CALL]
+46285: 0010a9fc  cbz w0,0x0010aa14
+46286:        -> 0010aa14 [CONDITIONAL_JUMP]
+46287: 0010aa00  adrp x1,0x113000
+46288: 0010aa04  mov w0,#0xffffff81
+46289: 0010aa08  add x1,x1,#0xbef
+46290:        -> 00113bef [PARAM]
+46291: 0010aa0c  bl 0x00106750
+46292:        -> 00106750 [UNCONDITIONAL_CALL]
+46293: 0010aa10  b 0x0010ab88
+46294:        -> 0010ab88 [UNCONDITIONAL_JUMP]
+46295: 0010aa14  ldrb w0,[x20, #0x2a]
+46296: 0010aa18  cmp w0,#0x1
+46297: 0010aa1c  cset w0,eq
+46298: 0010aa20  madd w0,w0,w21,w21
+46299: 0010aa24  bl 0x001062a0
+46300:        -> 001062a0 [UNCONDITIONAL_CALL]
+46301: 0010aa28  mov w1,w0
+46302: 0010aa2c  mov x0,x26
+46303: 0010aa30  bl 0x001067c0
+46304:        -> 001067c0 [UNCONDITIONAL_CALL]
+46305: 0010aa34  cbnz w0,0x0010ab70
+46306:        -> 0010ab70 [CONDITIONAL_JUMP]
+46307: 0010aa38  ldr x0,[x26]
+46308: 0010aa3c  ldr x24,[x0, #0x8]
+46309: 0010aa40  ldrb w0,[x20, #0x2a]
+46310: 0010aa44  cmp w0,#0x1
+46311: 0010aa48  b.ne 0x0010aa5c
+46312:        -> 0010aa5c [CONDITIONAL_JUMP]
+46313: 0010aa4c  mov w2,w21
+46314: 0010aa50  add x1,x24,w27, UXTW 
+46315: 0010aa54  add x0,x24,#0x3
+46316: 0010aa58  bl 0x00106540
+46317:        -> 00106540 [UNCONDITIONAL_CALL]
+46318: 0010aa5c  mov x1,x23
+46319: 0010aa60  mov x0,x22
+46320: 0010aa64  mov w2,#0x241
+46321: 0010aa68  bl 0x001069d0
+46322:        -> 001069d0 [UNCONDITIONAL_CALL]
+46323: 0010aa6c  mov w19,w0
+46324: 0010aa70  tbz w0,#0x1f,0x0010aaac
+46325:        -> 0010aaac [CONDITIONAL_JUMP]
+46326: 0010aa74  mov w2,w0
+46327: 0010aa78  adrp x1,0x113000
+46328: 0010aa7c  mov w0,#0xffffff81
+46329: 0010aa80  add x1,x1,#0xc1a
+46330:        -> 00113c1a [PARAM]
+46331: 0010aa84  bl 0x00106150
+46332:        -> 00106150 [UNCONDITIONAL_CALL]
+46333: 0010aa88  mov x0,x23
+46334: 0010aa8c  bl 0x00106220
+46335:        -> 00106220 [UNCONDITIONAL_CALL]
+46336: 0010aa90  adrp x1,0x113000
+46337: 0010aa94  mov w3,w0
+46338: 0010aa98  mov x2,x23
+46339: 0010aa9c  add x1,x1,#0xc3f
+46340:        -> 00113c3f [PARAM]
+46341: 0010aaa0  mov w0,#0xffffff84
+46342: 0010aaa4  bl 0x00106a20
+46343:        -> 00106a20 [UNCONDITIONAL_CALL]
+46344: 0010aaa8  b 0x0010ab90
+46345:        -> 0010ab90 [UNCONDITIONAL_JUMP]
+46346: 0010aaac  ldrb w0,[x20, #0x2a]
+46347: 0010aab0  mov w2,w21
+46348: 0010aab4  cmp w0,#0x1
+46349: 0010aab8  b.ne 0x0010aacc
+46350:        -> 0010aacc [CONDITIONAL_JUMP]
+46351: 0010aabc  add x1,x24,w27, UXTW 
+46352: 0010aac0  mov x0,x22
+46353: 0010aac4  bl 0x00106ef0
+46354:        -> 00106ef0 [UNCONDITIONAL_CALL]
+46355: 0010aac8  b 0x0010aad4
+46356:        -> 0010aad4 [UNCONDITIONAL_JUMP]
+46357: 0010aacc  add x1,x24,#0x3
+46358: 0010aad0  b 0x0010aac0
+46359:        -> 0010aac0 [UNCONDITIONAL_JUMP]
+46360: 0010aad4  mov w19,w0
+46361: 0010aad8  mov x0,x22
+46362: 0010aadc  bl 0x001066d0
+46363:        -> 001066d0 [UNCONDITIONAL_CALL]
+46364: 0010aae0  mov x0,x22
+46365: 0010aae4  bl 0x00106eb0
+46366:        -> 00106eb0 [UNCONDITIONAL_CALL]
+46367: 0010aae8  cmp w19,w21
+46368: 0010aaec  b.eq 0x0010ab08
+46369:        -> 0010ab08 [CONDITIONAL_JUMP]
+46370: 0010aaf0  adrp x1,0x113000
+46371: 0010aaf4  mov w2,w19
+46372: 0010aaf8  add x1,x1,#0xc57
+46373:        -> 00113c57 [PARAM]
+46374: 0010aafc  mov w0,#0xffffff81
+46375: 0010ab00  bl 0x00106150
+46376:        -> 00106150 [UNCONDITIONAL_CALL]
+46377: 0010ab04  b 0x0010ab98
+46378:        -> 0010ab98 [UNCONDITIONAL_JUMP]
+46379: 0010ab08  add x24,x25,#0x9d2
+46380: 0010ab0c  mov x0,x23
+46381: 0010ab10  mov x1,x24
+46382:        -> 001139d2 [PARAM]
+46383: 0010ab14  bl 0x00106cd0
+46384:        -> 00106cd0 [UNCONDITIONAL_CALL]
+46385: 0010ab18  cbnz w0,0x0010a94c
+46386:        -> 0010a94c [CONDITIONAL_JUMP]
+46387: 0010ab1c  adrp x21,0x113000
+46388: 0010ab20  mov x2,x24
+46389:        -> 001139d2 [PARAM]
+46390: 0010ab24  add x1,x21,#0xc3f
+46391:        -> 00113c3f [PARAM]
+46392: 0010ab28  mov w3,#0x16
+46393: 0010ab2c  mov w0,#0xffffff84
+46394: 0010ab30  bl 0x00106a20
+46395:        -> 00106a20 [UNCONDITIONAL_CALL]
+46396: 0010ab34  mov x0,x24
+46397:        -> 001139d2 [PARAM]
+46398: 0010ab38  mov w1,#0x1
+46399: 0010ab3c  bl 0x00106740
+46400:        -> 00106740 [UNCONDITIONAL_CALL]
+46401: 0010ab40  cbnz x0,0x0010ab5c
+46402:        -> 0010ab5c [CONDITIONAL_JUMP]
+46403: 0010ab44  mov x2,x24
+46404:        -> 001139d2 [PARAM]
+46405: 0010ab48  add x1,x21,#0xc3f
+46406:        -> 00113c3f [PARAM]
+46407: 0010ab4c  mov w3,#0x16
+46408: 0010ab50  mov w0,#0xffffff84
+46409: 0010ab54  bl 0x00106a20
+46410:        -> 00106a20 [UNCONDITIONAL_CALL]
+46411: 0010ab58  b 0x0010aba0
+46412:        -> 0010aba0 [UNCONDITIONAL_JUMP]
+46413: 0010ab5c  bl 0x001067f0
+46414:        -> 001067f0 [UNCONDITIONAL_CALL]
+46415: 0010ab60  b 0x0010a94c
+46416:        -> 0010a94c [UNCONDITIONAL_JUMP]
+46417: 0010ab64  mov w21,#0x4
+46418: 0010ab68  b 0x0010a7d8
+46419:        -> 0010a7d8 [UNCONDITIONAL_JUMP]
+46420: 0010ab6c  mov w19,#0x0
+46421: 0010ab70  mov w21,#0x15
+46422: 0010ab74  b 0x0010a7d8
+46423:        -> 0010a7d8 [UNCONDITIONAL_JUMP]
+46424: 0010ab78  mov w21,#0x106
+46425: 0010ab7c  b 0x0010a7d8
+46426:        -> 0010a7d8 [UNCONDITIONAL_JUMP]
+46427: 0010ab80  mov w21,#0xf
+46428: 0010ab84  b 0x0010a7d8
+46429:        -> 0010a7d8 [UNCONDITIONAL_JUMP]
+46430: 0010ab88  mov w21,#0x1c
+46431: 0010ab8c  b 0x0010a7d8
+46432:        -> 0010a7d8 [UNCONDITIONAL_JUMP]
+46433: 0010ab90  mov w21,#0x8
+46434: 0010ab94  b 0x0010a7d8
+46435:        -> 0010a7d8 [UNCONDITIONAL_JUMP]
+46436: 0010ab98  mov w21,#0x9
+46437: 0010ab9c  b 0x0010a7d8
+46438:        -> 0010a7d8 [UNCONDITIONAL_JUMP]
+46439: 0010aba0  mov w21,#0x10000000
+46440: 0010aba4  b 0x0010a7dc
+46441:        -> 0010a7dc [UNCONDITIONAL_JUMP]
+46442: 0010abbc  mov w0,w19
+46443: 0010abc0  ldp x29,x30,[sp]
+46444:        -> Stack[-0xac0] [DATA]
+46445: 0010abc4  ldp x19,x20,[sp, #0x10]
+46446:        -> Stack[-0xab0] [READ]
+46447: 0010abc8  ldp x21,x22,[sp, #0x20]
+46448:        -> Stack[-0xaa0] [READ]
+46449: 0010abcc  ldp x23,x24,[sp, #0x30]
+46450:        -> Stack[-0xa90] [READ]
+46451: 0010abd0  ldp x25,x26,[sp, #0x40]
+46452:        -> Stack[-0xa80] [READ]
+46453: 0010abd4  ldp x27,x28,[sp, #0x50]
+46454:        -> Stack[-0xa70] [READ]
+46455: 0010abd8  add sp,sp,#0xac0
+46456: 0010abdc  ret
+46457: 
+46458: --- DECOMPILED C ---
+46459: 
+46460: uint adj_cmd_set_file2(long param_1,DmmMgr *param_2)
+46461: 
+46462: {
+46463:   char cVar1;
+46464:   byte bVar2;
+46465:   uint uVar3;
+46466:   long *plVar4;
+46467:   uint uVar5;
+46468:   uint uVar6;
+46469:   int iVar7;
+46470:   uint uVar8;
+46471:   void *pvVar9;
+46472:   size_t sVar10;
+46473:   ulong uVar11;
+46474:   undefined *puVar12;
+46475:   long lVar13;
+46476:   ulong __n;
+46477:   long lVar14;
+46478:   CFileAccess aCStack_a48 [2104];
+46479:   uchar local_210 [520];
+46480:   long local_8;
+46481:   
+46482:   local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+46483:   libJiritsu::CFileAccess::CFileAccess(aCStack_a48);
+46484:   memset(local_210,0,0x202);
+46485:   cVar1 = *(char *)(param_1 + 0x28);
+46486:   uVar6 = *(uint *)(param_1 + 0x20);
+46487:   uVar3 = uVar6 - 3;
+46488:   if (cVar1 == '\x01') {
+46489:     puVar12 = &DAT_00113754;
+46490:     *(undefined1 *)(param_1 + 0x29) = 0xff;
+46491: LAB_0010a83c:
+46492:     if ((((*(byte *)(param_1 + 0x2a) < 2) &&
+46493:          (get_access_filename(*(undefined1 *)(param_1 + 0x29),puVar12,local_210,0x202),
+46494:          local_210[0] != '\0')) &&
+46495:         (iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/jit.log"), iVar7 != 0)) &&
+46496:        (iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/history.txt"), iVar7 != 0)) {
+46497:       iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/libJit.so");
+46498:       if (iVar7 == 0) {
+46499:         uVar5 = sys_file_chk_exist("/tmp/jbusy");
+46500:         if (uVar5 == 0) {
+46501:           uVar6 = 0x11;
+46502:           goto LAB_0010a7d8;
+46503:         }
+46504:       }
+46505:       else {
+46506:         uVar5 = 0;
+46507:       }
+46508:       if ((*(char *)(param_1 + 0x28) == '\0') &&
+46509:          (iVar7 = sys_get_dir_size(puVar12,1), 0x1800000U - iVar7 < uVar3)) {
+46510:         jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: file size over err size = %u",uVar3);
+46511:         uVar6 = 0xf;
+46512:       }
+46513:       else {
+46514:         iVar7 = sys_dir_create2(local_210);
+46515:         if (iVar7 == 0) {
+46516:           uVar8 = DmmMgr::CheckUnitType
+46517:                             ((ulong)(uVar3 + (*(char *)(param_1 + 0x2a) == '\x01') * uVar3));
+46518:           iVar7 = DmmMgr::dmm_alloc(param_2,uVar8);
+46519:           if (iVar7 != 0) goto LAB_0010ab70;
+46520:           lVar13 = *(long *)(*(long *)param_2 + 8);
+46521:           if (*(char *)(param_1 + 0x2a) == '\x01') {
+46522:             libCommuTalk(lVar13 + 3,lVar13 + (ulong)uVar6,uVar3);
+46523:           }
+46524:           uVar5 = libJiritsu::CFileAccess::open(aCStack_a48,(char *)local_210,0x241);
+46525:           if ((int)uVar5 < 0) {
+46526:             jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: open err ret = %d",uVar5);
+46527:             sVar10 = strlen((char *)local_210);
+46528:             jiritsu_cppdump_logrec(0x84,"adj_cmd_set_file2: file",local_210,(uint)sVar10);
+46529:             uVar6 = 8;
+46530:           }
+46531:           else {
+46532:             if (*(char *)(param_1 + 0x2a) == '\x01') {
+46533:               pvVar9 = (void *)(lVar13 + (ulong)uVar6);
+46534:             }
+46535:             else {
+46536:               pvVar9 = (void *)(lVar13 + 3);
+46537:             }
+46538:             uVar5 = libJiritsu::CFileAccess::write(aCStack_a48,pvVar9,(ulong)uVar3);
+46539:             libJiritsu::CFileAccess::fsync(aCStack_a48);
+46540:             libJiritsu::CFileAccess::close(aCStack_a48);
+46541:             if (uVar5 == uVar3) {
+46542:               iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/libJit.so");
+46543:               if (iVar7 == 0) {
+46544:                 jiritsu_cppdump_logrec
+46545:                           (0x84,"adj_cmd_set_file2: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16);
+46546:                 lVar13 = dlopen("/tmp/jiritsu/libJit.so",1);
+46547:                 if (lVar13 == 0) {
+46548:                   jiritsu_cppdump_logrec
+46549:                             (0x84,"adj_cmd_set_file2: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16);
+46550:                   uVar6 = 0x10000000;
+46551:                   goto LAB_0010a7dc;
+46552:                 }
+46553:                 dlclose();
+46554:               }
+46555:               goto LAB_0010a94c;
+46556:             }
+46557:             jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: write err fd_mem = %d",uVar5);
+46558:             uVar6 = 9;
+46559:           }
+46560:         }
+46561:         else {
+46562:           jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: directory create error.");
+46563:           uVar6 = 0x1c;
+46564:         }
+46565:       }
+46566:     }
+46567:     else {
+46568: LAB_0010a7d0:
+46569:       uVar5 = 0;
+46570:       uVar6 = 0x201;
+46571:     }
+46572:   }
+46573:   else if (cVar1 == -1) {
+46574:     __n = (ulong)uVar3;
+46575:     uVar6 = DmmMgr::CheckUnitType(__n);
+46576:     iVar7 = DmmMgr::dmm_alloc(param_2,uVar6);
+46577:     if (iVar7 == 0) {
+46578:       bVar2 = *(byte *)(param_1 + 0x2a);
+46579:       if (0x500000 < uVar3 || 0x11 < bVar2) goto LAB_0010a7d0;
+46580:       if (*DAT_0014bc58 == 0) {
+46581:         uVar6 = 0x106;
+46582:         uVar5 = 0;
+46583:         goto LAB_0010a7d8;
+46584:       }
+46585:       uVar11 = (ulong)*(byte *)(param_1 + 0x29);
+46586:       lVar14 = *(long *)(*(long *)param_2 + 8);
+46587:       lVar13 = *DAT_0014bc58 + (ulong)*(byte *)(param_1 + 0x29) * 8;
+46588:       pvVar9 = *(void **)(lVar13 + 0x28);
+46589:       if (pvVar9 == (void *)0x0) {
+46590: LAB_0010a8f0:
+46591:         lVar13 = *DAT_0014bc58;
+46592:         pvVar9 = operator_new__(__n);
+46593:         *(void **)(lVar13 + uVar11 * 8 + 0x28) = pvVar9;
+46594:         *(ulong *)(*DAT_0014bc58 + uVar11 * 8 + 0x1028) = __n;
+46595:       }
+46596:       else if (*(ulong *)(lVar13 + 0x1028) < __n) {
+46597:         operator_delete__(pvVar9);
+46598:         *(undefined8 *)(*DAT_0014bc58 + uVar11 * 8 + 0x28) = 0;
+46599:         goto LAB_0010a8f0;
+46600:       }
+46601:       plVar4 = DAT_0014bc58;
+46602:       memcpy(*(void **)(*DAT_0014bc58 + uVar11 * 8 + 0x28),(void *)(lVar14 + 3),__n);
+46603:       *(uint *)(*plVar4 + uVar11 * 4 + 0xc28) = uVar3;
+46604:       *(uint *)(*plVar4 + uVar11 * 4 + 0x828) = (uint)bVar2;
+46605:       uVar5 = 0;
+46606: LAB_0010a94c:
+46607:       uVar6 = 0;
+46608:       goto LAB_0010a7dc;
+46609:     }
+46610:     uVar5 = 0;
+46611: LAB_0010ab70:
+46612:     uVar6 = 0x15;
+46613:   }
+46614:   else {
+46615:     if ((cVar1 != '\0') || (*(char *)(param_1 + 0x29) == '\x02')) goto LAB_0010a7d0;
+46616:                     /* try { // try from 0010a82c to 0010ab57 has its CatchHandler @ 0010aba8 */
+46617:     uVar5 = sys_mount("/dev/nflasha6",&DAT_00113485);
+46618:     if (uVar5 == 0) {
+46619:       puVar12 = &DAT_00113485;
+46620:       goto LAB_0010a83c;
+46621:     }
+46622:     uVar6 = 4;
+46623:   }
+46624: LAB_0010a7d8:
+46625:   uVar6 = uVar6 | 0x10000000;
+46626: LAB_0010a7dc:
+46627:   if (DAT_0014b848 != (void *)0x0) {
+46628:     free(DAT_0014b848);
+46629:     DAT_0014b848 = (void *)0x0;
+46630:   }
+46631:   *(uint *)(param_1 + 0x1c) = uVar6;
+46632:   libJiritsu::CFileAccess::close(aCStack_a48);
+46633:   if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+46634:                     /* WARNING: Subroutine does not return */
+46635:     __stack_chk_fail(PTR___stack_chk_guard_0014af90,
+46636:                      local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+46637:   }
+46638:   return uVar5;
+46639: }
+46640: 
+46641: 
+46642: 
+46643: 
+46644: ================================================================================
+========== CALLER OF 0010b9b8 ==========
+33111: FUNCTION 178 / 565
+33112: ================================================================================
+33113: NAME: adj_cmd_set_file
+33114: ENTRY: 00106b00
+33115: BODY: [[00106b00, 00106b0f]]
+33116: SIGNATURE: undefined adj_cmd_set_file(void)
+33117: RETURN TYPE: undefined
+33118: THUNK: true
+33119: CALLING CONVENTION: unknown
+33120: 
+33121: --- INCOMING REFERENCES ---
+33122: 0010b9b8 -> 00106b00 [UNCONDITIONAL_CALL]
+33123: 
+33124: --- DISASSEMBLY ---
+33125: 00106b00  adrp x16,0x14b000
+33126: 00106b04  ldr x17,[x16, #0x578]
+33127:        -> 0014b578 [READ]
+33128: 00106b08  add x16,x16,#0x578
+33129: 00106b0c  br x17
+33130:        -> 001098b4 [COMPUTED_CALL]
+33131: 
+33132: --- DECOMPILED C ---
+33133: 
+33134: void adj_cmd_set_file(void)
+33135: 
+33136: {
+33137:   (*(code *)PTR_adj_cmd_set_file_0014b578)();
+33138:   return;
+33139: }
+33140: 
+33141: 
+33142: 
+33143: 
+33144: ================================================================================
+========== CALLER OF 0010b9e4 ==========
+29679: FUNCTION 91 / 565
+29680: ================================================================================
+29681: NAME: adj_cmd_set_file2
+29682: ENTRY: 00106590
+29683: BODY: [[00106590, 0010659f]]
+29684: SIGNATURE: undefined adj_cmd_set_file2(void)
+29685: RETURN TYPE: undefined
+29686: THUNK: true
+29687: CALLING CONVENTION: unknown
+29688: 
+29689: --- INCOMING REFERENCES ---
+29690: 0010b9e4 -> 00106590 [UNCONDITIONAL_CALL]
+29691: 
+29692: --- DISASSEMBLY ---
+29693: 00106590  adrp x16,0x14b000
+29694: 00106594  ldr x17,[x16, #0x2c0]
+29695:        -> 0014b2c0 [READ]
+29696: 00106598  add x16,x16,#0x2c0
+29697: 0010659c  br x17
+29698:        -> 0010a744 [COMPUTED_CALL]
+29699: 
+29700: --- DECOMPILED C ---
+29701: 
+29702: void adj_cmd_set_file2(void)
+29703: 
+29704: {
+29705:   (*(code *)PTR_adj_cmd_set_file2_0014b2c0)();
+29706:   return;
+29707: }
+29708: 
+29709: 
+29710: 
+29711: 
+29712: ================================================================================
+========== CALLER OF 0010bfac ==========
+31154: FUNCTION 128 / 565
+31155: ================================================================================
+31156: NAME: ExecuteSenserCommand
+31157: ENTRY: 001067e0
+31158: BODY: [[001067e0, 001067ef]]
+31159: SIGNATURE: undefined __cdecl ExecuteSenserCommand(OsalPacket * param_1, DmmMgr * param_2, uint * param_3)
+31160: RETURN TYPE: undefined
+31161: THUNK: true
+31162: CALLING CONVENTION: __cdecl
+31163: 
+31164: --- INCOMING REFERENCES ---
+31165: 0010bfac -> 001067e0 [UNCONDITIONAL_CALL]
+31166: 
+31167: --- DISASSEMBLY ---
+31168: 001067e0  adrp x16,0x14b000
+31169: 001067e4  ldr x17,[x16, #0x3e8]
+31170:        -> 0014b3e8 [READ]
+31171: 001067e8  add x16,x16,#0x3e8
+31172: 001067ec  br x17
+31173:        -> 00112d74 [COMPUTED_CALL]
+31174: 
+31175: --- DECOMPILED C ---
+31176: 
+31177: void Jiritsu::CParserControl::ExecuteSenserCommand
+31178:                (OsalPacket *param_1,DmmMgr *param_2,uint *param_3)
+31179: 
+31180: {
+31181:   (*(code *)PTR_ExecuteSenserCommand_0014b3e8)();
+31182:   return;
+31183: }
+31184: 
+31185: 
+31186: 
+31187: 
+31188: ================================================================================

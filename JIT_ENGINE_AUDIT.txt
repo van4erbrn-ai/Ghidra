@@ -1,0 +1,2070 @@
+==================================================
+LIBJIT.SO ENGINE AUDIT
+==================================================
+PROGRAM: libJiritsu.so
+LANGUAGE: AARCH64:LE:64:v8A
+IMAGE BASE: 00100000
+FUNCTIONS: 698
+
+### 1. EXPORTED SYMBOLS (external entry points) ###
+00105fd8 | __DT_INIT | Label
+00105fd8 | _DT_INIT | Function
+00107050 | entry | Function
+001070d8 | _FINI_0 | Function
+00107120 | _INIT_0 | Function
+00107124 | sens_sort | Function
+00107124 | _Z9sens_sortPKvS0_ | Label
+0010713c | sens_search | Function
+0010713c | _Z11sens_searchPKvS0_ | Label
+00107220 | CheckUnitType | Function
+00107220 | _ZN6DmmMgr13CheckUnitTypeEm | Label
+00107298 | jiritsu_cppdump_logrec | Function
+00107298 | _Z22jiritsu_cppdump_logrechPKcPhj | Label
+001072f8 | jiritsu_cpp_logrec | Function
+001072f8 | _Z18jiritsu_cpp_logrechPKc | Label
+00107360 | jiritsu_cpp_logrec | Function
+00107360 | _Z18jiritsu_cpp_logrechPKcj | Label
+001073d4 | ExecShellNew | Function
+001073d4 | _ZN13CShellExecute12ExecShellNewEPc | Label
+001074a8 | CFileAccess | Function
+001074a8 | _ZN10libJiritsu11CFileAccessC1Ev | Label
+001074a8 | _ZN10libJiritsu11CFileAccessC2Ev | Label
+001074f0 | jiritsu_init | Function
+00107648 | jiritsu_exit | Function
+001076a4 | jiritsu_sus | Function
+001076f8 | jiritsu_res | Function
+001077e4 | jiritsu_inact | Function
+001077e8 | jiritsu_act | Function
+001077ec | jiritsu_thread | Function
+00107804 | getImInst | Function
+00107804 | _Z9getImInstv | Label
+00107810 | sys_binary_md5hash | Function
+00107814 | sys_file_md5hash | Function
+00107908 | sys_dir_create | Function
+00107964 | sys_dir_create2 | Function
+001079c8 | sys_file_copy | Function
+00107b0c | sys_file_remove2 | Function
+00107b10 | sys_rm_tree | Function
+00107b10 | _Z11sys_rm_treePKc | Label
+00107d10 | sys_file_create | Function
+00107df8 | sys_file_create2 | Function
+00107fac | sys_file_create3 | Function
+00108028 | sys_selection_mount | Function
+00108040 | sys_mount | Function
+00108058 | sys_umount | Function
+0010805c | sys_split | Function
+001080b8 | mode_file_write | Function
+00108178 | mode_file_read | Function
+00108178 | _Z14mode_file_readPKcPci | Label
+00108224 | sys_file_chk_exist | Function
+001082e0 | sys_dir_remove | Function
+00108350 | sys_file_remove | Function
+001083c0 | sys_tar_process | Function
+001084d0 | sys_tar_extract | Function
+001084dc | sys_tar_compress | Function
+001084ec | sys_set_timeofday | Function
+001085e8 | sys_media_status | Function
+001085e8 | _Z16sys_media_statusiPb | Label
+00108610 | cmd_mode | Function
+00108860 | cmd_format | Function
+00108b90 | cmd_start | Function
+00108e60 | cmd_debug | Function
+00108ea0 | packet_set_error | Function
+00108eb8 | packet_set_process_end | Function
+00108ed4 | packet_set_process_res_raw_data | Function
+00108f14 | packet_set_process_req_raw_data | Function
+00108f48 | packet_set_fin_del_data | Function
+00108f64 | search_dir | Function
+0010911c | adj_cmd_get_file_list | Function
+00109218 | cmd_jiritsu_get_version | Function
+00109400 | cmd_factory | Function
+00109570 | adj_cmd_set_file_path | Function
+00109698 | ramdisk_mount | Function
+00109710 | ramdisk_umount | Function
+00109798 | get_jiritsu_area_filename | Function
+00109838 | cmd_file_delete | Function
+001098b4 | adj_cmd_set_file | Function
+00109bd8 | adj_cmd_get_file | Function
+00109f14 | get_access_filename | Function
+0010a050 | adj_cmd_get_file2 | Function
+0010a4ac | cmd_file_delete2 | Function
+0010a5f4 | sys_get_dir_size | Function
+0010a744 | adj_cmd_set_file2 | Function
+0010abe0 | sys_media_mount | Function
+0010adb8 | cmd_mount | Function
+0010aea4 | adj_cmd_compare_media | Function
+0010b150 | sens_list_update | Function
+0010b49c | adj_cmd_set_firm | Function
+0010b8ac | cmd_high_capacity_send_file | Function
+0010ba08 | swap_endian | Function
+0010ba5c | dump_debug | Function
+0010ba60 | adj_cmd_get_file_hash | Function
+0010bdf8 | cmd_high_capacity_get_file | Function
+0010c388 | CImJiritsu | Function
+0010c388 | _ZN10IM_JIRITSU10CImJiritsuC1Ev | Label
+0010c388 | _ZN10IM_JIRITSU10CImJiritsuC2Ev | Label
+0010c3a8 | sus | Function
+0010c3a8 | _ZN10IM_JIRITSU10CImJiritsu3susEv | Label
+0010c3b4 | res | Function
+0010c3b4 | _ZN10IM_JIRITSU10CImJiritsu3resEv | Label
+0010c3c0 | inact | Function
+0010c3c0 | _ZN10IM_JIRITSU10CImJiritsu5inactEv | Label
+0010c3cc | act | Function
+0010c3cc | _ZN10IM_JIRITSU10CImJiritsu3actEv | Label
+0010c3d8 | req | Function
+0010c3d8 | _ZN10IM_JIRITSU10CImJiritsu3reqEjNS0_11IMJ_REQUESTEPKcS3_S3_j | Label
+0010c4c4 | init | Function
+0010c4c4 | _ZN10IM_JIRITSU10CImJiritsu4initEv | Label
+0010c604 | exit | Function
+0010c604 | _ZN10IM_JIRITSU10CImJiritsu4exitEv | Label
+0010c6a0 | release | Function
+0010c6a0 | _ZN10IM_JIRITSU10CImJiritsu7releaseEv | Label
+0010c724 | ~CImJiritsu | Function
+0010c724 | _ZN10IM_JIRITSU10CImJiritsuD1Ev | Label
+0010c724 | _ZN10IM_JIRITSU10CImJiritsuD2Ev | Label
+0010c73c | jit_thread | Function
+0010c73c | _ZN10IM_JIRITSU10CImJiritsu10jit_threadEPv | Label
+0010d1c8 | run | Function
+0010d1c8 | _ZN10IM_JIRITSU10CImJiritsu3runEPKc | Label
+0010d2e8 | stop | Function
+0010d2e8 | _ZN10IM_JIRITSU10CImJiritsu4stopEv | Label
+0010d424 | write | Function
+0010d424 | _ZN11JiritsuBlog5writeEP12LOGREC_PARAM | Label
+0010d698 | instance | Function
+0010d698 | _ZN11JiritsuBlog8instanceEv | Label
+0010d6a4 | jiritsu_logrec | Function
+0010d6c8 | CheckUnitSize | Function
+0010d6c8 | _ZN6DmmMgr13CheckUnitSizeEj | Label
+0010d728 | DmmMgr | Function
+0010d728 | _ZN6DmmMgrC1Ev | Label
+0010d728 | _ZN6DmmMgrC2Ev | Label
+0010d73c | sync_free_dmm_buffer | Function
+0010d73c | _ZN6DmmMgr20sync_free_dmm_bufferEv | Label
+0010d8fc | dmm_free | Function
+0010d8fc | _ZN6DmmMgr8dmm_freeEv | Label
+0010d920 | ~DmmMgr | Function
+0010d920 | _ZN6DmmMgrD2Ev | Label
+0010d920 | _ZN6DmmMgrD1Ev | Label
+0010d940 | PhysToLogi | Function
+0010d940 | _ZN6DmmMgr10PhysToLogiEPmmNS_14LIBJ_MMAP_MODEEPiS2_ | Label
+0010da38 | sync_alloc_dmm_buffer | Function
+0010da38 | _ZN6DmmMgr21sync_alloc_dmm_bufferEj | Label
+0010dd1c | dmm_alloc | Function
+0010dd1c | _ZN6DmmMgr9dmm_allocEj | Label
+0010dd88 | DmmMgr | Function
+0010dd88 | _ZN6DmmMgrC1Ej | Label
+0010dd88 | _ZN6DmmMgrC2Ej | Label
+0010ddb4 | dmm_access_mem | Function
+0010ddb4 | _ZN6DmmMgr14dmm_access_memEPhjPPNS_8dmm_infoEjmii | Label
+0010df6c | dmm_mem2dmm | Function
+0010df6c | _ZN6DmmMgr11dmm_mem2dmmEjPhjm | Label
+0010dfc4 | dmm_dmm2mem | Function
+0010dfc4 | _ZN6DmmMgr11dmm_dmm2memEPhjjm | Label
+0010e010 | dmm_dmmset | Function
+0010e010 | _ZN6DmmMgr10dmm_dmmsetEjim | Label
+0010e068 | dmm_file2dmm | Function
+0010e068 | _ZN6DmmMgr12dmm_file2dmmEijm | Label
+0010e0c0 | dmm_dmm2file | Function
+0010e0c0 | _ZN6DmmMgr12dmm_dmm2fileEijm | Label
+0010e118 | dmm_dmm2mem_md5 | Function
+0010e118 | _ZN6DmmMgr15dmm_dmm2mem_md5EjmPh | Label
+0010e16c | dmm_access_dmm | Function
+0010e16c | _ZN6DmmMgr14dmm_access_dmmEPPNS_8dmm_infoEjjmii | Label
+0010e340 | dmm_dmm2dmm | Function
+0010e340 | _ZN6DmmMgr11dmm_dmm2dmmEjjm | Label
+0010e390 | dmm_dmm2dmm_crypto | Function
+0010e390 | _ZN6DmmMgr18dmm_dmm2dmm_cryptoEjjm | Label
+0010e5d0 | Send | Function
+0010e5d0 | _ZN9COsalCont4SendEv | Label
+0010e62c | Release | Function
+0010e62c | _ZN9COsalCont7ReleaseEv | Label
+0010e660 | CreatePacket | Function
+0010e660 | _ZN9COsalCont12CreatePacketEjm | Label
+0010e968 | DetectMedia | Function
+0010ea10 | UnmountMedia | Function
+0010eb1c | MountMedia | Function
+0010ed78 | MountMediaErrorString | Function
+0010ee64 | UI_GetStatus | Function
+0010ef60 | UI_Init | Function
+0010f0b0 | UI_SetBackColor | Function
+0010f0b0 | _Z15UI_SetBackColorhhhh | Label
+0010f1bc | GetByteCntFromCharSize | Function
+0010f248 | UI_SetString | Function
+0010f370 | UI_PrintString | Function
+0010f520 | ~FileAccessException | Function
+0010f520 | _ZN10libJiritsu19FileAccessExceptionD1Ev | Label
+0010f520 | _ZN10libJiritsu19FileAccessExceptionD2Ev | Label
+0010f534 | ~FileAccessException | Function
+0010f534 | _ZN10libJiritsu19FileAccessExceptionD0Ev | Label
+0010f558 | convertPath | Function
+0010f558 | _ZN10libJiritsu11CFileAccess11convertPathEPKcS2_Pci | Label
+0010f60c | mountInfoDelete | Function
+0010f60c | _ZN10libJiritsu11CFileAccess15mountInfoDeleteEv | Label
+0010f6d4 | fsync | Function
+0010f6d4 | _ZN10libJiritsu11CFileAccess5fsyncEv | Label
+0010f840 | close | Function
+0010f840 | _ZN10libJiritsu11CFileAccess5closeEv | Label
+0010f9e0 | mountInfoLoad | Function
+0010f9e0 | _ZN10libJiritsu11CFileAccess13mountInfoLoadEP15tag_DEVICE_INFO | Label
+0010fc40 | umount | Function
+0010fc40 | _ZN10libJiritsu11CFileAccess6umountEPKc | Label
+0010fe6c | open | Function
+0010fe6c | _ZN10libJiritsu11CFileAccess4openEPKci | Label
+00110110 | read | Function
+00110110 | _ZN10libJiritsu11CFileAccess4readEPvm | Label
+0011039c | write | Function
+0011039c | _ZN10libJiritsu11CFileAccess5writeEPKvm | Label
+00110628 | mountInfoSave | Function
+00110628 | _ZN10libJiritsu11CFileAccess13mountInfoSaveEPKcS2_S2_ | Label
+00110848 | selection_mount | Function
+00110848 | _ZN10libJiritsu11CFileAccess15selection_mountEPKcS2_S2_S2_mPKv | Label
+00110b88 | mount | Function
+00110b88 | _ZN10libJiritsu11CFileAccess5mountEPKcS2_S2_mPKv | Label
+00110ba0 | seek | Function
+00110ba0 | _ZN10libJiritsu11CFileAccess4seekEii | Label
+00110d50 | stat | Function
+00110d50 | _ZN10libJiritsu11CFileAccess4statEPKcP13tag_FILE_INFO | Label
+00110f58 | copy | Function
+00110f58 | _ZN10libJiritsu11CFileAccess4copyEPKcS2_b | Label
+00111294 | mkdir_Fsys | Function
+00111294 | _ZN10libJiritsu11CFileAccess10mkdir_FsysEPKcS2_ | Label
+001114a8 | mkdir_POSIX | Function
+001114a8 | _ZN10libJiritsu11CFileAccess11mkdir_POSIXEPKc | Label
+00111618 | mkdir | Function
+00111618 | _ZN10libJiritsu11CFileAccess5mkdirEPKc | Label
+0011181c | ~_Vector_base | Function
+0011181c | _ZNSt12_Vector_baseI13tag_FILE_INFOSaIS0_EED2Ev | Label
+0011181c | _ZNSt12_Vector_baseI13tag_FILE_INFOSaIS0_EED1Ev | Label
+0011182c | _M_realloc_insert<tag_FILE_INFO_const&> | Function
+0011182c | _ZNSt6vectorI13tag_FILE_INFOSaIS0_EE17_M_realloc_insertIJRKS0_EEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_ | Label
+00111954 | push_back | Function
+00111954 | _ZNSt6vectorI13tag_FILE_INFOSaIS0_EE9push_backERKS0_ | Label
+001119a0 | getFileList_Fsys | Function
+001119a0 | _ZN10libJiritsu11CFileAccess16getFileList_FsysEPKcS2_S2_PSt6vectorI13tag_FILE_INFOSaIS4_EEb | Label
+00111db0 | getFileList_POSIX | Function
+00111db0 | _ZN10libJiritsu11CFileAccess17getFileList_POSIXEPKcS2_PSt6vectorI13tag_FILE_INFOSaIS4_EEb | Label
+001120e8 | getFileList | Function
+001120e8 | _ZN10libJiritsu11CFileAccess11getFileListEPKcS2_PSt6vectorI13tag_FILE_INFOSaIS4_EEb | Label
+00112330 | remove | Function
+00112330 | _ZN10libJiritsu11CFileAccess6removeEPKc | Label
+001125e0 | rename | Function
+001125e0 | _ZN10libJiritsu11CFileAccess6renameEPKcS2_b | Label
+00112994 | rmdir | Function
+00112994 | _ZN10libJiritsu11CFileAccess5rmdirEPKc | Label
+00112c7c | DebugCommand | Function
+00112c7c | _ZN7Jiritsu14CParserControl12DebugCommandEP22tag_ParserSensReqParamP22tag_ParserSensResParam | Label
+00112d74 | ExecuteSenserCommand | Function
+00112d74 | _ZN7Jiritsu14CParserControl20ExecuteSenserCommandEP10OsalPacketP6DmmMgrPj | Label
+00112f18 | libCommuTalk | Function
+00113080 | libCommuMD5 | Function
+00113168 | __DT_FINI | Label
+00113168 | _DT_FINI | Function
+001376dc | _ZTSN10libJiritsu19FileAccessExceptionE | Label
+001376dc | typeinfo-name | Label
+0014ad10 | _ZTIN10libJiritsu19FileAccessExceptionE | Label
+0014ad10 | typeinfo | Label
+0014ad28 | _ZTVN10libJiritsu19FileAccessExceptionE | Label
+0014ad28 | vtable | Label
+0014bc60 | g_cbHandle | Label
+0014bc68 | g_raw_res_size | Label
+0014bc6d | g_nPrintStatus | Label
+TOTAL EXPORTS: 261
+
+### 2. TARGET API FUNCTIONS (*ScriptI) ###
+[!] NONE FOUND - this may NOT be the right libJit.so!
+
+### 3. LARGEST FUNCTIONS (VM dispatcher candidates) ###
+0010c73c     jit_thread                                        2700
+0010a744     adj_cmd_set_file2                                 1160
+0010a050     adj_cmd_get_file2                                 1080
+0010b49c     adj_cmd_set_firm                                  1040
+001119a0     getFileList_Fsys                                   960
+0010ba60     adj_cmd_get_file_hash                              900
+001125e0     rename                                             848
+0010b150     sens_list_update                                   844
+00108860     cmd_format                                         816
+00109bd8     adj_cmd_get_file                                   808
+001098b4     adj_cmd_set_file                                   804
+0010da38     sync_alloc_dmm_buffer                              740
+00110848     selection_mount                                    736
+00111db0     getFileList_POSIX                                  728
+00108b90     cmd_start                                          720
+00110f58     copy                                               668
+0010aea4     adj_cmd_compare_media                              664
+0010d424     write                                              628
+00112994     rmdir                                              612
+00108610     cmd_mode                                           592
+0010fe6c     open                                               588
+0010eb1c     MountMedia                                         568
+00110110     read                                               564
+0011039c     write                                              564
+00112330     remove                                             564
+0010bdf8     cmd_high_capacity_get_file                         524
+00107b10     sys_rm_tree                                        512
+001120e8     getFileList                                        504
+0010e3e0     FUN_0010e3e0                                       496
+0010fc40     umount                                             492
+00109218     cmd_jiritsu_get_version                            488
+0010abe0     sys_media_mount                                    472
+0010e16c     dmm_access_dmm                                     468
+0010f9e0     mountInfoLoad                                      460
+0010d73c     sync_free_dmm_buffer                               448
+00111294     mkdir_Fsys                                         448
+0010ddb4     dmm_access_mem                                     440
+00110d50     stat                                               436
+0010f370     UI_PrintString                                     432
+00111618     mkdir                                              432
+
+----- DECOMPILATION OF TOP 3 LARGEST -----
+
+=== jit_thread @ 0010c73c ===
+
+/* IM_JIRITSU::CImJiritsu::jit_thread(void*) */
+
+undefined8 __thiscall IM_JIRITSU::CImJiritsu::jit_thread(CImJiritsu *this,void *param_1)
+
+{
+  int *piVar1;
+  char cVar2;
+  uint uVar3;
+  int iVar4;
+  undefined4 uVar5;
+  int iVar6;
+  undefined8 uVar7;
+  uchar *puVar8;
+  size_t sVar9;
+  code *pcVar10;
+  long lVar11;
+  FILE *pFVar12;
+  char *pcVar13;
+  int *local_2b90;
+  undefined1 auStack_2b88 [48];
+  long local_2b58;
+  undefined1 auStack_2b08 [16];
+  uint local_2af8;
+  undefined1 auStack_2a88 [128];
+  undefined1 auStack_2a08 [24];
+  undefined4 local_29f0;
+  undefined4 local_29e8;
+  char acStack_11c8 [4544];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  FUN_0010c2a4(0,"[JIT] jit_thread B. ");
+  *(undefined4 *)(this + 8) = 2;
+  jiritsu_cpp_logrec(0x84,"jit_thread:");
+  jiritsu_cpp_logrec(0x84,"begin. qid=0x%08x",(uint)param_1);
+  uVar7 = osal_thread_id();
+  osal_set_cpu(uVar7,1);
+  do {
+    while( true ) {
+      while( true ) {
+        if (*(int *)(this + 8) == 7) {
+          *(undefined4 *)(this + 8) = 10;
+          FUN_0010c2a4(1,"[JIT] jit_thread E. ");
+          if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+            __stack_chk_fail(PTR___stack_chk_guard_0014af90,
+                             local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+          }
+          return 0;
+        }
+        jiritsu_cpp_logrec(0x84,"rcv (qid:0x%x)",(uint)param_1);
+        uVar3 = osal_rcv_msg_tmo((ulong)param_1 & 0xffffffff,&local_2b90,0xffffffff);
+        piVar1 = local_2b90;
+        if (uVar3 == 0) break;
+        jiritsu_cpp_logrec(0x81,"rcv failed(%d).",uVar3);
+      }
+      *(undefined4 *)(this + 8) = 9;
+      if (local_2b90 != (int *)0x0) break;
+      jiritsu_cpp_logrec(0x81,"packet failed.");
+    }
+    iVar4 = *local_2b90;
+    if (iVar4 == 2) {
+      *(undefined4 *)(this + 8) = 0x19;
+      memset(auStack_2a08,0,0x2a00);
+      *(undefined1 **)this = auStack_2a08;
+      strcpy(acStack_11c8,"/tmp/jiritsu/jit.log");
+      local_29f0 = 1;
+      local_29e8 = 0x20170213;
+      FUN_0010c2a4(0,"[JIT] libJit_so method load RunScriptI B. ");
+      pcVar10 = (code *)dlsym(*(undefined8 *)(this + 0x18),"RunScriptI");
+      puVar8 = (uchar *)dlerror();
+      if (puVar8 != (uchar *)0x0) {
+        sVar9 = strlen((char *)puVar8);
+        jiritsu_cppdump_logrec(0x81,"sym load err pErr",puVar8,(uint)sVar9);
+        uVar5 = 0x1c;
+        goto LAB_0010c960;
+      }
+      FUN_0010c2a4(1,"[JIT] libJit_so method load RunScriptI E. ");
+      *(undefined4 *)(this + 8) = 0x1a;
+      iVar4 = open("/tmp/jbusy",0x41,0x1ed);
+      if (iVar4 < 0) {
+        jiritsu_cpp_logrec(0x81,"jbusy oepn fail");
+        uVar5 = 0x1b;
+        goto LAB_0010c960;
+      }
+      close(iVar4);
+      FUN_0010c2a4(0,"[JIT] libJit_so method run RunScriptI B. ");
+      (*pcVar10)(*(undefined8 *)(this + 0x20),auStack_2a08,*(undefined8 *)(piVar1 + 6));
+      unlink("/tmp/jbusy");
+      *(undefined8 *)this = 0;
+      puVar8 = *(uchar **)(piVar1 + 6);
+      if (puVar8 == (uchar *)0x0) {
+        puVar8 = "none";
+      }
+      sVar9 = strlen((char *)puVar8);
+      jiritsu_cppdump_logrec(0x84,"run done Func",puVar8,(uint)sVar9);
+      pcVar13 = "[JIT] libJit_so method run RunScriptI E. ";
+      *(undefined4 *)(this + 8) = 0x1d;
+LAB_0010cfd8:
+      FUN_0010c2a4(1,pcVar13);
+    }
+    else {
+      if (iVar4 == 3) {
+        jiritsu_cpp_logrec(0x81,"exiting");
+        release(this);
+      }
+      else {
+        if (iVar4 != 1) {
+          uVar5 = 2;
+          goto LAB_0010c960;
+        }
+        FUN_0010c2a4(0,"[JIT] libJit_so load B. ");
+        iVar4 = open("/tmp/jmode",0);
+        if (iVar4 < 0) {
+          pcVar13 = "jmode open fail.";
+        }
+        else {
+          iVar6 = FUN_00113158(iVar4,auStack_2b88);
+          if (iVar6 == 0) {
+            close(iVar4);
+            iVar4 = FUN_00113148(&DAT_00113485,auStack_2b08);
+            if ((iVar4 != 0) || ((local_2af8 & 0xf000) != 0x4000)) {
+              jiritsu_cppdump_logrec(0x81,"not dir","/tmp/jiritsu",0xc);
+              uVar5 = 0xc;
+              goto LAB_0010c960;
+            }
+            FUN_0010c2a4(0,"[JIT] sys_mount B. ");
+            iVar4 = sys_mount("/dev/nflasha6",&DAT_00113485);
+            if (iVar4 != 0) {
+              jiritsu_cppdump_logrec(0x81,"mount dir","/tmp/jiritsu",0xc);
+LAB_0010c980:
+              uVar5 = 0xb;
+              goto LAB_0010c960;
+            }
+            FUN_0010c2a4(1,"[JIT] sys_mount E. ");
+            iVar4 = FUN_00113148("/tmp/jiritsu/jinit",auStack_2a88);
+            if (iVar4 == 0) {
+              pcVar13 = "libJit.so crashed.";
+              goto LAB_0010c898;
+            }
+            release(this);
+            iVar4 = sys_file_chk_exist("/tmp/jiritsu.bak.tar");
+            if (iVar4 == 0) {
+              iVar4 = sys_file_chk_exist("/tmp/jiritsu.bak.hash");
+              if (iVar4 == 0) {
+                jiritsu_cpp_logrec(0x84,"Recovery mode execute.");
+                UI_PrintString(0,0x80ff00ff,"Recovery mode execute.");
+                iVar4 = sys_tar_extract("/tmp/jiritsu.bak.tar",&DAT_00113485);
+                if (iVar4 != 0) {
+                  jiritsu_cpp_logrec(0x81,"Recovery file extract error. ");
+                  UI_PrintString(0,0x80ff00ff,"Recovery error.(extract failed)");
+                  uVar5 = 0x16;
+                  goto LAB_0010c960;
+                }
+              }
+              iVar4 = sys_file_remove("/tmp/jiritsu.bak.tar");
+              iVar6 = sys_file_remove("/tmp/jiritsu.bak.hash");
+              if (iVar4 + iVar6 != 0) {
+                jiritsu_cpp_logrec(0x81,"Recovery file remove error.");
+                UI_PrintString(0,0x80ff00ff,"Recovery error.(backup delete failed)");
+                uVar5 = 0x17;
+                goto LAB_0010c960;
+              }
+              UI_PrintString(0,0,"");
+            }
+            FUN_0010c2a4(0,"[JIT] ramdisk_mount B. ");
+            iVar4 = ramdisk_mount("/tmp/jiritsu/ramdsk_libJit","size=5M");
+            if (iVar4 != 0) {
+              jiritsu_cpp_logrec(0x81,"RAM_DISK mount error.");
+              goto LAB_0010c980;
+            }
+            FUN_0010c2a4(1,"[JIT] ramdisk_mount E. ");
+            FUN_0010c2a4(0,"[JIT] libJit_so copy B. ");
+            iVar4 = sys_file_copy(*(undefined8 *)(piVar1 + 2),"/tmp/jiritsu/ramdsk_libJit/libJit.so"
+                                 );
+            if (iVar4 == 0) {
+              FUN_0010c2a4(1,"[JIT] libJit_so copy E. ");
+              FUN_0010c2a4(1,"[JIT] libJit_so load E. ");
+              FUN_0010c2a4(0,"[JIT] libJit_so dll open B. ");
+              uVar7 = dlopen("/tmp/jiritsu/ramdsk_libJit/libJit.so",1);
+              *(undefined8 *)(this + 0x18) = uVar7;
+              puVar8 = (uchar *)dlerror();
+              if (*(long *)(this + 0x18) == 0) {
+                sVar9 = strlen((char *)puVar8);
+                jiritsu_cppdump_logrec(0x81,"dlopen err pErr",puVar8,(uint)sVar9);
+                uVar5 = 0x12;
+              }
+              else {
+                FUN_0010c2a4(1,"[JIT] libJit_so dll open E. ");
+                FUN_0010c2a4(0,"[JIT] libJit_so method load CreateScriptI B. ");
+                pcVar10 = (code *)dlsym(*(undefined8 *)(this + 0x18),"CreateScriptI");
+                puVar8 = (uchar *)dlerror();
+                if (puVar8 == (uchar *)0x0) {
+                  FUN_0010c2a4(1,"[JIT] libJit_so method load CreateScriptI E. ");
+                  FUN_0010c2a4(0,"[JIT] libJit_so method run CreateScriptI B. ");
+                  lVar11 = (*pcVar10)();
+                  *(long *)(this + 0x20) = lVar11;
+                  if (lVar11 == 0) {
+                    jiritsu_cpp_logrec(0x81,"create fail");
+                    uVar5 = 0x10;
+                  }
+                  else {
+                    FUN_0010c2a4(1,"[JIT] libJit_so method run CreateScriptI E. ");
+                    FUN_0010c2a4(0,"[JIT] libJit_so method load LoadScriptI B. ");
+                    pcVar10 = (code *)dlsym(*(undefined8 *)(this + 0x18),"LoadScriptI");
+                    puVar8 = (uchar *)dlerror();
+                    if (puVar8 == (uchar *)0x0) {
+                      FUN_0010c2a4(1,"[JIT] libJit_so method load LoadScriptI E. ");
+                      if (1 < local_2b58) {
+                        FUN_0010c2a4(0,"[JIT] jmode open B. ");
+                        iVar4 = open("/tmp/jmode",0);
+                        if (iVar4 < 0) {
+                          jiritsu_cpp_logrec(0x81,"jmode open fail");
+                          uVar5 = 0xf;
+                          goto LAB_0010c960;
+                        }
+                        lVar11 = local_2b58;
+                        if (0x40 < local_2b58) {
+                          lVar11 = 0x40;
+                        }
+                        read(iVar4,this + 0x28,(long)(int)lVar11);
+                        close(iVar4);
+                        FUN_0010c2a4(1,"[JIT] jmode open E. ");
+                      }
+                      iVar4 = open("/tmp/jbusy",0);
+                      if (-1 < iVar4) {
+                        close(iVar4);
+                      }
+                      if ((this[0x2a] == (CImJiritsu)0x45) && (iVar4 != -1)) {
+                        puVar8 = *(uchar **)(piVar1 + 2);
+                        sVar9 = strlen((char *)puVar8);
+                        jiritsu_cppdump_logrec(0x84,"load emergency file",puVar8,(uint)sVar9);
+                        iVar4 = FUN_00113148("/tmp/jiritsu/tmmc.jit",auStack_2a08);
+                        if (iVar4 == 0) {
+                          cVar2 = (*pcVar10)(*(undefined8 *)(this + 0x20),"/tmp/jiritsu/tmmc.jit");
+                          if (cVar2 != '\0') {
+                            iVar4 = req(this,*(undefined4 *)(this + 0xc),2,
+                                        "/tmp/jiritsu/ramdsk_libJit/libJit.so",
+                                        "/tmp/jiritsu/tmmc.jit","_EMERGENCY()");
+                            if (iVar4 == 0) goto LAB_0010cfe0;
+                            pcVar13 = "send emergency run fail";
+LAB_0010ce88:
+                            jiritsu_cpp_logrec(0x81,pcVar13);
+                            uVar5 = 0x18;
+                            goto LAB_0010c960;
+                          }
+                          puVar8 = *(uchar **)(*(long *)(this + 0x20) + 0x38);
+                          sVar9 = strlen((char *)puVar8);
+                          jiritsu_cppdump_logrec(0x81,"load emergency err",puVar8,(uint)sVar9);
+                          pFVar12 = fopen("/tmp/jiritsu/jit.log","a");
+                          if (pFVar12 != (FILE *)0x0) {
+                            pcVar13 = *(char **)(*(long *)(this + 0x20) + 0x38);
+                            if (pcVar13 == (char *)0x0) {
+                              pcVar13 = "";
+                            }
+                            __fprintf_chk(pFVar12,1,"jit_thread: load emergency error: %s\n",pcVar13
+                                         );
+                            fflush(pFVar12);
+                            fclose(pFVar12);
+                          }
+                          UI_PrintString(0,0x800000ff,"Jiritsu load error.[Emergency]");
+                          pcVar13 = (char *)0x0;
+                          goto LAB_0010ce40;
+                        }
+                      }
+                      else {
+                        FUN_0010c2a4(0,"[JIT] libJit_so method run LoadScriptI B. ");
+                        cVar2 = (*pcVar10)(*(undefined8 *)(this + 0x20),*(undefined8 *)(piVar1 + 4))
+                        ;
+                        if (cVar2 != '\0') {
+                          if (this[0x28] == (CImJiritsu)0x4a) {
+                            if (this[0x29] != (CImJiritsu)0x4a) {
+                              unlink("/tmp/jmode");
+                            }
+                            pcVar13 = strchr((char *)(this + 0x28),0x3a);
+                            if (pcVar13 != (char *)0x0) {
+                              *(char **)(piVar1 + 6) = pcVar13 + 1;
+                            }
+                            iVar4 = req(this,*(undefined4 *)(this + 0xc),2,
+                                        "/tmp/jiritsu/ramdsk_libJit/libJit.so",
+                                        "/tmp/jiritsu/tmmc.jit",*(undefined8 *)(piVar1 + 6));
+                            if (iVar4 != 0) {
+                              pcVar13 = "send run fail";
+                              goto LAB_0010ce88;
+                            }
+                          }
+                          jiritsu_cpp_logrec(0x84,"load done");
+                          pcVar13 = "[JIT] libJit_so method run LoadScriptI E. ";
+                          *(undefined4 *)(this + 8) = 0xe;
+                          goto LAB_0010cfd8;
+                        }
+                        pcVar13 = *(char **)(*(long *)(this + 0x20) + 0x38);
+                        if ((uchar *)pcVar13 == (uchar *)0x0) {
+                          pcVar13 = "unknown";
+                        }
+                        sVar9 = strlen(pcVar13);
+                        jiritsu_cppdump_logrec(0x81,"load err",(uchar *)pcVar13,(uint)sVar9);
+                        pFVar12 = fopen("/tmp/jiritsu/jit.log","a");
+                        if (pFVar12 != (FILE *)0x0) {
+                          __fprintf_chk(pFVar12,1,"jit_thread: load error: %s\n",pcVar13);
+                          fflush(pFVar12);
+                          fclose(pFVar12);
+                        }
+                        UI_PrintString(0,0x800000ff,"Jiritsu load error.");
+LAB_0010ce40:
+                        UI_PrintString(1,0x800000ff,"%s",pcVar13);
+                      }
+                      uVar5 = 0x11;
+                    }
+                    else {
+                      sVar9 = strlen((char *)puVar8);
+                      jiritsu_cppdump_logrec(0x81,"sym load err pErr",puVar8,(uint)sVar9);
+                      uVar5 = 0x13;
+                    }
+                  }
+                }
+                else {
+                  sVar9 = strlen((char *)puVar8);
+                  jiritsu_cppdump_logrec(0x81,"sym create err pErr",puVar8,(uint)sVar9);
+                  uVar5 = 0x14;
+                }
+              }
+            }
+            else {
+              jiritsu_cpp_logrec(0x81,"libJit.so copy error.");
+              uVar5 = 0x15;
+            }
+            goto LAB_0010c960;
+          }
+          pcVar13 = "not jmode";
+        }
+LAB_0010c898:
+        jiritsu_cpp_logrec(0x84,pcVar13);
+      }
+      uVar5 = 7;
+LAB_0010c960:
+      *(undefined4 *)(this + 8) = uVar5;
+    }
+LAB_0010cfe0:
+    osal_free_msg((ulong)param_1 & 0xffffffff,local_2b90);
+  } while( true );
+}
+
+
+
+=== adj_cmd_set_file2 @ 0010a744 ===
+
+uint adj_cmd_set_file2(long param_1,DmmMgr *param_2)
+
+{
+  char cVar1;
+  byte bVar2;
+  uint uVar3;
+  long *plVar4;
+  uint uVar5;
+  uint uVar6;
+  int iVar7;
+  uint uVar8;
+  void *pvVar9;
+  size_t sVar10;
+  ulong uVar11;
+  undefined *puVar12;
+  long lVar13;
+  ulong __n;
+  long lVar14;
+  CFileAccess aCStack_a48 [2104];
+  uchar local_210 [520];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  libJiritsu::CFileAccess::CFileAccess(aCStack_a48);
+  memset(local_210,0,0x202);
+  cVar1 = *(char *)(param_1 + 0x28);
+  uVar6 = *(uint *)(param_1 + 0x20);
+  uVar3 = uVar6 - 3;
+  if (cVar1 == '\x01') {
+    puVar12 = &DAT_00113754;
+    *(undefined1 *)(param_1 + 0x29) = 0xff;
+LAB_0010a83c:
+    if ((((*(byte *)(param_1 + 0x2a) < 2) &&
+         (get_access_filename(*(undefined1 *)(param_1 + 0x29),puVar12,local_210,0x202),
+         local_210[0] != '\0')) &&
+        (iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/jit.log"), iVar7 != 0)) &&
+       (iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/history.txt"), iVar7 != 0)) {
+      iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/libJit.so");
+      if (iVar7 == 0) {
+        uVar5 = sys_file_chk_exist("/tmp/jbusy");
+        if (uVar5 == 0) {
+          uVar6 = 0x11;
+          goto LAB_0010a7d8;
+        }
+      }
+      else {
+        uVar5 = 0;
+      }
+      if ((*(char *)(param_1 + 0x28) == '\0') &&
+         (iVar7 = sys_get_dir_size(puVar12,1), 0x1800000U - iVar7 < uVar3)) {
+        jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: file size over err size = %u",uVar3);
+        uVar6 = 0xf;
+      }
+      else {
+        iVar7 = sys_dir_create2(local_210);
+        if (iVar7 == 0) {
+          uVar8 = DmmMgr::CheckUnitType
+                            ((ulong)(uVar3 + (*(char *)(param_1 + 0x2a) == '\x01') * uVar3));
+          iVar7 = DmmMgr::dmm_alloc(param_2,uVar8);
+          if (iVar7 != 0) goto LAB_0010ab70;
+          lVar13 = *(long *)(*(long *)param_2 + 8);
+          if (*(char *)(param_1 + 0x2a) == '\x01') {
+            libCommuTalk(lVar13 + 3,lVar13 + (ulong)uVar6,uVar3);
+          }
+          uVar5 = libJiritsu::CFileAccess::open(aCStack_a48,(char *)local_210,0x241);
+          if ((int)uVar5 < 0) {
+            jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: open err ret = %d",uVar5);
+            sVar10 = strlen((char *)local_210);
+            jiritsu_cppdump_logrec(0x84,"adj_cmd_set_file2: file",local_210,(uint)sVar10);
+            uVar6 = 8;
+          }
+          else {
+            if (*(char *)(param_1 + 0x2a) == '\x01') {
+              pvVar9 = (void *)(lVar13 + (ulong)uVar6);
+            }
+            else {
+              pvVar9 = (void *)(lVar13 + 3);
+            }
+            uVar5 = libJiritsu::CFileAccess::write(aCStack_a48,pvVar9,(ulong)uVar3);
+            libJiritsu::CFileAccess::fsync(aCStack_a48);
+            libJiritsu::CFileAccess::close(aCStack_a48);
+            if (uVar5 == uVar3) {
+              iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/libJit.so");
+              if (iVar7 == 0) {
+                jiritsu_cppdump_logrec
+                          (0x84,"adj_cmd_set_file2: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16);
+                lVar13 = dlopen("/tmp/jiritsu/libJit.so",1);
+                if (lVar13 == 0) {
+                  jiritsu_cppdump_logrec
+                            (0x84,"adj_cmd_set_file2: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16);
+                  uVar6 = 0x10000000;
+                  goto LAB_0010a7dc;
+                }
+                dlclose();
+              }
+              goto LAB_0010a94c;
+            }
+            jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: write err fd_mem = %d",uVar5);
+            uVar6 = 9;
+          }
+        }
+        else {
+          jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: directory create error.");
+          uVar6 = 0x1c;
+        }
+      }
+    }
+    else {
+LAB_0010a7d0:
+      uVar5 = 0;
+      uVar6 = 0x201;
+    }
+  }
+  else if (cVar1 == -1) {
+    __n = (ulong)uVar3;
+    uVar6 = DmmMgr::CheckUnitType(__n);
+    iVar7 = DmmMgr::dmm_alloc(param_2,uVar6);
+    if (iVar7 == 0) {
+      bVar2 = *(byte *)(param_1 + 0x2a);
+      if (0x500000 < uVar3 || 0x11 < bVar2) goto LAB_0010a7d0;
+      if (*DAT_0014bc58 == 0) {
+        uVar6 = 0x106;
+        uVar5 = 0;
+        goto LAB_0010a7d8;
+      }
+      uVar11 = (ulong)*(byte *)(param_1 + 0x29);
+      lVar14 = *(long *)(*(long *)param_2 + 8);
+      lVar13 = *DAT_0014bc58 + (ulong)*(byte *)(param_1 + 0x29) * 8;
+      pvVar9 = *(void **)(lVar13 + 0x28);
+      if (pvVar9 == (void *)0x0) {
+LAB_0010a8f0:
+        lVar13 = *DAT_0014bc58;
+        pvVar9 = operator_new__(__n);
+        *(void **)(lVar13 + uVar11 * 8 + 0x28) = pvVar9;
+        *(ulong *)(*DAT_0014bc58 + uVar11 * 8 + 0x1028) = __n;
+      }
+      else if (*(ulong *)(lVar13 + 0x1028) < __n) {
+        operator_delete__(pvVar9);
+        *(undefined8 *)(*DAT_0014bc58 + uVar11 * 8 + 0x28) = 0;
+        goto LAB_0010a8f0;
+      }
+      plVar4 = DAT_0014bc58;
+      memcpy(*(void **)(*DAT_0014bc58 + uVar11 * 8 + 0x28),(void *)(lVar14 + 3),__n);
+      *(uint *)(*plVar4 + uVar11 * 4 + 0xc28) = uVar3;
+      *(uint *)(*plVar4 + uVar11 * 4 + 0x828) = (uint)bVar2;
+      uVar5 = 0;
+LAB_0010a94c:
+      uVar6 = 0;
+      goto LAB_0010a7dc;
+    }
+    uVar5 = 0;
+LAB_0010ab70:
+    uVar6 = 0x15;
+  }
+  else {
+    if ((cVar1 != '\0') || (*(char *)(param_1 + 0x29) == '\x02')) goto LAB_0010a7d0;
+                    /* try { // try from 0010a82c to 0010ab57 has its CatchHandler @ 0010aba8 */
+    uVar5 = sys_mount("/dev/nflasha6",&DAT_00113485);
+    if (uVar5 == 0) {
+      puVar12 = &DAT_00113485;
+      goto LAB_0010a83c;
+    }
+    uVar6 = 4;
+  }
+LAB_0010a7d8:
+  uVar6 = uVar6 | 0x10000000;
+LAB_0010a7dc:
+  if (DAT_0014b848 != (void *)0x0) {
+    free(DAT_0014b848);
+    DAT_0014b848 = (void *)0x0;
+  }
+  *(uint *)(param_1 + 0x1c) = uVar6;
+  libJiritsu::CFileAccess::close(aCStack_a48);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_0014af90,
+                     local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+  }
+  return uVar5;
+}
+
+
+
+=== adj_cmd_get_file2 @ 0010a050 ===
+
+undefined8 adj_cmd_get_file2(long param_1,DmmMgr *param_2,int *param_3)
+
+{
+  char cVar1;
+  long *plVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  long lVar6;
+  ulong uVar7;
+  size_t sVar8;
+  undefined *puVar9;
+  uint *puVar10;
+  uint uVar11;
+  uint *__s;
+  void *__src;
+  CFileAccess aCStack_2078 [2104];
+  CFileAccess aCStack_1840 [2080];
+  ulong local_1020;
+  uchar local_1008 [4096];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  libJiritsu::CFileAccess::CFileAccess(aCStack_2078);
+  __s = *(uint **)(*(long *)param_2 + 8);
+  memset(local_1008,0,0x1000);
+  *(undefined4 *)(param_1 + 0x18) = 4;
+  *param_3 = 4;
+  cVar1 = *(char *)(param_1 + 0x28);
+  if (cVar1 == '\x01') {
+    puVar9 = &DAT_00113754;
+    *(undefined1 *)(param_1 + 0x29) = 0xff;
+LAB_0010a110:
+    if ((*(byte *)(param_1 + 0x2a) < 2) &&
+       (get_access_filename(*(undefined1 *)(param_1 + 0x29),puVar9,local_1008,0x1000),
+       plVar2 = DAT_0014bc58, local_1008[0] != '\0')) {
+      if (*(short *)(param_1 + 0x28) == 0x300) {
+        lVar6 = *DAT_0014bc58;
+        if (((lVar6 != 0) && (*(long *)(lVar6 + 0x1828) != 0)) && (*(long *)(lVar6 + 0x1830) != 0))
+        {
+          libJiritsu::CFileAccess::CFileAccess(aCStack_1840);
+                    /* try { // try from 0010a244 to 0010a28b has its CatchHandler @ 0010a460 */
+          iVar3 = libJiritsu::CFileAccess::open(aCStack_1840,(char *)(*plVar2 + 0x1840),0x441);
+          if (-1 < iVar3) {
+            uVar7 = libJiritsu::CFileAccess::write
+                              (aCStack_1840,*(void **)(*DAT_0014bc58 + 0x1828),
+                               *(ulong *)(*DAT_0014bc58 + 0x1830));
+            if (*(ulong *)(*DAT_0014bc58 + 0x1830) == (uVar7 & 0xffffffff)) {
+              *(undefined8 *)(*DAT_0014bc58 + 0x1830) = 0;
+            }
+            libJiritsu::CFileAccess::fsync(aCStack_1840);
+            libJiritsu::CFileAccess::close(aCStack_1840);
+            sync();
+            snprintf((char *)local_1008,0x1000,"%s",(char *)(*DAT_0014bc58 + 0x1840));
+          }
+          libJiritsu::CFileAccess::close(aCStack_1840);
+        }
+      }
+                    /* try { // try from 0010a2c4 to 0010a417 has its CatchHandler @ 0010a47c */
+      iVar3 = libJiritsu::CFileAccess::stat((char *)local_1008,(tag_FILE_INFO *)aCStack_1840);
+      if (iVar3 < 0) {
+        sVar8 = strlen((char *)local_1008);
+        jiritsu_cppdump_logrec(0x84,"adj_cmd_get_file: file non-existent",local_1008,(uint)sVar8);
+        uVar11 = 6;
+      }
+      else {
+        uVar4 = (uint)local_1020;
+        *(uint *)(param_1 + 0x18) = *(int *)(param_1 + 0x18) + uVar4;
+        uVar7 = (ulong)(uVar4 + 4 + (uint)(*(char *)(param_1 + 0x2a) == '\x01') * (uVar4 + 4));
+        uVar5 = DmmMgr::CheckUnitType(uVar7);
+        iVar3 = DmmMgr::dmm_alloc(param_2,uVar5);
+        if (iVar3 == 0) {
+          __s = *(uint **)(*(long *)param_2 + 8);
+          memset(__s,0,uVar7);
+          uVar5 = libJiritsu::CFileAccess::open(aCStack_2078,(char *)local_1008,0);
+          if ((int)uVar5 < 0) {
+            jiritsu_cpp_logrec(0x81,"adj_cmd_get_file: open err fd_mem = %d",uVar5);
+            sVar8 = strlen((char *)local_1008);
+            jiritsu_cppdump_logrec(0x84,"adj_cmd_get_file: file",local_1008,(uint)sVar8);
+            goto LAB_0010a450;
+          }
+          if (*(char *)(param_1 + 0x2a) == '\x01') {
+            puVar10 = (uint *)((long)__s + (ulong)(uVar4 + 8));
+          }
+          else {
+            puVar10 = __s + 1;
+          }
+          uVar5 = libJiritsu::CFileAccess::read(aCStack_2078,puVar10,local_1020 & 0xffffffff);
+          libJiritsu::CFileAccess::fsync(aCStack_2078);
+          libJiritsu::CFileAccess::close(aCStack_2078);
+          if (uVar5 == uVar4) {
+            if (*(char *)(param_1 + 0x2a) == '\x01') {
+              libCommuTalk((long)__s + (ulong)(uVar4 + 8),__s + 1,local_1020 & 0xffffffff);
+            }
+            uVar11 = 0;
+            *param_3 = *param_3 + uVar4;
+            goto LAB_0010a1b0;
+          }
+          jiritsu_cpp_logrec(0x81,"adj_cmd_get_file: read err fd_mem = %d",uVar5);
+          uVar11 = 10;
+        }
+        else {
+LAB_0010a448:
+          uVar11 = 0x15;
+        }
+      }
+    }
+    else {
+LAB_0010a438:
+      uVar11 = 0x201;
+    }
+  }
+  else if (cVar1 == -1) {
+    lVar6 = *DAT_0014bc58;
+    if (lVar6 != 0) {
+      __src = *(void **)(lVar6 + (ulong)*(byte *)(param_1 + 0x29) * 8 + 0x28);
+      if (__src != (void *)0x0) {
+        lVar6 = lVar6 + (ulong)*(byte *)(param_1 + 0x29) * 4;
+        uVar5 = *(uint *)(lVar6 + 0xc28);
+        uVar11 = *(uint *)(lVar6 + 0x828);
+        uVar4 = DmmMgr::CheckUnitType((ulong)uVar5);
+        iVar3 = DmmMgr::dmm_alloc(param_2,uVar4);
+        if (iVar3 == 0) {
+          __s = *(uint **)(*(long *)param_2 + 8);
+          memcpy(__s + 1,__src,(long)(int)uVar5);
+          *param_3 = *param_3 + uVar5;
+          goto LAB_0010a1b0;
+        }
+        goto LAB_0010a448;
+      }
+    }
+LAB_0010a450:
+    uVar11 = 8;
+  }
+  else {
+    if ((cVar1 != '\0') || ((*(byte *)(param_1 + 0x29) & 0xfd) == 0)) goto LAB_0010a438;
+                    /* try { // try from 0010a104 to 0010a187 has its CatchHandler @ 0010a47c */
+    iVar3 = sys_mount("/dev/nflasha6",&DAT_00113485);
+    if (iVar3 == 0) {
+      puVar9 = &DAT_00113485;
+      goto LAB_0010a110;
+    }
+    uVar11 = 4;
+  }
+  uVar11 = uVar11 | 0x10000000;
+LAB_0010a1b0:
+  *__s = uVar11;
+  if (DAT_0014b848 != (void *)0x0) {
+    free(DAT_0014b848);
+    DAT_0014b848 = (void *)0x0;
+  }
+  libJiritsu::CFileAccess::close(aCStack_2078);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+  }
+  return 0;
+}
+
+
+
+### 4. STRINGS (keyword matches with XREFs) ###
+
+0010253a | "_Z22jiritsu_cppdump_logrechPKcPhj"
+
+0010255c | "jiritsu_logrec"
+
+0010256b | "_Z18jiritsu_cpp_logrechPKc"
+
+00102586 | "_Z18jiritsu_cpp_logrechPKcj"
+
+001025a2 | "_ZN13CShellExecute12ExecShellNewEPc"
+
+001025cb | "execv"
+
+00102622 | "jiritsu_init"
+
+0010267b | "_ZN10IM_JIRITSU10CImJiritsu4initEv"
+
+001027b6 | "_ZN10IM_JIRITSU10CImJiritsu10jit_threadEPv"
+
+0010282b | "sys_dir_create"
+
+00102868 | "sys_dir_create2"
+
+00102916 | "sys_file_create"
+
+00102972 | "sys_file_create2"
+
+0010299a | "_ZN10libJiritsu11CFileAccess5writeEPKvm"
+
+001029e7 | "sys_file_create3"
+
+00102c42 | "_ZN10IM_JIRITSU10CImJiritsu3runEPKc"
+
+00102c70 | "packet_set_error"
+
+00102df2 | "calloc"
+
+00102e38 | "cmd_file_delete"
+
+00102ea9 | "_ZN10libJiritsu11CFileAccess4readEPvm"
+
+00102efe | "cmd_file_delete2"
+
+00103065 | "_ZN7Jiritsu14CParserControl20ExecuteSenserCommandEP10OsalPacketP6DmmMgrPj"
+
+00103181 | "osal_create_waitable_thread"
+
+001031df | "dlerror"
+
+0010327a | "_ZN11JiritsuBlog5writeEP12LOGREC_PARAM"
+
+001032a1 | "_ZN11JiritsuBlog8instanceEv"
+
+00103329 | "_ZN6DmmMgr10PhysToLogiEPmmNS_14LIBJ_MMAP_MODEEPiS2_"
+
+0010354f | "_ZN9COsalCont12CreatePacketEjm"
+
+00103576 | "MountMediaErrorString"
+
+001035a8 | "UI_Init"
+
+0010363d | "_ZNSt13runtime_errorD2Ev"
+
+001036dc | "_ZN10libJiritsu11CFileAccess15mountInfoDeleteEv"
+
+00103725 | "_ZNSt13runtime_errorC2EPKc"
+
+001037ab | "_ZN10libJiritsu11CFileAccess13mountInfoLoadEP15tag_DEVICE_INFO"
+
+00103862 | "Fsys_Init"
+
+00103a45 | "_ZSt20__throw_length_errorPKc"
+
+00103c34 | "_ZTISt13runtime_error"
+
+00103c4a | "_ZNKSt13runtime_error4whatEv"
+
+00103c78 | "_ZN7Jiritsu14CParserControl12DebugCommandEP22tag_ParserSensReqParamP22tag_ParserSensResParam"
+
+00103cef | "EVP_DigestInit_ex"
+
+00103d58 | "EVP_EncryptInit_ex"
+
+00113183 | "jiritsu_init:"
+   XREF 0010751c in jiritsu_init
+
+00113211 | "sys_dir_create:"
+   XREF 00107928 in sys_dir_create
+
+001132cb | "sys_file_create:"
+   XREF 00107d68 in sys_file_create
+
+00113423 | "ExecShell err(NULL) ret = 0x%x"
+   XREF 001085a0 in sys_set_timeofday
+   XREF 00108478 in sys_tar_process
+
+001134ff | "cmd_format: delete jbusy=%d"
+   XREF 001089bc in cmd_format
+
+0011351b | "[cmd_format] delete jbusy error. (%d)"
+   XREF 001089ec in cmd_format
+
+0011357d | "[ERROR] JBUSY exists check error. (errno=%d)"
+   XREF 00108b58 in cmd_format
+
+00113634 | "cmd_start: SCR_CREATE_FAIL"
+   XREF 00108d44 in cmd_start
+
+0011364f | "cmd_start: SCR_LOAD_FAIL"
+   XREF 00108d5c in cmd_start
+
+00113680 | "cmd_start: SYM_LOAD_FAIL"
+   XREF 00108d8c in cmd_start
+
+001136b1 | "cmd_start: RUN_FAIL"
+   XREF 00108dbc in cmd_start
+
+001136c5 | "cmd_start: RUN_START"
+   XREF 00108dd4 in cmd_start
+
+001136da | "cmd_start: RUN_BUSY"
+   XREF 00108dec in cmd_start
+
+001136ee | "cmd_start: SYM_RUN_FAIL"
+   XREF 00108e04 in cmd_start
+
+00113719 | "cmd_start: Thred create fail"
+   XREF 00108c9c in cmd_start
+
+00113904 | "adj_cmd_set_file_path: Request raw data size error.(max_size:%d)
+"
+   XREF 001095a4 in adj_cmd_set_file_path
+
+001139a6 | "/tmp/jiritsu/tmmc.jit"
+   XREF 0010c5b4 in init
+   XREF 0010d228 in run
+   XREF 0010d2c0 in run
+   XREF 0010d2fc in stop
+   XREF 00109f94 in get_access_filename
+   XREF 0010cd84 in jit_thread
+   XREF 0010cd9c in jit_thread
+   XREF 0010ce60 in jit_thread
+   XREF 0010cf90 in jit_thread
+   XREF 00109830 in get_jiritsu_area_filename
+
+001139d2 | "/tmp/jiritsu/libJit.so"
+   XREF 00109960 in adj_cmd_set_file
+   XREF 00109ac0 in adj_cmd_set_file
+   XREF 00109acc in adj_cmd_set_file
+   XREF 0010c5b8 in init
+   XREF 00109ae8 in adj_cmd_set_file
+   XREF 00109afc in adj_cmd_set_file
+   XREF 0010d22c in run
+   XREF 0010d2c4 in run
+   XREF 0010d308 in stop
+   XREF 00109fbc in get_access_filename
+   XREF 0010a98c in adj_cmd_set_file2
+   XREF 0010ab10 in adj_cmd_set_file2
+   XREF 0010ab20 in adj_cmd_set_file2
+   XREF 0010ab34 in adj_cmd_set_file2
+   XREF 0010ab44 in adj_cmd_set_file2
+   XREF 0010980c in get_jiritsu_area_filename
+
+001139e9 | "/tmp/jiritsu/jit.log"
+   XREF 00109938 in adj_cmd_set_file
+   XREF 0010bb28 in adj_cmd_get_file_hash
+   XREF 00109fc8 in get_access_filename
+   XREF 0010a964 in adj_cmd_set_file2
+   XREF 0010cde0 in jit_thread
+   XREF 0010cefc in jit_thread
+   XREF 0010d014 in jit_thread
+   XREF 00109818 in get_jiritsu_area_filename
+
+00113bef | "adj_cmd_set_file2: directory create error."
+   XREF 0010aa08 in adj_cmd_set_file2
+
+00113dad | "jiritsu running"
+   XREF 0010b524 in adj_cmd_set_firm
+
+00113dbd | "Jiritsu partition mount error."
+   XREF 0010b55c in adj_cmd_set_firm
+
+00113df1 | "Recovery file compress error."
+   XREF 0010b598 in adj_cmd_set_firm
+
+00113e0f | "Recovery file hash create error."
+   XREF 0010b5e4 in adj_cmd_set_firm
+
+00113e46 | "Recovery file hash file save error."
+   XREF 0010b60c in adj_cmd_set_firm
+
+00113e6a | "DMM allocate error."
+   XREF 0010b638 in adj_cmd_set_firm
+
+00113e98 | "Hash file create error."
+   XREF 0010b688 in adj_cmd_set_firm
+
+00113f40 | "Tar file extract error."
+   XREF 0010b7c4 in adj_cmd_set_firm
+
+00113f58 | "RAM_DISK umount error."
+   XREF 0010b7f0 in adj_cmd_set_firm
+
+00113f83 | "Jiritsu count file delete error."
+   XREF 0010b814 in adj_cmd_set_firm
+
+00113fa4 | "DIAC list update error."
+   XREF 0010b848 in adj_cmd_set_firm
+
+00113fbc | "Recovery file remove error."
+   XREF 0010b884 in adj_cmd_set_firm
+   XREF 0010ca50 in jit_thread
+
+001140a8 | "JIRISTU_PARSER_CONTROL"
+   XREF 0010bf90 in cmd_high_capacity_get_file
+
+00114144 | "JIRISTU_FILE_DELETE"
+   XREF 0010c178
+
+001141f7 | "JIRISTU_FILE_DELETE2"
+   XREF 0010c21c
+
+00114ee0 | "READLOG"
+
+00115288 | "READLOG"
+
+001153f0 | "GET_LOG_PATH"
+
+00115480 | "GET_BLOG_INFO"
+
+001155a0 | "PROFILE_FUNCTION"
+
+00115630 | "GET_BLOG_INFO_PARTIAL"
+
+001157e0 | "APPFWINFRA_INPUT_ILOGCTRL"
+
+00115af8 | "APPFWINFRA_ERROR_CLRERR"
+
+00115e10 | "IMGDSP_RUN_DISP"
+
+001161b8 | "PANELEVF_EVF_ADJ_TEMP_INIT"
+
+001167e8 | "PANELEVF_EVF_ADJ_TEMP_INIT_RIGHT"
+
+00116ea8 | "PANELEVF_I2C_WRITE_EXEC"
+
+00116ef0 | "PANELEVF_I2C_RECEIVE_EXEC"
+
+00117d48 | "RUN_CODEC"
+
+0011a2f8 | "SET_LOAD_SW"
+
+0011b078 | "DAC_CALL_MODE"
+
+0011b198 | "EXEC_GET_REF_MON"
+
+0011b6f0 | "EXEC_AUDIO_MULTI_SG"
+
+0011b858 | "DEBUG_EXEC_API"
+
+0011bc90 | "EXEC_TIMECODE_GEN_MODE"
+
+0011bcd8 | "EXEC_TIMECODE_RESET"
+
+0011bd20 | "EXEC_TIMECODE_RUN"
+
+0011e480 | "S_IRIS_INIT"
+
+0011fd40 | "G_LOAD_BKDATA_TO_CAMSHDOW"
+
+0012237f | "@S_ADJ_BLOG_START"
+
+001223c7 | "@S_ADJ_BLOG_STOP"
+
+0012240f | "@S_ADJ_BLOG_READ"
+
+00122e2e | "	@S_ADJ_TCLOG_READ"
+
+00124e40 | "C_LOG_READ"
+
+00125080 | "C_LOG_READ"
+
+00125230 | "C_NP_LOAD"
+
+00125308 | "C_NPU_RUN"
+
+001253e0 | "LOG_READ"
+
+001258f0 | "EXEC_ECHO_BACK"
+
+00125938 | "GET_HW_LOG"
+
+00125980 | "GET_PIC_REPORT_LOG"
+
+001259c8 | "LOGGING_STATE_COVERAGE"
+
+00125ae8 | "RUN_CODEC"
+
+00125fae | "#@GET_LOG"
+
+00126118 | "ILOG_WRITE"
+
+00126160 | "ILOG_READ"
+
+001261a8 | "ILOG_DEL"
+
+001269cf | "@UD_GET_RUNVER"
+
+00126aa8 | "UD_SET_SERVMD"
+
+00126aef | "@UD_GET_LOADER_VER"
+
+00126d2f | "@UD_GET_LOG"
+
+00127168 | "GET_UIPC_LOG"
+
+001271b0 | "GET_THREAD_MONITOR_LOG"
+
+001273f0 | "EXEC_CLOCK_PRESET"
+
+001274c8 | "GET_LOG_ALL"
+
+00127510 | "CREATE_TMON_MP"
+
+00127708 | "ACCESSLOG_DELETE"
+
+00127750 | "ACCESSLOG_GET"
+
+00127ea0 | "USB_KIKILOG_DELETE"
+
+00127ee8 | "USB_KIKILOG_DELETE_ID"
+
+00127f30 | "USB_KIKILOG_GET"
+
+00127f78 | "USB_KIKILOG_GET_VERSION"
+
+00127fc0 | "USB_KIKILOG_GET_CATECODE"
+
+00128008 | "USB_KIKILOG_GET_SYSTEM_GZ"
+
+00128050 | "USB_KIKILOG_DELETE_ERROR"
+
+00128908 | "GRM_GL_HW_LOG_START"
+
+00128950 | "GRM_GL_HW_LOG_GET"
+
+00128998 | "GRM_GL_HW_LOG_STOP"
+
+001289e0 | "GRM_RES_GEN_LOG_GET"
+
+001297a6 | "O@MPR_CMD_MSEN_BACKUP_RELOAD"
+
+00129838 | "MPR_CMD_EXEC_WIFI_TEST"
+
+00129ac0 | "MPR_SCN_FLASH_BACKUP_INIT"
+
+00129b4f | "HMPR_SCN_GET_TOTAL_LOG"
+
+00129d00 | "MPR_CMD_SAVE_DRIVERLOG"
+
+00129eaf | "@DEFINITION"
+
+0012a1c7 | "@TX_DEFINITION"
+
+0012ad08 | "WLAN_LOAD_FIRMWARE"
+
+0012ad50 | "WLAN_LOAD_FIRMWARE_TEST"
+
+0012b650 | "WLAN_CREATE_GO_SSID_PSK_FILE"
+
+0012bd10 | "DIAG_SET_CALLBACK"
+
+0012c4a8 | "LOAD_BT_FIRMWARE"
+
+0012c4f0 | "UNLOAD_BT_FIRMWARE"
+
+0012dd20 | "EXEC_CLOCK_PRESET"
+
+0012f0d0 | "DD_EXECODE_GET"
+
+0012f6b7 | "@IB_REMAIN"
+
+001301f8 | "BAM_LOAD_PARAM"
+
+00130b88 | "DWN_INIT_LICENSE_DATA"
+
+00130ea0 | "LOG_FREEZE"
+
+00130ee8 | "LOG_UNFREEZE"
+
+00130f30 | "LOG_BCHRG_P"
+
+001313f8 | "CAMERA_ERROR_CHECK"
+
+001317a0 | "CAMERA_ERROR_TEST"
+
+00131e60 | "DMM_DMMLOG_GET"
+
+00131ea8 | "DMM_DMMLOG_DELETE"
+
+00131ef0 | "DMM_DMMLOG_GET"
+
+0013224e | "	@JIRITSU_FILE_DELETE"
+
+001324d7 | "@JIRITSU_FILE_DELETE2"
+
+00132568 | "JIRITSU_PARSER_CONTROL"
+
+00132718 | "EXEC_POWER"
+
+00132760 | "EXEC_HOURS_METER_RESET"
+
+001327a8 | "EXEC_HOURS_METER_CTRL"
+
+001328c8 | "EXEC_INIT_STRUCT"
+
+00132910 | "EXEC_FACTORY_RESET"
+
+00132958 | "EXEC_INITIAL_CONFIG_CONTROL"
+
+001329a0 | "EXEC_SYSTEM_FREQUENCY_FROM_UI"
+
+001329e8 | "EXEC_ONOFF_OSD_DISPLAY"
+
+00132a30 | "EXEC_ACTIVATE_ADJUST_CMD_IN_NORMAL_BOOT"
+
+00132ac0 | "EXEC_MIC_REF_LEVEL"
+
+00132b08 | "EXEC_AUDIO_INPUT_MODE"
+
+00132b50 | "EXEC_AUDIO_AGC_MODE"
+
+00132b98 | "EXEC_AUDIO_INPUT_LEVEL"
+
+00132be0 | "EXEC_TIMECODE_GEN_MODE"
+
+00132c28 | "EXEC_TIMECODE_RESET"
+
+00132c70 | "EXEC_TIMECODE_RUN"
+
+00132cb8 | "EXEC_AUDIO_INPUT_SEL"
+
+00132d00 | "EXEC_REF_LEVEL"
+
+00132d48 | "EXEC_AUDIO_INPUT_SEL2"
+
+00132d90 | "EXEC_MIC_LEVEL_MODE"
+
+00132dd8 | "EXEC_FRONT_MIC"
+
+00132e20 | "EXEC_REC_CH_SEL"
+
+00132e68 | "EXEC_POWERON_REC_KEYSCAN_STOP"
+
+00132ef8 | "EXEC_VIDEO_INPUT_SEL"
+
+00132f40 | "EXEC_SDI_MAIN_OUTPUT"
+
+00132f88 | "EXEC_SDI_SUB_OUTPUT"
+
+00132fd0 | "EXEC_HDMI_OUTPUT"
+
+00133018 | "EXEC_VIDEO_OUTPUT_FORMAT"
+
+00133060 | "EXEC_OSD_OUTPUT_DISPLAY"
+
+001330a8 | "EXEC_AUDIO_HEADPHONE_MONITOR"
+
+001330f0 | "EXEC_AUDIO_HEADPHONE_OUT"
+
+00133138 | "EXEC_AUDIO_MONITOR_CH"
+
+00133180 | "EXEC_OSD_DISP_ONOFF"
+
+001331c8 | "EXEC_AUDIO_MONITOR_LEVEL"
+
+00133210 | "EXEC_COLOR_BAR_OUTPUT"
+
+00133258 | "EXEC_COLOR_BAR_TYPE"
+
+001332a0 | "EXEC_TEST_TONE_OUTPUT"
+
+001332e8 | "EXEC_VF_POWER_MODE"
+
+00133330 | "EXEC_TEST_SAW_OUTPUT"
+
+00133378 | "EXEC_DIGITAL_EXTENDER_MODE"
+
+001333c0 | "EXEC_SYSTEM_FREQUENCY"
+
+00133408 | "EXEC_REC_FORMAT"
+
+00133450 | "EXEC_REC_START_STOP"
+
+00133498 | "EXEC_MEDIA_MOUNT"
+
+001334e0 | "EXEC_MEDIA_FORMAT"
+
+00133528 | "EXEC_PROXY_MODE"
+
+00133570 | "EXEC_SLOT_SELECT"
+
+001335b8 | "EXEC_PLANNINGMETA_CLEAR"
+
+00133600 | "EXEC_SET_REC_FORMAT_CODEC"
+
+00133648 | "EXEC_SET_REC_FORMAT_VIDEO_FORMAT"
+
+00133690 | "EXEC_SET_REC_FORMAT_BIT_RATE"
+
+00133720 | "EXEC_PLAY_PAUSE"
+
+00133768 | "EXEC_PREV_NEXT"
+
+001337b0 | "EXEC_STOP"
+
+001337f8 | "EXEC_REC_REVIEW"
+
+001339f0 | "G_INITIALIZE_PRESET_SHADOW"
+
+00133a38 | "G_INITIALIZE_ADJ_SHADOW"
+
+00133a80 | "A_EXECUTE_AUTOWHITESHD"
+
+00133ac8 | "A_EXECUTE_AUTOFLARE"
+
+00133b10 | "A_EXECUTE_AUTOBLACKBALLANCE"
+
+00133eb8 | "A_EXECUTE_AUTOBLACKSHD"
+
+00134020 | "A_LINEARMTX_EXECUTE_ADJ"
+
+00134140 | "A_EXECUTE_CMR_SHD"
+
+00134218 | "EXEC_SG_OUTPUT"
+
+00134260 | "EXEC_SET_OUTPUT_COLOR"
+
+001342a8 | "EXEC_APR"
+
+001342f0 | "EXEC_GET_REF_MON"
+
+00134338 | "EXEC_SDI34_OUTPUT"
+
+00134380 | "EXEC_GCS_LINK_CONTROL"
+
+001343c8 | "EXEC_GCS_OUTPUT"
+
+00134800 | "SET_WRR_ANALOG_MIC_CH"
+
+001348d8 | "EXEC_AUDIO_MULTI_SG"
+
+00134920 | "EXEC_SYS_START_OUTPUT_FREQUENCY"
+
+00134968 | "EXEC_SYS_SET_ADJUSTMENT_VALUE"
+
+001349b0 | "EXEC_SYS_END_OUTPUT_FREQUENCY"
+
+001349f8 | "EXEC_SYS_GET_FPGA_VERSION"
+
+00134a3f | "@EXEC_SYS_I2C_WRITE"
+
+00134a87 | "@EXEC_SYS_I2C_READ"
+
+00134ad0 | "EXEC_SYS_MONITOR_SELECT_SDI_OUT"
+
+00134ba8 | "EXTIF_CHECK_GOLGO_IN_CRC_ERROR"
+
+00134bf0 | "EXTIF_RESET_GOLGO_IN_CRC_ERROR"
+
+00134c38 | "EXTIF_CHECK_GCS_IN_CRC_ERROR"
+
+00134c80 | "EXTIF_RESET_GCS_IN_CRC_ERROR"
+
+00134cc8 | "EXTIF_CHECK_LVDS_CRC_ERROR"
+
+00134fe0 | "EXTIF_CHECK_CA_SDI_IN_CRC_ERROR"
+
+00135460 | "EXEC_SYS_EXTIF_BOB_DRAM_SELF"
+
+001354a8 | "EXEC_SYS_EXTIF_BOB_LVDS_LOOPBACK"
+
+001354f0 | "EXEC_SYS_EXTIF_BOB_LVDS_CRC"
+
+00135538 | "EXEC_SYS_EXTIF_BOB_COLOR_BAR_SET"
+
+00135580 | "EXEC_SYS_BOB_TC_IO_READ"
+
+001355c8 | "EXEC_BOB_TEMP_ID_READ"
+
+00135610 | "EXEC_SYS_EXTIF_BOB_SET_ETC_PWR"
+
+00135658 | "EXEC_SYS_EXTIF_BOB_GET_VERSION"
+
+001356a0 | "EXEC_SYS_EXTIF_BOB_CHK_INTR"
+
+001356e8 | "EXEC_SYS_EXTIF_BOB_GET_DEVID"
+
+00135730 | "EXEC_SYS_EXTIF_BOB_GET_TEMP"
+
+00135778 | "EXEC_SYS_EXTIF_BOB_SET_FAN"
+
+001357c0 | "EXEC_SYS_EXTIF_BOB_GET_FAN_FG"
+
+00135808 | "EXEC_SYS_EXTIF_BOB_SET_GCS3_RX"
+
+00135850 | "EXEC_SYS_EXTIF_BOB_GET_GCS3_RX"
+
+00135898 | "EXEC_SYS_EXTIF_BOB_GET_ADPID"
+
+001358e0 | "EXEC_SYS_EXTIF_BOB_GET_SYNC_CNTR"
+
+00135928 | "EXEC_SYS_EXTIF_BOB_SET_DDR_PWR"
+
+00135970 | "EXEC_SYS_EXTIF_BOB_SET_PG_IMG"
+
+001359b8 | "EXEC_SYS_EXTIF_BOB_SET_PG_ROUTE"
+
+00135a00 | "EXEC_SYS_EXTIF_ETC_GET_VERSION"
+
+00135a48 | "NVM_INITIALIZE"
+
+00135a90 | "NVM_SET_PARAMETER"
+
+00135ad8 | "NVM_GET_PARAMETER"
+
+00135b20 | "NVM_FLUSH_PARAMETER"
+
+00135b68 | "NVM_RECOVERY"
+
+00135bb0 | "NVM_GET_ERR_INFO"
+
+00135bf8 | "NVM_CHECK_DATA"
+
+00135c40 | "EXEC_SYS_LCD_PWM"
+
+00135c88 | "EXEC_SYS_I2C_READ"
+
+00135cd0 | "EXEC_SYS_I2C_WRITE"
+
+00135d18 | "EXEC_SYS_OLED_VF_CALDAC"
+
+00135d60 | "EXEC_SYS_OLED_VF_RB"
+
+00135da8 | "EXEC_SYS_U2LCD_RGB"
+
+00135df0 | "EXEC_SYS_VF_EEPROM_WB_WRITE"
+
+00135e38 | "EXEC_SYS_VF_EEPROM_WB_READ"
+
+00135e80 | "NVM_INITIALIZE"
+
+00135ec8 | "NVM_SET_PARAMETER"
+
+00135f10 | "NVM_GET_PARAMETER"
+
+00135f58 | "NVM_FLUSH_PARAMETER"
+
+00135fa0 | "NVM_RECOVERY"
+
+00135fe8 | "NVM_GET_ERR_INFO"
+
+00136030 | "NVM_CHECK_DATA"
+
+00136078 | "INITIALIZE"
+
+001361e0 | "DELETE"
+
+00136716 | "[JIT] jiritsu_thread create B. "
+   XREF 0010c560 in init
+
+00136736 | "create thread failed: %d"
+   XREF 0010c588 in init
+
+0013674f | "[JIT] jiritsu_thread create E. "
+   XREF 0010c598 in init
+
+0013676f | "MAIN()"
+   XREF 0010c5b0 in init
+   XREF 0010d224 in run
+   XREF 0010d2bc in run
+
+00136776 | "IMJ_REQ_LOAD failed"
+   XREF 0010c5d8 in init
+
+0013678a | "IMJ_REQ_LOAD issued"
+   XREF 0010c5ec in init
+
+0013679e | "jit_exit"
+   XREF 0010c60c in exit
+
+001367d2 | "DestroyScriptI"
+   XREF 0010c6bc in release
+
+001367f8 | "release: scr pointer error"
+   XREF 0010c71c in release
+
+00136813 | "/tmp/jiritsu/ramdsk_libJit"
+   XREF 0010c710 in release
+   XREF 0010caa8 in jit_thread
+
+0013683b | "[JIT] jit_thread B. "
+   XREF 0010c794 in jit_thread
+
+00136850 | "jit_thread:"
+   XREF 0010c7b4 in jit_thread
+
+0013689c | "[JIT] libJit_so load B. "
+   XREF 0010c870 in jit_thread
+
+001368c6 | "[JIT] sys_mount B. "
+   XREF 0010c8f8 in jit_thread
+
+001368ec | "[JIT] sys_mount E. "
+   XREF 0010c91c in jit_thread
+
+00136900 | "/tmp/jiritsu/jinit"
+   XREF 0010c92c in jit_thread
+
+00136913 | "libJit.so crashed."
+   XREF 0010c93c in jit_thread
+
+00136926 | "Recovery mode execute."
+   XREF 0010c9cc in jit_thread
+   XREF 0010c9c4 in jit_thread
+   XREF 0010c9c0 in jit_thread
+   XREF 0010c9d4 in jit_thread
+
+0013693d | "Recovery file extract error. "
+   XREF 0010ca00 in jit_thread
+
+0013695b | "Recovery error.(extract failed)"
+   XREF 0010ca18 in jit_thread
+
+0013697b | "Recovery error.(backup delete failed)"
+   XREF 0010ca68 in jit_thread
+
+001369a1 | "[JIT] ramdisk_mount B. "
+   XREF 0010ca94 in jit_thread
+
+001369b9 | "RAM_DISK mount error."
+   XREF 0010cabc in jit_thread
+
+001369cf | "[JIT] ramdisk_mount E. "
+   XREF 0010cad0 in jit_thread
+
+001369e7 | "[JIT] libJit_so copy B. "
+   XREF 0010cae0 in jit_thread
+
+00136a00 | "/tmp/jiritsu/ramdsk_libJit/libJit.so"
+   XREF 0010caf4 in jit_thread
+   XREF 0010cb4c in jit_thread
+   XREF 0010ce68 in jit_thread
+   XREF 0010cf94 in jit_thread
+
+00136a25 | "libJit.so copy error."
+   XREF 0010cb08 in jit_thread
+
+00136a3b | "[JIT] libJit_so copy E. "
+   XREF 0010cb20 in jit_thread
+
+00136a54 | "[JIT] libJit_so load E. "
+   XREF 0010cb30 in jit_thread
+
+00136a6d | "[JIT] libJit_so dll open B. "
+   XREF 0010cb40 in jit_thread
+
+00136a9a | "[JIT] libJit_so dll open E. "
+   XREF 0010cb94 in jit_thread
+
+00136ab7 | "[JIT] libJit_so method load CreateScriptI B. "
+   XREF 0010cba4 in jit_thread
+
+00136ae5 | "CreateScriptI"
+   XREF 0010cbb4 in jit_thread
+
+00136af3 | "sym create err pErr"
+   XREF 00112e58 in ExecuteSenserCommand
+   XREF 00112e50 in ExecuteSenserCommand
+   XREF 0010cbe0 in jit_thread
+
+00136b07 | "[JIT] libJit_so method load CreateScriptI E. "
+   XREF 0010cbf8 in jit_thread
+
+00136b35 | "[JIT] libJit_so method run CreateScriptI B. "
+   XREF 0010cc04 in jit_thread
+
+00136b62 | "[JIT] libJit_so method run CreateScriptI E. "
+   XREF 0010cc3c in jit_thread
+
+00136b8f | "[JIT] libJit_so method load LoadScriptI B. "
+   XREF 0010cc4c in jit_thread
+
+00136bbb | "LoadScriptI"
+   XREF 0010cc5c in jit_thread
+
+00136bc7 | "sym load err pErr"
+   XREF 0010cc88 in jit_thread
+   XREF 0010d074 in jit_thread
+
+00136bd9 | "[JIT] libJit_so method load LoadScriptI E. "
+   XREF 0010cca0 in jit_thread
+
+00136c05 | "[JIT] jmode open B. "
+   XREF 0010ccbc in jit_thread
+
+00136c2a | "[JIT] jmode open E. "
+   XREF 0010cd1c in jit_thread
+
+00136c3f | "load emergency file"
+   XREF 0010cd70 in jit_thread
+
+00136c53 | "load emergency err"
+   XREF 0010cdcc in jit_thread
+
+00136c68 | "jit_thread: load emergency error: %s
+"
+   XREF 0010ce08 in jit_thread
+
+00136c8e | "Jiritsu load error.[Emergency]"
+   XREF 0010ce30 in jit_thread
+
+00136cad | "_EMERGENCY()"
+   XREF 0010ce64 in jit_thread
+
+00136cba | "send emergency run fail"
+   XREF 0010ce84 in jit_thread
+
+00136cd2 | "[JIT] libJit_so method run LoadScriptI B. "
+   XREF 0010cea0 in jit_thread
+
+00136cfd | "load err"
+   XREF 0010cee8 in jit_thread
+
+00136d06 | "jit_thread: load error: %s
+"
+   XREF 0010cf14 in jit_thread
+
+00136d22 | "Jiritsu load error."
+   XREF 0010cf38 in jit_thread
+
+00136d36 | "send run fail"
+   XREF 0010cfb0 in jit_thread
+
+00136d44 | "load done"
+   XREF 0010cfc0 in jit_thread
+
+00136d4e | "[JIT] libJit_so method run LoadScriptI E. "
+   XREF 0010cfcc in jit_thread
+
+00136d79 | "[JIT] libJit_so method load RunScriptI B. "
+   XREF 0010d02c in jit_thread
+
+00136da4 | "RunScriptI"
+   XREF 0010d048 in jit_thread
+
+00136daf | "[JIT] libJit_so method load RunScriptI E. "
+   XREF 0010d08c in jit_thread
+
+00136dea | "[JIT] libJit_so method run RunScriptI B. "
+   XREF 0010d0dc in jit_thread
+
+00136e14 | "run done Func"
+   XREF 0010d128 in jit_thread
+
+00136e22 | "[JIT] libJit_so method run RunScriptI E. "
+   XREF 0010d138 in jit_thread
+
+00136e54 | "[JIT] jit_thread E. "
+   XREF 0010d178 in jit_thread
+
+00136e69 | "IMJ_REQ_RUN busy"
+   XREF 0010d1f4 in run
+
+00136e7a | "IMJ_REQ_LOAD req failed"
+   XREF 0010d248 in run
+
+00136e92 | "IMJ_REQ_RUN failed"
+   XREF 0010d2e0 in run
+
+00136ea5 | "IMJ_REQ_RUN issued"
+   XREF 0010d2a0 in run
+
+00136eb8 | "IMJ_REQ_LOAD load failed"
+   XREF 0010d2b0 in run
+
+00136ee9 | "IMJ_REQ_EXIT load failed"
+   XREF 0010d37c in stop
+
+00136ff7 | "PhysToLogi: mmap err."
+   XREF 0010d9f8 in PhysToLogi
+
+00137121 | "sync_alloc_dmm_buffer: m_pDmm_Info calloc err"
+   XREF 0010dc20 in sync_alloc_dmm_buffer
+
+0013714f | "sync_alloc_dmm_buffer: m_pDmm_Info PhysToLogi err"
+   XREF 0010dcc8 in sync_alloc_dmm_buffer
+
+001371f8 | "ER_ERROR_MEDIA"
+   XREF 0010ee2c in MountMediaErrorString
+
+00137262 | "[Fsys]fsync error."
+   XREF 0010f748 in fsync
+
+00137275 | "[POSIX]fsync error."
+   XREF 0010f7ac in fsync
+
+00137289 | "[Fsys]Fsys_Close error."
+   XREF 0010f8c4 in close
+
+001372a1 | "[POSIX]close error."
+   XREF 0010f958 in close
+
+001372b5 | "File open error."
+   XREF 0010fa48 in mountInfoLoad
+
+001372c8 | "mountInfoLoad error."
+   XREF 0010fca8 in umount
+
+001372dd | "[Fsys]Fsys_Unmount error."
+   XREF 0010fd14 in umount
+
+001372f7 | "mountInfoDelete error."
+   XREF 0010fd64 in umount
+
+0013730e | "[POSIX]umount error."
+   XREF 0010fdcc in umount
+
+00137323 | "File not close error."
+   XREF 0010feb8 in open
+
+00137339 | "[Fsys]Fsys_Open error."
+   XREF 0010ffc4 in open
+
+00137350 | "[POSIX]open error."
+   XREF 00110048 in open
+
+0013737a | "[Fsys]read error."
+   XREF 00110208 in read
+
+0013738c | "[POSIX]read error."
+   XREF 00110274 in read
+   XREF 001102e0 in read
+
+0013739f | "[Fsys]write error."
+   XREF 00110494 in write
+
+001373b2 | "[POSIX]write error."
+   XREF 00110500 in write
+   XREF 0011056c in write
+
+001373d2 | "[Fsys]Fsys_GetDriveLetter error."
+   XREF 00110934 in selection_mount
+
+001373f3 | "[Fsys]Fsys_Mount error."
+   XREF 00110984 in selection_mount
+
+0013740b | "mountInfoSave error."
+   XREF 00110a04 in selection_mount
+
+00137420 | "filesystemType error."
+   XREF 00110a48 in selection_mount
+
+00137436 | "[POSIX]mount error."
+   XREF 00110ac0 in selection_mount
+
+0013744a | "[Fsys]Fsys_Seek error."
+   XREF 00110c2c in seek
+
+00137461 | "[POSIX]lseek error."
+   XREF 00110cb8 in seek
+
+00137475 | "[Fsys]File info get error."
+   XREF 00110e00 in stat
+
+00137490 | "[POSIX]File info get error."
+   XREF 00110e98 in stat
+
+001374ac | "Destination file is exists error."
+   XREF 00112640 in rename
+   XREF 00110fdc in copy
+
+001374ce | "Source file open error."
+   XREF 00111010 in copy
+
+001374e6 | "Destination file open error."
+   XREF 001110a8 in copy
+
+00137503 | "File read error."
+   XREF 0011113c in copy
+
+00137514 | "[Fsys]Fsys_Mkdir error."
+   XREF 001113ac in mkdir_Fsys
+
+0013752c | "[Fsys]Fsys_stat error."
+   XREF 00111384 in mkdir_Fsys
+
+00137543 | "[POSIX]mkdir error."
+   XREF 0011155c in mkdir_POSIX
+
+00137557 | "[Fsys]Create director error."
+   XREF 0011170c in mkdir
+
+00137574 | "[POSIX]Create director error."
+   XREF 00111764 in mkdir
+
+001375c2 | "File list get error."
+   XREF 00112b70 in rmdir
+   XREF 00111c0c in getFileList_Fsys
+   XREF 00111f30 in getFileList_POSIX
+
+001375e1 | "[Fsys]getFileList error."
+   XREF 00112214 in getFileList
+
+001375fa | "[POSIX]getFileList error."
+   XREF 00112278 in getFileList
+
+00137614 | "Path split error."
+   XREF 001123e4 in remove
+
+00137626 | "[Fsys]File delete error."
+   XREF 00112480 in remove
+
+0013763f | "[POSIX]File delete error."
+   XREF 00112500 in remove
+
+00137659 | "[Fsys/POSIX]File remove error."
+   XREF 001128c4 in rename
+   XREF 00112790 in rename
+
+00137678 | "[Fsys]File rename error."
+   XREF 001127e8 in rename
+
+00137691 | "[POSIX]File rename error."
+   XREF 001126b0 in rename
+
+001376ab | "[Fsys/POSIX]File copy error."
+   XREF 00112870 in rename
+
+001376c8 | "[Fsys] rmdir error."
+   XREF 00112adc in rmdir
+
+.shstrtab::00000068 | ".init"
+
+.shstrtab::000000ac | ".init_array"
+
+### 5. MAGIC / SIGNATURE SEARCH ###
+  magic 0x20170213 (LE): NOT FOUND
+  ascii 'tmmc' @ 001139b3
+  ascii '_EMERGENCY' @ 00136cad
+  ascii 'MAIN' @ 0012f6bd
+  ascii 'MAIN' @ 00132f49
+  ascii 'MAIN' @ 0013676f
+
+### 6. IMPORTED / EXTERNAL FUNCTIONS ###

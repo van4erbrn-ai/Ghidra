@@ -1,0 +1,683 @@
+SONY A7V - JIRITSU HANDLER RESOLUTION
+PROGRAM: libJiritsu.so
+IMAGE BASE: 00100000
+============================================
+
+
+############################################
+DISPATCHER ANALYSIS
+RANGE: 0010c01c - 0010c250
+############################################
+
+CALL SITE: 0010c07c
+CALL TARGET: 00106750
+FUNCTION: jiritsu_cpp_logrec
+FUNCTION ENTRY: 00106750
+
+CALL SITE: 0010c084
+CALL TARGET: 00106720
+FUNCTION: cmd_mode
+FUNCTION ENTRY: 00106720
+
+CALL SITE: 0010c0a0
+CALL TARGET: 00106cf0
+FUNCTION: packet_set_process_req_raw_data
+FUNCTION ENTRY: 00106cf0
+
+CALL SITE: 0010c0bc
+CALL TARGET: 00106260
+FUNCTION: __stack_chk_fail
+FUNCTION ENTRY: 00106260
+
+CALL SITE: 0010c0cc
+CALL TARGET: 00106750
+FUNCTION: jiritsu_cpp_logrec
+FUNCTION ENTRY: 00106750
+
+CALL SITE: 0010c0d4
+CALL TARGET: 00106d90
+FUNCTION: cmd_mount
+FUNCTION ENTRY: 00106d90
+
+CALL SITE: 0010c0e8
+CALL TARGET: 00106750
+FUNCTION: jiritsu_cpp_logrec
+FUNCTION ENTRY: 00106750
+
+CALL SITE: 0010c0f0
+CALL TARGET: 00106f60
+FUNCTION: cmd_format
+FUNCTION ENTRY: 00106f60
+
+CALL SITE: 0010c104
+CALL TARGET: 00106750
+FUNCTION: jiritsu_cpp_logrec
+FUNCTION ENTRY: 00106750
+
+CALL SITE: 0010c10c
+CALL TARGET: 001063a0
+FUNCTION: cmd_start
+FUNCTION ENTRY: 001063a0
+
+CALL SITE: 0010c120
+CALL TARGET: 00106750
+FUNCTION: jiritsu_cpp_logrec
+FUNCTION ENTRY: 00106750
+
+CALL SITE: 0010c128
+CALL TARGET: 00106360
+FUNCTION: cmd_debug
+FUNCTION ENTRY: 00106360
+
+CALL SITE: 0010c13c
+CALL TARGET: 00106750
+FUNCTION: jiritsu_cpp_logrec
+FUNCTION ENTRY: 00106750
+
+CALL SITE: 0010c144
+CALL TARGET: 001068d0
+FUNCTION: cmd_high_capacity_send_file
+FUNCTION ENTRY: 001068d0
+
+CALL SITE: 0010c164
+CALL TARGET: 00106750
+FUNCTION: jiritsu_cpp_logrec
+FUNCTION ENTRY: 00106750
+
+CALL SITE: 0010c16c
+CALL TARGET: 001060d0
+FUNCTION: cmd_high_capacity_get_file
+FUNCTION ENTRY: 001060d0
+
+CALL SITE: 0010c180
+CALL TARGET: 00106750
+FUNCTION: jiritsu_cpp_logrec
+FUNCTION ENTRY: 00106750
+
+CALL SITE: 0010c188
+CALL TARGET: 001065f0
+FUNCTION: cmd_file_delete
+FUNCTION ENTRY: 001065f0
+
+CALL SITE: 0010c1c0
+CALL TARGET: 00106750
+FUNCTION: jiritsu_cpp_logrec
+FUNCTION ENTRY: 00106750
+
+CALL SITE: 0010c1cc
+CALL TARGET: 00106470
+FUNCTION: cmd_jiritsu_get_version
+FUNCTION ENTRY: 00106470
+
+CALL SITE: 0010c1e0
+CALL TARGET: 00106750
+FUNCTION: jiritsu_cpp_logrec
+FUNCTION ENTRY: 00106750
+
+CALL SITE: 0010c1ec
+CALL TARGET: 00106da0
+FUNCTION: cmd_factory
+FUNCTION ENTRY: 00106da0
+
+CALL SITE: 0010c224
+CALL TARGET: 00106750
+FUNCTION: jiritsu_cpp_logrec
+FUNCTION ENTRY: 00106750
+
+CALL SITE: 0010c22c
+CALL TARGET: 00106790
+FUNCTION: cmd_file_delete2
+FUNCTION ENTRY: 00106790
+
+CALL SITE: 0010c244
+CALL TARGET: 00106e90
+FUNCTION: packet_set_error
+FUNCTION ENTRY: 00106e90
+
+
+############################################
+CALLBACK REGISTRATION
+############################################
+FUNCTION: jiritsu_init
+ENTRY: 001074f0
+
+=================================================
+FUNCTION: jiritsu_init
+ENTRY: 001074f0
+THUNK: false
+BODY: [[001074f0, 00107623] [00107638, 00107647]]
+
+--- DECOMPILED C ---
+
+void jiritsu_init(void)
+
+{
+  uint uVar1;
+  int iVar2;
+  CImJiritsu *this;
+  char *pcVar3;
+  undefined8 local_b0;
+  undefined8 uStack_a8;
+  undefined8 local_a0;
+  undefined8 uStack_98;
+  undefined8 local_90;
+  undefined1 auStack_88 [128];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  jiritsu_cpp_logrec(0x84,"jiritsu_init:");
+  jiritsu_cpp_logrec(0x84,"begin");
+  osal_reg_sync_msg_queue_cb(0x16f0480,PTR_g_cbHandle_0014afb8,&LAB_0010c01c,0);
+  memset(&DAT_0014b850,0,0x400);
+  local_b0 = 0;
+  uStack_a8 = 0;
+  local_a0 = 0;
+  uStack_98 = 0;
+  local_90 = 0;
+  uVar1 = FUN_00107154(&local_b0);
+  if (uVar1 == 0) {
+    if (local_a0._4_4_ != 2) goto LAB_001075ec;
+    iVar2 = FUN_00113148("/tmp/jmode",auStack_88);
+    if (iVar2 == 0) {
+      pcVar3 = "have jmode";
+    }
+    else {
+      pcVar3 = "not jmode";
+    }
+  }
+  else {
+    jiritsu_cpp_logrec(0x81,"upm_get_boot_factor l_errUpm=",uVar1);
+LAB_001075ec:
+    if (DAT_0014bc58 != (CImJiritsu *)0x0) goto LAB_001075b0;
+    this = operator_new(0x68);
+                    /* try { // try from 00107608 to 0010760b has its CatchHandler @ 00107624 */
+    IM_JIRITSU::CImJiritsu::CImJiritsu(this);
+    DAT_0014bc58 = this;
+    IM_JIRITSU::CImJiritsu::init(this);
+    pcVar3 = "done";
+  }
+  jiritsu_cpp_logrec(0x84,pcVar3);
+LAB_001075b0:
+  if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_0014af90,
+                     local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+  }
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00107504
+ASSEMBLY: ldr x0,[x21, #0xf90]
+POINTER SYMBOL: PTR___stack_chk_guard_0014af90
+GOT SLOT: 0014af90
+RAW POINTER: 0x14c0c8
+POINTER ADDRESS: 0014c0c8
+NO FUNCTION AT POINTER ADDRESS
+
+INSTRUCTION: 00107544
+ASSEMBLY: ldr x1,[x1, #0xfb8]
+POINTER SYMBOL: PTR_g_cbHandle_0014afb8
+GOT SLOT: 0014afb8
+RAW POINTER: 0x14bc60
+POINTER ADDRESS: 0014bc60
+NO FUNCTION AT POINTER ADDRESS
+
+INSTRUCTION: 001075b0
+ASSEMBLY: ldr x0,[x21, #0xf90]
+POINTER SYMBOL: PTR___stack_chk_guard_0014af90
+GOT SLOT: 0014af90
+RAW POINTER: 0x14c0c8
+POINTER ADDRESS: 0014c0c8
+NO FUNCTION AT POINTER ADDRESS
+
+
+############################################
+DECOMPILING DISCOVERED HANDLERS
+############################################
+
+=================================================
+FUNCTION: jiritsu_cpp_logrec
+ENTRY: 00106750
+THUNK: true
+THUNK TARGET: jiritsu_cpp_logrec [001072f8]
+BODY: [[00106750, 0010675f]]
+
+--- DECOMPILED C ---
+
+void jiritsu_cpp_logrec(uchar param_1,char *param_2)
+
+{
+  (*(code *)PTR_jiritsu_cpp_logrec_0014b3a0)(param_1);
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00106754
+ASSEMBLY: ldr x17,[x16, #0x3a0]
+POINTER SYMBOL: PTR_jiritsu_cpp_logrec_0014b3a0
+GOT SLOT: 0014b3a0
+RAW POINTER: 0x1072f8
+POINTER ADDRESS: 001072f8
+RESOLVED FUNCTION: jiritsu_cpp_logrec
+RESOLVED ENTRY: 001072f8
+
+=================================================
+FUNCTION: cmd_mode
+ENTRY: 00106720
+THUNK: true
+THUNK TARGET: cmd_mode [00108610]
+BODY: [[00106720, 0010672f]]
+
+--- DECOMPILED C ---
+
+void cmd_mode(void)
+
+{
+  (*(code *)PTR_cmd_mode_0014b388)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00106724
+ASSEMBLY: ldr x17,[x16, #0x388]
+POINTER SYMBOL: PTR_cmd_mode_0014b388
+GOT SLOT: 0014b388
+RAW POINTER: 0x108610
+POINTER ADDRESS: 00108610
+RESOLVED FUNCTION: cmd_mode
+RESOLVED ENTRY: 00108610
+
+=================================================
+FUNCTION: packet_set_process_req_raw_data
+ENTRY: 00106cf0
+THUNK: true
+THUNK TARGET: packet_set_process_req_raw_data [00108f14]
+BODY: [[00106cf0, 00106cff]]
+
+--- DECOMPILED C ---
+
+void packet_set_process_req_raw_data(void)
+
+{
+  (*(code *)PTR_packet_set_process_req_raw_data_0014b670)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00106cf4
+ASSEMBLY: ldr x17,[x16, #0x670]
+POINTER SYMBOL: PTR_packet_set_process_req_raw_data_0014b670
+GOT SLOT: 0014b670
+RAW POINTER: 0x108f14
+POINTER ADDRESS: 00108f14
+RESOLVED FUNCTION: packet_set_process_req_raw_data
+RESOLVED ENTRY: 00108f14
+
+=================================================
+FUNCTION: __stack_chk_fail
+ENTRY: 00106260
+THUNK: true
+THUNK TARGET: __stack_chk_fail [EXTERNAL:00000008]
+BODY: [[00106260, 0010626f]]
+
+--- DECOMPILED C ---
+
+void __stack_chk_fail(void)
+
+{
+  (*(code *)PTR___stack_chk_fail_0014b128)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00106264
+ASSEMBLY: ldr x17,[x16, #0x128]
+POINTER SYMBOL: PTR___stack_chk_fail_0014b128
+GOT SLOT: 0014b128
+RAW POINTER: 0x14c090
+POINTER ADDRESS: 0014c090
+RESOLVED FUNCTION: __stack_chk_fail
+RESOLVED ENTRY: 0014c090
+
+=================================================
+FUNCTION: cmd_mount
+ENTRY: 00106d90
+THUNK: true
+THUNK TARGET: cmd_mount [0010adb8]
+BODY: [[00106d90, 00106d9f]]
+
+--- DECOMPILED C ---
+
+void cmd_mount(void)
+
+{
+  (*(code *)PTR_cmd_mount_0014b6c0)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00106d94
+ASSEMBLY: ldr x17,[x16, #0x6c0]
+POINTER SYMBOL: PTR_cmd_mount_0014b6c0
+GOT SLOT: 0014b6c0
+RAW POINTER: 0x10adb8
+POINTER ADDRESS: 0010adb8
+RESOLVED FUNCTION: cmd_mount
+RESOLVED ENTRY: 0010adb8
+
+=================================================
+FUNCTION: cmd_format
+ENTRY: 00106f60
+THUNK: true
+THUNK TARGET: cmd_format [00108860]
+BODY: [[00106f60, 00106f6f]]
+
+--- DECOMPILED C ---
+
+void cmd_format(void)
+
+{
+  (*(code *)PTR_cmd_format_0014b7a8)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00106f64
+ASSEMBLY: ldr x17,[x16, #0x7a8]
+POINTER SYMBOL: PTR_cmd_format_0014b7a8
+GOT SLOT: 0014b7a8
+RAW POINTER: 0x108860
+POINTER ADDRESS: 00108860
+RESOLVED FUNCTION: cmd_format
+RESOLVED ENTRY: 00108860
+
+=================================================
+FUNCTION: cmd_start
+ENTRY: 001063a0
+THUNK: true
+THUNK TARGET: cmd_start [00108b90]
+BODY: [[001063a0, 001063af]]
+
+--- DECOMPILED C ---
+
+void cmd_start(void)
+
+{
+  (*(code *)PTR_cmd_start_0014b1c8)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 001063a4
+ASSEMBLY: ldr x17,[x16, #0x1c8]
+POINTER SYMBOL: PTR_cmd_start_0014b1c8
+GOT SLOT: 0014b1c8
+RAW POINTER: 0x108b90
+POINTER ADDRESS: 00108b90
+RESOLVED FUNCTION: cmd_start
+RESOLVED ENTRY: 00108b90
+
+=================================================
+FUNCTION: cmd_debug
+ENTRY: 00106360
+THUNK: true
+THUNK TARGET: cmd_debug [00108e60]
+BODY: [[00106360, 0010636f]]
+
+--- DECOMPILED C ---
+
+void cmd_debug(void)
+
+{
+  (*(code *)PTR_cmd_debug_0014b1a8)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00106364
+ASSEMBLY: ldr x17,[x16, #0x1a8]
+POINTER SYMBOL: PTR_cmd_debug_0014b1a8
+GOT SLOT: 0014b1a8
+RAW POINTER: 0x108e60
+POINTER ADDRESS: 00108e60
+RESOLVED FUNCTION: cmd_debug
+RESOLVED ENTRY: 00108e60
+
+=================================================
+FUNCTION: cmd_high_capacity_send_file
+ENTRY: 001068d0
+THUNK: true
+THUNK TARGET: cmd_high_capacity_send_file [0010b8ac]
+BODY: [[001068d0, 001068df]]
+
+--- DECOMPILED C ---
+
+void cmd_high_capacity_send_file(void)
+
+{
+  (*(code *)PTR_cmd_high_capacity_send_file_0014b460)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 001068d4
+ASSEMBLY: ldr x17,[x16, #0x460]
+POINTER SYMBOL: PTR_cmd_high_capacity_send_file_0014b460
+GOT SLOT: 0014b460
+RAW POINTER: 0x10b8ac
+POINTER ADDRESS: 0010b8ac
+RESOLVED FUNCTION: cmd_high_capacity_send_file
+RESOLVED ENTRY: 0010b8ac
+
+=================================================
+FUNCTION: cmd_high_capacity_get_file
+ENTRY: 001060d0
+THUNK: true
+THUNK TARGET: cmd_high_capacity_get_file [0010bdf8]
+BODY: [[001060d0, 001060df]]
+
+--- DECOMPILED C ---
+
+void cmd_high_capacity_get_file(void)
+
+{
+  (*(code *)PTR_cmd_high_capacity_get_file_0014b060)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 001060d4
+ASSEMBLY: ldr x17,[x16, #0x60]
+POINTER SYMBOL: PTR_cmd_high_capacity_get_file_0014b060
+GOT SLOT: 0014b060
+RAW POINTER: 0x10bdf8
+POINTER ADDRESS: 0010bdf8
+RESOLVED FUNCTION: cmd_high_capacity_get_file
+RESOLVED ENTRY: 0010bdf8
+
+=================================================
+FUNCTION: cmd_file_delete
+ENTRY: 001065f0
+THUNK: true
+THUNK TARGET: cmd_file_delete [00109838]
+BODY: [[001065f0, 001065ff]]
+
+--- DECOMPILED C ---
+
+void cmd_file_delete(void)
+
+{
+  (*(code *)PTR_cmd_file_delete_0014b2f0)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 001065f4
+ASSEMBLY: ldr x17,[x16, #0x2f0]
+POINTER SYMBOL: PTR_cmd_file_delete_0014b2f0
+GOT SLOT: 0014b2f0
+RAW POINTER: 0x109838
+POINTER ADDRESS: 00109838
+RESOLVED FUNCTION: cmd_file_delete
+RESOLVED ENTRY: 00109838
+
+=================================================
+FUNCTION: cmd_jiritsu_get_version
+ENTRY: 00106470
+THUNK: true
+THUNK TARGET: cmd_jiritsu_get_version [00109218]
+BODY: [[00106470, 0010647f]]
+
+--- DECOMPILED C ---
+
+void cmd_jiritsu_get_version(void)
+
+{
+  (*(code *)PTR_cmd_jiritsu_get_version_0014b230)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00106474
+ASSEMBLY: ldr x17,[x16, #0x230]
+POINTER SYMBOL: PTR_cmd_jiritsu_get_version_0014b230
+GOT SLOT: 0014b230
+RAW POINTER: 0x109218
+POINTER ADDRESS: 00109218
+RESOLVED FUNCTION: cmd_jiritsu_get_version
+RESOLVED ENTRY: 00109218
+
+=================================================
+FUNCTION: cmd_factory
+ENTRY: 00106da0
+THUNK: true
+THUNK TARGET: cmd_factory [00109400]
+BODY: [[00106da0, 00106daf]]
+
+--- DECOMPILED C ---
+
+void cmd_factory(void)
+
+{
+  (*(code *)PTR_cmd_factory_0014b6c8)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00106da4
+ASSEMBLY: ldr x17,[x16, #0x6c8]
+POINTER SYMBOL: PTR_cmd_factory_0014b6c8
+GOT SLOT: 0014b6c8
+RAW POINTER: 0x109400
+POINTER ADDRESS: 00109400
+RESOLVED FUNCTION: cmd_factory
+RESOLVED ENTRY: 00109400
+
+=================================================
+FUNCTION: cmd_file_delete2
+ENTRY: 00106790
+THUNK: true
+THUNK TARGET: cmd_file_delete2 [0010a4ac]
+BODY: [[00106790, 0010679f]]
+
+--- DECOMPILED C ---
+
+void cmd_file_delete2(void)
+
+{
+  (*(code *)PTR_cmd_file_delete2_0014b3c0)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00106794
+ASSEMBLY: ldr x17,[x16, #0x3c0]
+POINTER SYMBOL: PTR_cmd_file_delete2_0014b3c0
+GOT SLOT: 0014b3c0
+RAW POINTER: 0x10a4ac
+POINTER ADDRESS: 0010a4ac
+RESOLVED FUNCTION: cmd_file_delete2
+RESOLVED ENTRY: 0010a4ac
+
+=================================================
+FUNCTION: packet_set_error
+ENTRY: 00106e90
+THUNK: true
+THUNK TARGET: packet_set_error [00108ea0]
+BODY: [[00106e90, 00106e9f]]
+
+--- DECOMPILED C ---
+
+void packet_set_error(void)
+
+{
+  (*(code *)PTR_packet_set_error_0014b740)();
+  return;
+}
+
+
+
+--- INDIRECT POINTER REFERENCES ---
+
+INSTRUCTION: 00106e94
+ASSEMBLY: ldr x17,[x16, #0x740]
+POINTER SYMBOL: PTR_packet_set_error_0014b740
+GOT SLOT: 0014b740
+RAW POINTER: 0x108ea0
+POINTER ADDRESS: 00108ea0
+RESOLVED FUNCTION: packet_set_error
+RESOLVED ENTRY: 00108ea0
+
+
+============================================
+ANALYSIS COMPLETE
+DISCOVERED FUNCTIONS: 31
+DECOMPILED FUNCTIONS: 16
+OUTPUT: C:\1\JIRITSU_RESOLVED_HANDLERS.txt
+============================================

@@ -1,0 +1,141 @@
+========== adj_cmd_set_file ==========
+29681: NAME: adj_cmd_set_file2
+29682: ENTRY: 00106590
+29683: BODY: [[00106590, 0010659f]]
+29684: SIGNATURE: undefined adj_cmd_set_file2(void)
+29685: RETURN TYPE: undefined
+29686: THUNK: true
+29687: CALLING CONVENTION: unknown
+29688: 
+29689: --- INCOMING REFERENCES ---
+29690: 0010b9e4 -> 00106590 [UNCONDITIONAL_CALL]
+29691: 
+29692: --- DISASSEMBLY ---
+29693: 00106590  adrp x16,0x14b000
+29694: 00106594  ldr x17,[x16, #0x2c0]
+29695:        -> 0014b2c0 [READ]
+29696: 00106598  add x16,x16,#0x2c0
+29697: 0010659c  br x17
+29698:        -> 0010a744 [COMPUTED_CALL]
+29699: 
+29700: --- DECOMPILED C ---
+29701: 
+29702: void adj_cmd_set_file2(void)
+29703: 
+29704: {
+29705:   (*(code *)PTR_adj_cmd_set_file2_0014b2c0)();
+29706:   return;
+29707: }
+29708: 
+29709: 
+29710: 
+29711: 
+29712: ================================================================================
+29713: FUNCTION 92 / 565
+29714: ================================================================================
+29715: NAME: mkdir
+29716: ENTRY: 001065a0
+29717: BODY: [[001065a0, 001065af]]
+29718: SIGNATURE: undefined __cdecl mkdir(char * param_1)
+29719: RETURN TYPE: undefined
+29720: THUNK: true
+29721: CALLING CONVENTION: __cdecl
+29722: 
+29723: --- INCOMING REFERENCES ---
+29724: 00107918 -> 001065a0 [UNCONDITIONAL_CALL]
+29725: 0010799c -> 001065a0 [UNCONDITIONAL_CALL]
+29726: 
+========== adj_cmd_set_file2 ==========
+29681: NAME: adj_cmd_set_file2
+29682: ENTRY: 00106590
+29683: BODY: [[00106590, 0010659f]]
+29684: SIGNATURE: undefined adj_cmd_set_file2(void)
+29685: RETURN TYPE: undefined
+29686: THUNK: true
+29687: CALLING CONVENTION: unknown
+29688: 
+29689: --- INCOMING REFERENCES ---
+29690: 0010b9e4 -> 00106590 [UNCONDITIONAL_CALL]
+29691: 
+29692: --- DISASSEMBLY ---
+29693: 00106590  adrp x16,0x14b000
+29694: 00106594  ldr x17,[x16, #0x2c0]
+29695:        -> 0014b2c0 [READ]
+29696: 00106598  add x16,x16,#0x2c0
+29697: 0010659c  br x17
+29698:        -> 0010a744 [COMPUTED_CALL]
+29699: 
+29700: --- DECOMPILED C ---
+29701: 
+29702: void adj_cmd_set_file2(void)
+29703: 
+29704: {
+29705:   (*(code *)PTR_adj_cmd_set_file2_0014b2c0)();
+29706:   return;
+29707: }
+29708: 
+29709: 
+29710: 
+29711: 
+29712: ================================================================================
+29713: FUNCTION 92 / 565
+29714: ================================================================================
+29715: NAME: mkdir
+29716: ENTRY: 001065a0
+29717: BODY: [[001065a0, 001065af]]
+29718: SIGNATURE: undefined __cdecl mkdir(char * param_1)
+29719: RETURN TYPE: undefined
+29720: THUNK: true
+29721: CALLING CONVENTION: __cdecl
+29722: 
+29723: --- INCOMING REFERENCES ---
+29724: 00107918 -> 001065a0 [UNCONDITIONAL_CALL]
+29725: 0010799c -> 001065a0 [UNCONDITIONAL_CALL]
+29726: 
+========== ExecuteSenserCommand ==========
+31156: NAME: ExecuteSenserCommand
+31157: ENTRY: 001067e0
+31158: BODY: [[001067e0, 001067ef]]
+31159: SIGNATURE: undefined __cdecl ExecuteSenserCommand(OsalPacket * param_1, DmmMgr * param_2, uint * param_3)
+31160: RETURN TYPE: undefined
+31161: THUNK: true
+31162: CALLING CONVENTION: __cdecl
+31163: 
+31164: --- INCOMING REFERENCES ---
+31165: 0010bfac -> 001067e0 [UNCONDITIONAL_CALL]
+31166: 
+31167: --- DISASSEMBLY ---
+31168: 001067e0  adrp x16,0x14b000
+31169: 001067e4  ldr x17,[x16, #0x3e8]
+31170:        -> 0014b3e8 [READ]
+31171: 001067e8  add x16,x16,#0x3e8
+31172: 001067ec  br x17
+31173:        -> 00112d74 [COMPUTED_CALL]
+31174: 
+31175: --- DECOMPILED C ---
+31176: 
+31177: void Jiritsu::CParserControl::ExecuteSenserCommand
+31178:                (OsalPacket *param_1,DmmMgr *param_2,uint *param_3)
+31179: 
+31180: {
+31181:   (*(code *)PTR_ExecuteSenserCommand_0014b3e8)();
+31182:   return;
+31183: }
+31184: 
+31185: 
+31186: 
+31187: 
+31188: ================================================================================
+31189: FUNCTION 129 / 565
+31190: ================================================================================
+31191: NAME: dlclose
+31192: ENTRY: 001067f0
+31193: BODY: [[001067f0, 001067ff]]
+31194: SIGNATURE: undefined dlclose(void)
+31195: RETURN TYPE: undefined
+31196: THUNK: true
+31197: CALLING CONVENTION: unknown
+31198: 
+31199: --- INCOMING REFERENCES ---
+31200: 0010ab5c -> 001067f0 [UNCONDITIONAL_CALL]
+31201: 00109b30 -> 001067f0 [UNCONDITIONAL_CALL]

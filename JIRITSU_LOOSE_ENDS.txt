@@ -1,0 +1,1057 @@
+==================================================
+JIRITSU LOOSE ENDS AUDIT
+PROGRAM: libJiritsu.so
+==================================================
+
+==================================================
+# release (DestroyScriptI)
+# release @ 0010c6a0 size=132
+==================================================
+----- INCOMING REFERENCES -----
+  Entry Point | EXTERNAL | block=? | caller=(data)
+  0014b310 | DATA | block=.got.plt | caller=(data)
+  0010663c | COMPUTED_CALL | block=.plt | caller=release
+  00137a24 | INDIRECTION | block=.eh_frame_hdr | caller=(data)
+  00138afc | DATA | block=.eh_frame | caller=(data)
+----- DECOMPILATION -----
+
+/* IM_JIRITSU::CImJiritsu::release() */
+
+void __thiscall IM_JIRITSU::CImJiritsu::release(CImJiritsu *this)
+
+{
+  code *pcVar1;
+  long lVar2;
+  char *pcVar3;
+  
+  if (*(long *)(this + 0x18) == 0) goto LAB_0010c700;
+  pcVar1 = (code *)dlsym(*(long *)(this + 0x18),"DestroyScriptI");
+  lVar2 = dlerror();
+  if (lVar2 == 0) {
+    if (*(long *)(this + 0x20) == 0) {
+      pcVar3 = "release: scr pointer error";
+      goto LAB_0010c6d8;
+    }
+    (*pcVar1)();
+  }
+  else {
+    pcVar3 = "release: symbol errior";
+LAB_0010c6d8:
+    jiritsu_cpp_logrec(0x84,pcVar3);
+  }
+  *(undefined8 *)(this + 0x20) = 0;
+  dlclose(*(undefined8 *)(this + 0x18));
+  *(undefined8 *)(this + 0x18) = 0;
+LAB_0010c700:
+  ramdisk_umount("/tmp/jiritsu/ramdsk_libJit",1);
+  return;
+}
+
+
+----- OUTGOING CALLS AND STRINGS -----
+  0010c6bc -> STRING "DestroyScriptI" (001367d2)
+  0010c6c0 -> dlsym (001063f0)
+  0010c6c8 -> dlerror (00106500)
+  0010c6d4 -> STRING "release: symbol errior" (001367e1)
+  0010c6dc -> jiritsu_cpp_logrec (00106750)
+  0010c6f8 -> dlclose (001067f0)
+  0010c710 -> STRING "/tmp/jiritsu/ramdsk_libJit" (00136813)
+  0010c714 -> ramdisk_umount (001068c0)
+  0010c71c -> STRING "release: scr pointer error" (001367f8)
+
+==================================================
+# cmd_high_capacity_get_file
+# cmd_high_capacity_get_file @ 0010bdf8 size=524
+==================================================
+----- INCOMING REFERENCES -----
+  Entry Point | EXTERNAL | block=? | caller=(data)
+  0014b060 | DATA | block=.got.plt | caller=(data)
+  001060dc | COMPUTED_CALL | block=.plt | caller=cmd_high_capacity_get_file
+  001379cc | INDIRECTION | block=.eh_frame_hdr | caller=(data)
+  0013898c | DATA | block=.eh_frame | caller=(data)
+  00139aab | DATA | block=.gcc_except_table | caller=(data)
+  00139ab5 | DATA | block=.gcc_except_table | caller=(data)
+  00139ac1 | DATA | block=.gcc_except_table | caller=(data)
+----- DECOMPILATION -----
+
+int cmd_high_capacity_get_file(OsalPacket *param_1)
+
+{
+  OsalPacket OVar1;
+  uint uVar2;
+  int iVar3;
+  DmmMgr *pDVar4;
+  int iVar5;
+  
+  pDVar4 = DAT_0014bc50;
+  OVar1 = *param_1;
+  if (OVar1 != (OsalPacket)0x4) {
+    if (OVar1 == (OsalPacket)0x10) {
+      DmmMgr::dmm_free(DAT_0014bc50);
+      pDVar4 = DAT_0014bc50;
+      if (*(int *)(DAT_0014bc50 + 0x1c) == 0) {
+        DmmMgr::~DmmMgr(DAT_0014bc50);
+        operator_delete(pDVar4);
+        DAT_0014bc50 = (DmmMgr *)0x0;
+        return 0x12;
+      }
+      return *(int *)(DAT_0014bc50 + 0x1c);
+    }
+    if (OVar1 != (OsalPacket)0x1) {
+      packet_set_error(param_1,0xffffff80,0);
+      return 0;
+    }
+    if (DAT_0014bc50 != (DmmMgr *)0x0) {
+      DmmMgr::~DmmMgr(DAT_0014bc50);
+      operator_delete(pDVar4);
+    }
+    if (*(short *)(param_1 + 0x26) == 0x14) {
+      pDVar4 = operator_new(0x20);
+                    /* try { // try from 0010be60 to 0010be63 has its CatchHandler @ 0010c004 */
+      DmmMgr::DmmMgr(pDVar4,0x3c8);
+    }
+    else {
+      uVar2 = DmmMgr::CheckUnitType((ulong)(uint)(*(int *)(param_1 + 4) << 1));
+      pDVar4 = operator_new(0x20);
+                    /* try { // try from 0010be88 to 0010be8b has its CatchHandler @ 0010c018 */
+      DmmMgr::DmmMgr(pDVar4,uVar2);
+    }
+    iVar3 = *(int *)(pDVar4 + 0x1c);
+    if (iVar3 == 0) {
+      iVar3 = 0x10;
+    }
+    DAT_0014bc50 = pDVar4;
+    return iVar3;
+  }
+  switch(*(undefined2 *)(param_1 + 0x26)) {
+  case 8:
+    iVar3 = adj_cmd_get_file(param_1,DAT_0014bc50,PTR_g_raw_res_size_0014afa8);
+    break;
+  default:
+    goto switchD_0010bedc_caseD_9;
+  case 10:
+    iVar3 = adj_cmd_get_file_list(param_1,DAT_0014bc50,PTR_g_raw_res_size_0014afa8);
+    break;
+  case 0xb:
+    iVar3 = adj_cmd_get_file_hash(param_1,DAT_0014bc50,PTR_g_raw_res_size_0014afa8);
+    break;
+  case 0x11:
+    iVar3 = adj_cmd_get_file2(param_1,DAT_0014bc50,PTR_g_raw_res_size_0014afa8);
+    break;
+  case 0x14:
+    jiritsu_cpp_logrec(0x84,"JIRISTU_PARSER_CONTROL");
+    iVar3 = Jiritsu::CParserControl::ExecuteSenserCommand
+                      (param_1,DAT_0014bc50,(uint *)PTR_g_raw_res_size_0014afa8);
+  }
+  if (iVar3 < 0) {
+    DmmMgr::dmm_free(DAT_0014bc50);
+    pDVar4 = DAT_0014bc50;
+    iVar5 = *(int *)(DAT_0014bc50 + 0x1c);
+    if (*(int *)(DAT_0014bc50 + 0x1c) == 0) {
+      DmmMgr::~DmmMgr(DAT_0014bc50);
+      operator_delete(pDVar4);
+      DAT_0014bc50 = (DmmMgr *)0x0;
+      iVar5 = iVar3;
+    }
+  }
+  else {
+switchD_0010bedc_caseD_9:
+    iVar5 = 0x11;
+  }
+  return iVar5;
+}
+
+
+----- OUTGOING CALLS AND STRINGS -----
+  0010be38 -> ~DmmMgr (00106c10)
+  0010be40 -> operator.delete (00106840)
+  0010be54 -> operator.new (001068a0)
+  0010be60 -> DmmMgr (00106060)
+  0010be70 -> CheckUnitType (001062a0)
+  0010be7c -> operator.new (001068a0)
+  0010be88 -> DmmMgr (00106060)
+  0010bef4 -> adj_cmd_get_file (00106f20)
+  0010bf08 -> dmm_free (00106b30)
+  0010bf1c -> ~DmmMgr (00106c10)
+  0010bf24 -> operator.delete (00106840)
+  0010bf48 -> adj_cmd_get_file_list (00107020)
+  0010bf64 -> adj_cmd_get_file_hash (00106550)
+  0010bf80 -> adj_cmd_get_file2 (001061d0)
+  0010bf90 -> STRING "JIRISTU_PARSER_CONTROL" (001140a8)
+  0010bf94 -> jiritsu_cpp_logrec (00106750)
+  0010bfac -> ExecuteSenserCommand (001067e0)
+  0010bfbc -> dmm_free (00106b30)
+  0010bfd0 -> ~DmmMgr (00106c10)
+  0010bfd8 -> operator.delete (00106840)
+  0010bff0 -> packet_set_error (00106e90)
+
+==================================================
+# ExecuteSenserCommand
+# ExecuteSenserCommand @ 00112d74 size=420
+==================================================
+----- INCOMING REFERENCES -----
+  Entry Point | EXTERNAL | block=? | caller=(data)
+  0014b3e8 | DATA | block=.got.plt | caller=(data)
+  001067ec | COMPUTED_CALL | block=.plt | caller=ExecuteSenserCommand
+  00137c74 | INDIRECTION | block=.eh_frame_hdr | caller=(data)
+  00139924 | DATA | block=.eh_frame | caller=(data)
+----- DECOMPILATION -----
+
+/* Jiritsu::CParserControl::ExecuteSenserCommand(OsalPacket*, DmmMgr*, unsigned int*) */
+
+undefined8
+Jiritsu::CParserControl::ExecuteSenserCommand(OsalPacket *param_1,DmmMgr *param_2,uint *param_3)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  uint uVar3;
+  long *plVar4;
+  code *pcVar5;
+  char *__s;
+  size_t sVar6;
+  ulong *puVar7;
+  undefined8 local_88;
+  char *local_80;
+  char *local_78;
+  ulong local_70;
+  ulong local_68;
+  ulong uStack_60;
+  ulong local_58;
+  ulong local_50;
+  uint *local_48;
+  int local_40;
+  uint uStack_3c;
+  ulong local_38;
+  ulong uStack_30;
+  ulong local_28;
+  undefined8 local_20;
+  uint *local_18;
+  long local_10;
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  puVar7 = *(ulong **)(*(long *)param_2 + 8);
+  local_38 = 0;
+  uStack_30 = 0;
+  local_28 = 0;
+  local_20 = 0;
+  local_68 = *puVar7;
+  uStack_60 = puVar7[1];
+  local_58 = puVar7[2];
+  local_50 = (ulong)(uint)puVar7[3];
+  _local_40 = CONCAT44(*(uint *)(param_2 + 0x10),*(int *)(param_1 + 0x20) + -0x1c);
+  local_48 = (uint *)((long)puVar7 + 0x1c);
+  local_10 = (ulong)*(uint *)(param_2 + 0x10) << 0x20;
+  local_18 = local_48;
+  if ((int)local_68 < 0) {
+    if ((int)local_68 == -1) {
+      uVar3 = DebugCommand((tag_ParserSensReqParam *)&local_68,(tag_ParserSensResParam *)&local_38);
+    }
+    else {
+      uVar3 = 0xa0000005;
+    }
+  }
+  else {
+    plVar4 = (long *)getImInst();
+    if ((plVar4 == (long *)0x0) || (*plVar4 == 0)) {
+      uVar3 = 0x24;
+    }
+    else {
+      lVar1 = plVar4[4];
+      pcVar5 = (code *)dlsym(plVar4[3],"SenserCommandIf");
+      __s = (char *)dlerror();
+      if (__s == (char *)0x0) {
+        uVar3 = (*pcVar5)(local_68 & 0xffffffff,(tag_ParserSensReqParam *)&local_68,&local_38,
+                          *plVar4,lVar1);
+        goto LAB_00112e8c;
+      }
+      sVar6 = strlen(__s);
+      local_88 = 0x81;
+      local_80 = "sym create err pErr";
+      local_70 = sVar6 & 0xffffffff;
+      local_78 = __s;
+      jiritsu_logrec(&local_88);
+      uVar3 = 0x102;
+    }
+    uVar3 = uVar3 | 0x10000000;
+  }
+LAB_00112e8c:
+  *puVar7 = local_38;
+  puVar7[1] = uStack_30;
+  puVar7[2] = local_28;
+  puVar2 = PTR___stack_chk_guard_0014af90;
+  *(uint *)puVar7 = uVar3;
+  *(uint *)(puVar7 + 3) = (uint)local_20;
+  *param_3 = (int)local_10 + 0x1c;
+  if (local_8 - *(long *)puVar2 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)puVar2,0);
+  }
+  return 0;
+}
+
+
+----- OUTGOING CALLS AND STRINGS -----
+  00112e08 -> getImInst (001062f0)
+  00112e24 -> STRING "SenserCommandIf" (00137715)
+  00112e28 -> dlsym (001063f0)
+  00112e30 -> dlerror (00106500)
+  00112e3c -> strlen (00106220)
+  00112e50 -> STRING "sym create err pErr" (00136af3)
+  00112e58 -> STRING "sym create err pErr" (00136af3)
+  00112e64 -> jiritsu_logrec (00107030)
+  00112ecc -> __stack_chk_fail (00106260)
+  00112ee0 -> DebugCommand (00106a40)
+
+==================================================
+# DebugCommand
+# DebugCommand @ 00112c7c size=248
+==================================================
+----- INCOMING REFERENCES -----
+  Entry Point | EXTERNAL | block=? | caller=(data)
+  0014b518 | DATA | block=.got.plt | caller=(data)
+  00106a4c | COMPUTED_CALL | block=.plt | caller=DebugCommand
+  00137c6c | INDIRECTION | block=.eh_frame_hdr | caller=(data)
+  001398f8 | DATA | block=.eh_frame | caller=(data)
+----- DECOMPILATION -----
+
+/* Jiritsu::CParserControl::DebugCommand(tag_ParserSensReqParam*, tag_ParserSensResParam*) */
+
+undefined4
+Jiritsu::CParserControl::DebugCommand
+          (tag_ParserSensReqParam *param_1,tag_ParserSensResParam *param_2)
+
+{
+  undefined *puVar1;
+  long *plVar2;
+  size_t sVar3;
+  long lVar4;
+  undefined4 uVar5;
+  undefined8 local_38;
+  undefined *local_30;
+  undefined1 *local_28;
+  undefined8 uStack_20;
+  undefined1 auStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  local_38 = 0x184;
+  local_30 = &DAT_00137703;
+  local_28 = auStack_18;
+  uStack_20 = 0;
+  jiritsu_logrec(&local_38,0);
+  plVar2 = (long *)getImInst();
+  if (plVar2 == (long *)0x0) {
+    uVar5 = 0x10000024;
+  }
+  else {
+    uVar5 = 0x10000024;
+    if (*plVar2 != 0) {
+      uVar5 = 0;
+    }
+  }
+  lVar4 = 0;
+  do {
+    *(int *)(param_2 + lVar4) = *(int *)(param_1 + lVar4) << 1;
+    lVar4 = lVar4 + 4;
+  } while (lVar4 != 0x1c);
+  snprintf(*(char **)(param_2 + 0x20),(ulong)*(uint *)(param_2 + 0x2c),"%s","DebugCommand");
+  sVar3 = strlen(*(char **)(param_2 + 0x20));
+  puVar1 = PTR___stack_chk_guard_0014af90;
+  *(int *)(param_2 + 0x28) = (int)sVar3 + 1;
+  if (local_8 - *(long *)puVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)puVar1,0);
+  }
+  return uVar5;
+}
+
+
+----- OUTGOING CALLS AND STRINGS -----
+  00112cd0 -> jiritsu_logrec (00107030)
+  00112cd4 -> getImInst (001062f0)
+  00112d18 -> STRING "DebugCommand" (00137708)
+  00112d24 -> snprintf (00106a70)
+  00112d2c -> strlen (00106220)
+  00112d50 -> __stack_chk_fail (00106260)
+
+==================================================
+# cmd_factory
+# cmd_factory @ 00109400 size=368
+==================================================
+----- INCOMING REFERENCES -----
+  Entry Point | EXTERNAL | block=? | caller=(data)
+  0014b6c8 | DATA | block=.got.plt | caller=(data)
+  00106dac | COMPUTED_CALL | block=.plt | caller=cmd_factory
+  0013791c | INDIRECTION | block=.eh_frame_hdr | caller=(data)
+  001384ec | DATA | block=.eh_frame | caller=(data)
+----- DECOMPILATION -----
+
+uint cmd_factory(long param_1,ulong *param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  undefined *__dest;
+  char *pcVar6;
+  undefined *__src;
+  int iVar7;
+  
+  iVar5 = *(int *)(param_1 + 0x2c);
+  uVar3 = *(uint *)(param_1 + 0x30);
+  if (0x100 < iVar5 + uVar3) {
+    pcVar6 = "cmd_factory: access size over";
+LAB_00109430:
+    jiritsu_cpp_logrec(0x81,pcVar6);
+LAB_00109450:
+    uVar3 = 0x201;
+    goto LAB_00109454;
+  }
+  uVar2 = *(uint *)(param_1 + 0x28);
+  uVar1 = uVar2 & 0xf;
+  if (uVar1 == 0) {
+    *param_2 = (ulong)uVar3;
+  }
+  else {
+    if (uVar1 != 1) goto LAB_00109450;
+    *param_2 = 0;
+    if ((ulong)*(uint *)(param_1 + 4) - 0x10 < (ulong)uVar3) {
+      pcVar6 = "cmd_factory: data not enogth";
+      goto LAB_00109430;
+    }
+  }
+  uVar2 = uVar2 & 0xf0;
+  if (uVar2 == 0x20) {
+    iVar7 = 0x200;
+  }
+  else if (uVar2 < 0x21) {
+    iVar7 = 0;
+    if (uVar2 != 0) {
+      if (uVar2 != 0x10) goto LAB_00109450;
+      iVar7 = 0x100;
+    }
+  }
+  else {
+    if (uVar2 != 0x30) goto LAB_00109450;
+    iVar7 = 0x300;
+  }
+  iVar4 = osal_wai_sem_tmo(0x16f84f5,0xffffffff);
+  if (iVar4 != 0) {
+    jiritsu_cpp_logrec(0x81,"cmd_factory: wai_sem");
+    uVar3 = 0x1d;
+    goto LAB_00109454;
+  }
+  if (uVar1 == 0) {
+    __src = &DAT_0014b850 + (uint)(iVar7 + iVar5);
+    __dest = (undefined *)(param_1 + 0x1c);
+LAB_00109544:
+    memcpy(__dest,__src,(ulong)uVar3);
+  }
+  else if (uVar1 == 1) {
+    __src = (undefined *)(param_1 + 0x34);
+    __dest = &DAT_0014b850 + (uint)(iVar7 + iVar5);
+    goto LAB_00109544;
+  }
+  iVar5 = osal_sig_sem(0x16f84f5);
+  if (iVar5 == 0) {
+    return 0;
+  }
+  jiritsu_cpp_logrec(0x81,"cmd_factory: sig_sem");
+  uVar3 = 0x1e;
+LAB_00109454:
+  return uVar3 | 0x10000000;
+}
+
+
+----- OUTGOING CALLS AND STRINGS -----
+  0010942c -> STRING "cmd_factory: access size over" (0011389f)
+  00109434 -> jiritsu_cpp_logrec (00106750)
+  001094b0 -> STRING "cmd_factory: data not enogth" (001138bd)
+  001094d0 -> osal_wai_sem_tmo (00106110)
+  001094e0 -> STRING "cmd_factory: wai_sem" (001138da)
+  001094e4 -> jiritsu_cpp_logrec (00106750)
+  0010950c -> osal_sig_sem (00106fb0)
+  0010951c -> STRING "cmd_factory: sig_sem" (001138ef)
+  00109520 -> jiritsu_cpp_logrec (00106750)
+  00109544 -> memcpy (00106080)
+
+==================================================
+# cmd_jiritsu_get_version
+# cmd_jiritsu_get_version @ 00109218 size=488
+==================================================
+----- INCOMING REFERENCES -----
+  Entry Point | EXTERNAL | block=? | caller=(data)
+  0014b230 | DATA | block=.got.plt | caller=(data)
+  0010647c | COMPUTED_CALL | block=.plt | caller=cmd_jiritsu_get_version
+  00137914 | INDIRECTION | block=.eh_frame_hdr | caller=(data)
+  001384ac | DATA | block=.eh_frame | caller=(data)
+----- DECOMPILATION -----
+
+undefined8 cmd_jiritsu_get_version(long param_1,ulong *param_2)
+
+{
+  undefined *puVar1;
+  uint uVar2;
+  uint uVar3;
+  int *piVar4;
+  ssize_t sVar5;
+  size_t sVar6;
+  undefined1 auStack_428 [16];
+  char *local_418;
+  undefined8 local_410;
+  undefined8 uStack_408;
+  undefined1 auStack_400 [1008];
+  undefined1 local_10;
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  local_410 = 0;
+  uStack_408 = 0;
+  memset(auStack_400,0,0x3f1);
+  *(undefined4 *)(param_1 + 0x18) = 4;
+  *param_2 = 4;
+  uVar2 = open("/tmp/jiritsu/ver.txt",0);
+  if ((int)uVar2 < 0) {
+    piVar4 = __errno_location();
+    if (*piVar4 == 2) {
+      jiritsu_cppdump_logrec
+                (0x84,"cmd_jiritsu_get_version: file non-existent",(uchar *)"/tmp/jiritsu/ver.txt",
+                 0x14);
+      uVar3 = 6;
+    }
+    else {
+      jiritsu_cpp_logrec(0x81,"cmd_jiritsu_get_version: open err fd_mem = %d",uVar2);
+      jiritsu_cppdump_logrec
+                (0x84,"cmd_jiritsu_get_version: file",(uchar *)"/tmp/jiritsu/ver.txt",0x14);
+      uVar3 = 8;
+    }
+  }
+  else {
+    sVar5 = read(uVar2,&local_410,0x401);
+    close(uVar2);
+    if ((int)(uint)sVar5 < 0) {
+      jiritsu_cpp_logrec(0x81,"cmd_jiritsu_get_version: read err fd_file = %d",(uint)sVar5);
+      uVar3 = 10;
+    }
+    else {
+      local_10 = 0;
+      sys_split(&local_410,&DAT_0011383b,auStack_428,3);
+      sVar6 = strlen(local_418);
+      if ((int)sVar6 == 0) {
+        jiritsu_cpp_logrec(0x81,"cmd_jiritsu_get_version: split err");
+        uVar3 = 0x1a;
+      }
+      else {
+        uVar2 = (int)sVar6 + 4;
+        if (uVar2 < 0x131) {
+          memset((void *)(param_1 + 0x1c),0,(ulong)uVar2);
+          memcpy((void *)(param_1 + 0x20),local_418,sVar6 & 0xffffffff);
+          uVar3 = 0;
+          *param_2 = (ulong)uVar2;
+          goto LAB_001092b8;
+        }
+        jiritsu_cpp_logrec(0x81,"cmd_jiritsu_get_version: Response DataSize over err SIZE = %d",
+                           uVar2);
+        uVar3 = 0xf;
+      }
+    }
+  }
+  uVar3 = uVar3 | 0x10000000;
+LAB_001092b8:
+  puVar1 = PTR___stack_chk_guard_0014af90;
+  *(uint *)(param_1 + 0x1c) = uVar3;
+  if (local_8 - *(long *)puVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)puVar1,0);
+  }
+  return 0;
+}
+
+
+----- OUTGOING CALLS AND STRINGS -----
+  00109260 -> memset (00106460)
+  00109278 -> STRING "/tmp/jiritsu/ver.txt" (00113780)
+  0010927c -> open (001062e0)
+  00109288 -> __errno_location (00106bb0)
+  0010929c -> STRING "/tmp/jiritsu/ver.txt" (00113780)
+  001092a8 -> STRING "cmd_jiritsu_get_version: file non-existent" (00113795)
+  001092ac -> jiritsu_cppdump_logrec (00106a20)
+  001092d4 -> __stack_chk_fail (00106260)
+  001092e4 -> STRING "cmd_jiritsu_get_version: open err fd_mem = %d" (001137c0)
+  001092e8 -> jiritsu_cpp_logrec (00106150)
+  001092f0 -> STRING "/tmp/jiritsu/ver.txt" (00113780)
+  001092fc -> STRING "cmd_jiritsu_get_version: file" (001137ee)
+  00109300 -> jiritsu_cppdump_logrec (00106a20)
+  00109318 -> read (00106620)
+  00109324 -> close (00106ca0)
+  00109338 -> STRING "cmd_jiritsu_get_version: read err fd_file = %d" (0011380c)
+  0010933c -> jiritsu_cpp_logrec (00106150)
+  00109360 -> sys_split (001067b0)
+  0010936c -> strlen (00106220)
+  00109380 -> STRING "cmd_jiritsu_get_version: split err" (0011383e)
+  00109384 -> jiritsu_cpp_logrec (00106750)
+  001093a4 -> STRING "cmd_jiritsu_get_version: Response DataSize over err SIZE = %d" (00113861)
+  001093a8 -> jiritsu_cpp_logrec (00106150)
+  001093c4 -> memset (00106460)
+  001093d4 -> memcpy (00106080)
+
+==================================================
+# libCommuTalk
+# libCommuTalk @ 00112f18 size=360
+==================================================
+----- INCOMING REFERENCES -----
+  Entry Point | EXTERNAL | block=? | caller=(data)
+  0014b298 | DATA | block=.got.plt | caller=(data)
+  0010654c | COMPUTED_CALL | block=.plt | caller=libCommuTalk
+  00137c7c | INDIRECTION | block=.eh_frame_hdr | caller=(data)
+  00139960 | DATA | block=.eh_frame | caller=(data)
+----- DECOMPILATION -----
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void libCommuTalk(uchar *param_1,uchar *param_2,int param_3)
+
+{
+  int iVar1;
+  EVP_MD_CTX *ctx;
+  EVP_MD *type;
+  EVP_CIPHER_CTX *ctx_00;
+  EVP_CIPHER *cipher;
+  uint local_50;
+  int local_4c;
+  char local_48 [8];
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  uchar auStack_28 [32];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  local_50 = 0;
+  local_48 = (char  [8])s_jiritsu_team_00137725._0_8_;
+  uStack_40 = ram0x0013772d;
+  local_38 = DAT_00137735;
+  uStack_30 = DAT_0013773d;
+  ctx = (EVP_MD_CTX *)EVP_MD_CTX_new();
+  if (ctx == (EVP_MD_CTX *)0x0) {
+    iVar1 = 1;
+  }
+  else {
+    type = EVP_sha256();
+    iVar1 = EVP_DigestInit_ex(ctx,type,(ENGINE *)0x0);
+    if ((iVar1 == 1) && (iVar1 = EVP_DigestUpdate(ctx,local_48,0x10), iVar1 == 1)) {
+      iVar1 = EVP_DigestFinal_ex(ctx,auStack_28,&local_50);
+    }
+    EVP_MD_CTX_free(ctx);
+  }
+  local_4c = 0;
+  ctx_00 = EVP_CIPHER_CTX_new();
+  if (ctx_00 != (EVP_CIPHER_CTX *)0x0) {
+    if (iVar1 == 1) {
+      cipher = EVP_aes_256_ctr();
+      iVar1 = EVP_EncryptInit_ex(ctx_00,cipher,(ENGINE *)0x0,auStack_28,(uchar *)&local_38);
+      if (iVar1 == 1) {
+        iVar1 = EVP_EncryptUpdate(ctx_00,param_2,&local_4c,param_1,param_3);
+        if (iVar1 == 1) {
+          EVP_DecryptFinal_ex(ctx_00,param_2 + local_4c,&local_4c);
+        }
+      }
+    }
+    EVP_CIPHER_CTX_free(ctx_00);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+  }
+  return;
+}
+
+
+----- OUTGOING CALLS AND STRINGS -----
+  00112f58 -> STRING "jiritsu team" (00137725)
+  00112f68 -> EVP_MD_CTX_new (00106730)
+  00112f74 -> EVP_sha256 (00106e60)
+  00112f84 -> EVP_DigestInit_ex (00106180)
+  00112fa0 -> EVP_DigestUpdate (00106a80)
+  00112fbc -> EVP_DigestFinal_ex (00106490)
+  00112fc8 -> EVP_MD_CTX_free (00106d80)
+  00112fd0 -> EVP_CIPHER_CTX_new (00106120)
+  00112fe4 -> EVP_aes_256_ctr (00106340)
+  00112ffc -> EVP_EncryptInit_ex (00106de0)
+  00113020 -> EVP_EncryptUpdate (00106a00)
+  0011303c -> EVP_DecryptFinal_ex (001064a0)
+  00113044 -> EVP_CIPHER_CTX_free (00106930)
+  00113060 -> __stack_chk_fail (00106260)
+
+==================================================
+# libCommuMD5
+# libCommuMD5 @ 00113080 size=196
+==================================================
+----- INCOMING REFERENCES -----
+  Entry Point | EXTERNAL | block=? | caller=(data)
+  0014b340 | DATA | block=.got.plt | caller=(data)
+  0010669c | COMPUTED_CALL | block=.plt | caller=libCommuMD5
+  00137c84 | INDIRECTION | block=.eh_frame_hdr | caller=(data)
+  00139994 | DATA | block=.eh_frame | caller=(data)
+----- DECOMPILATION -----
+
+void libCommuMD5(void *param_1,uint param_2)
+
+{
+  int iVar1;
+  EVP_MD_CTX *ctx;
+  EVP_MD *type;
+  uint local_c;
+  long local_8;
+  
+  local_c = 0;
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  ctx = (EVP_MD_CTX *)EVP_MD_CTX_new(PTR___stack_chk_guard_0014af90,0);
+  if (ctx != (EVP_MD_CTX *)0x0) {
+    type = EVP_sha256();
+    iVar1 = EVP_DigestInit_ex(ctx,type,(ENGINE *)0x0);
+    if ((iVar1 == 1) && (iVar1 = EVP_DigestUpdate(ctx,param_1,(ulong)param_2), iVar1 == 1)) {
+      EVP_DigestFinal_ex(ctx,&DAT_0014bc6e,&local_c);
+    }
+    EVP_MD_CTX_free(ctx);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(&DAT_0014bc6e,local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+  }
+  return;
+}
+
+
+----- OUTGOING CALLS AND STRINGS -----
+  001130b8 -> EVP_MD_CTX_new (00106730)
+  001130c4 -> EVP_sha256 (00106e60)
+  001130d4 -> EVP_DigestInit_ex (00106180)
+  001130ec -> EVP_DigestUpdate (00106a80)
+  00113104 -> EVP_DigestFinal_ex (00106490)
+  0011310c -> EVP_MD_CTX_free (00106d80)
+  0011312c -> __stack_chk_fail (00106260)
+
+==================================================
+# ExecShellNew
+# ExecShellNew @ 001073d4 size=212
+==================================================
+----- INCOMING REFERENCES -----
+  Entry Point | EXTERNAL | block=? | caller=(data)
+  0014b780 | DATA | block=.got.plt | caller=(data)
+  00106f1c | COMPUTED_CALL | block=.plt | caller=ExecShellNew
+  001377ac | INDIRECTION | block=.eh_frame_hdr | caller=(data)
+  00137df0 | DATA | block=.eh_frame | caller=(data)
+----- DECOMPILATION -----
+
+/* CShellExecute::ExecShellNew(char*) */
+
+void CShellExecute::ExecShellNew(char *param_1)
+
+{
+  __pid_t _Var1;
+  uint uVar2;
+  uint local_5c;
+  char *local_58;
+  undefined *local_50;
+  char *local_48;
+  undefined8 uStack_40;
+  long local_8;
+  
+  uStack_40 = 0;
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  local_58 = "/bin/sh";
+  local_50 = &DAT_00113180;
+  local_48 = param_1;
+  _Var1 = fork();
+  if (-1 < _Var1) {
+    if (_Var1 != 0) {
+      _Var1 = waitpid(_Var1,(int *)&local_5c,0);
+      if (_Var1 < 0) {
+        uVar2 = 0x10000002;
+      }
+      else if ((local_5c & 0x7f) == 0) {
+        uVar2 = local_5c >> 8 & 0xff;
+      }
+      else {
+        uVar2 = 0x10000003;
+        if ((int)((long)((ulong)((local_5c & 0x7f) + 1) << 0x38) >> 0x39) < 1) {
+          uVar2 = 0x10000004;
+        }
+      }
+      if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+        __stack_chk_fail(uVar2,local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+      }
+      return;
+    }
+    execv(local_58,&local_58);
+  }
+                    /* WARNING: Subroutine does not return */
+  _exit(-1);
+}
+
+
+----- OUTGOING CALLS AND STRINGS -----
+  00107400 -> STRING "/bin/sh" (00113178)
+  00107410 -> fork (00106c70)
+  00107420 -> _exit (001065c0)
+  00107428 -> STRING "/bin/sh" (00113178)
+  00107430 -> execv (001061a0)
+  00107440 -> waitpid (00106270)
+  00107470 -> __stack_chk_fail (00106260)
+
+==================================================
+# sys_tar_process
+# sys_tar_process @ 001083c0 size=272
+==================================================
+----- INCOMING REFERENCES -----
+  Entry Point | EXTERNAL | block=? | caller=(data)
+  0014b4f0 | DATA | block=.got.plt | caller=(data)
+  001069fc | COMPUTED_CALL | block=.plt | caller=sys_tar_process
+  00137894 | INDIRECTION | block=.eh_frame_hdr | caller=(data)
+  00138258 | DATA | block=.eh_frame | caller=(data)
+----- DECOMPILATION -----
+
+undefined4 sys_tar_process(int param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  uint uVar1;
+  char *pcVar2;
+  undefined4 uVar3;
+  char local_208 [512];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  local_208[0] = '\0';
+  local_208[1] = '\0';
+  local_208[2] = '\0';
+  local_208[3] = '\0';
+  local_208[4] = '\0';
+  local_208[5] = '\0';
+  local_208[6] = '\0';
+  local_208[7] = '\0';
+  local_208[8] = '\0';
+  local_208[9] = '\0';
+  local_208[10] = '\0';
+  local_208[0xb] = '\0';
+  local_208[0xc] = '\0';
+  local_208[0xd] = '\0';
+  local_208[0xe] = '\0';
+  local_208[0xf] = '\0';
+  memset(local_208 + 0x10,0,0x1f0);
+  if (param_1 == 0) {
+    pcVar2 = "busybox tar xpf %s ./ -C %s";
+  }
+  else {
+    if (param_1 != 1) {
+      uVar3 = 0x10000201;
+      goto LAB_00108418;
+    }
+    pcVar2 = "busybox tar cf %s ./ -C %s";
+  }
+  __snprintf_chk(local_208,0x200,1,0x200,pcVar2,param_3,param_2);
+  uVar1 = CShellExecute::ExecShellNew(local_208);
+  uVar3 = 0;
+  if (uVar1 != 0) {
+    jiritsu_cpp_logrec(0x81,"ExecShell err(NULL) ret = 0x%x",uVar1);
+    uVar3 = 0x10000010;
+    if (param_1 != 0) {
+      uVar3 = 0x10000022;
+    }
+  }
+LAB_00108418:
+  sync();
+  if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_0014af90,
+                     local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+  }
+  return uVar3;
+}
+
+
+----- OUTGOING CALLS AND STRINGS -----
+  00108400 -> memset (00106460)
+  00108418 -> sync (001063c0)
+  00108434 -> __stack_chk_fail (00106260)
+  00108444 -> STRING "busybox tar xpf %s ./ -C %s" (001133ec)
+  00108458 -> __snprintf_chk (00106530)
+  00108460 -> ExecShellNew (00106f10)
+  00108478 -> STRING "ExecShell err(NULL) ret = 0x%x" (00113423)
+  0010847c -> jiritsu_cpp_logrec (00106150)
+  001084a8 -> STRING "busybox tar cf %s ./ -C %s" (00113408)
+
+==================================================
+# JIRITSU AREA FILE TABLE (34 entries) @ 0x14aaf0
+==================================================
+[00] id=0x10 ( 16) | ptr=0x00114220 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_AWB32_CHK.bin"
+[01] id=0x11 ( 17) | ptr=0x00114262 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_AWB58_CHK.bin"
+[02] id=0x12 ( 18) | ptr=0x001142A4 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_AWB_ADJ_ND.bin"
+[03] id=0x13 ( 19) | ptr=0x001142E7 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_AWB_CALC_CORR.bin"
+[04] id=0x14 ( 20) | ptr=0x0011432D | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_DEVICE_SET_MANUAL_OFF.bin"
+[05] id=0x15 ( 21) | ptr=0x0011437B | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_DEVICE_SET_MANUAL_ON_LM_AWB.bin"
+[06] id=0x16 ( 22) | ptr=0x001143CF | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_DEVICE_SET_MANUAL_ON_LM_AWB_KIJUN.bin"
+[07] id=0x17 ( 23) | ptr=0x00114429 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_DEVICE_SET_MANUAL_ON_ND.bin"
+[08] id=0x18 ( 24) | ptr=0x00114479 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_DEVICE_SET_MANUAL_ON_STRB.bin"
+[09] id=0x19 ( 25) | ptr=0x001144CB | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_GAWAKU_CHK_9CHART.bin"
+[10] id=0x1A ( 26) | ptr=0x00114515 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_HUEGAIN32_CALC_CORR.bin"
+[11] id=0x1B ( 27) | ptr=0x00114561 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_LMAT_ADJ.bin"
+[12] id=0x1C ( 28) | ptr=0x001145A2 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_LMAT_CALC_COLOR_CORR.bin"
+[13] id=0x1D ( 29) | ptr=0x001145EF | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_LMAT_GET_COLOR_DATA.bin"
+[14] id=0x1E ( 30) | ptr=0x0011463B | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_LMAT_GET_SHD_DATA.bin"
+[15] id=0x1F ( 31) | ptr=0x00114685 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_STRB.bin"
+[16] id=0x20 ( 32) | ptr=0x001146C2 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_LMAT_CALC_MINIRAW_COLOR_CORR.bin"
+[17] id=0x21 ( 33) | ptr=0x00114717 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_AWB32_CALC_CORR.bin"
+[18] id=0x22 ( 34) | ptr=0x0011475F | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_AWB58_CALC_CORR.bin"
+[19] id=0x23 ( 35) | ptr=0x001147A7 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_DEVICE_SET_MANUAL_ON_EQUIP.bin"
+[20] id=0x30 ( 48) | ptr=0x001147FA | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_AWB_GET_CORR.bin"
+[21] id=0x31 ( 49) | ptr=0x0011483F | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_AWB_GET_PARAM.bin"
+[22] id=0x32 ( 50) | ptr=0x00114885 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_AWB_GET_PARAM_ND.bin"
+[23] id=0x33 ( 51) | ptr=0x001148CE | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_AWB32_CHK_GET_PARAM.bin"
+[24] id=0x34 ( 52) | ptr=0x0011491A | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_AWB58_CHK_GET_PARAM.bin"
+[25] id=0x35 ( 53) | ptr=0x00114966 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_HUEGAIN32_GET_CORR.bin"
+[26] id=0x36 ( 54) | ptr=0x001149B1 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_HUEGAIN32_GET_PARAM.bin"
+[27] id=0x37 ( 55) | ptr=0x001149FD | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_LMAT_GET_COLOR_CORR.bin"
+[28] id=0x38 ( 56) | ptr=0x00114A49 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_LMAT_GET_PARAM.bin"
+[29] id=0x39 ( 57) | ptr=0x00114A90 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_LMAT_GET_PARAM_COLOR.bin"
+[30] id=0x3A ( 58) | ptr=0x00114ADD | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_LMAT_GET_PARAM_SHD.bin"
+[31] id=0x3B ( 59) | ptr=0x00114B28 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_LMAT_GET_MINIRAW_COLOR_CORR.bin"
+[32] id=0x3C ( 60) | ptr=0x00114B7C | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_AWB32_GET_CORR.bin"
+[33] id=0x3D ( 61) | ptr=0x00114BC3 | "/tmp/jiritsu/Cam_AdjustGuide_Files/Res_Files/RES_CC_AWB58_GET_CORR.bin"
+
+==================================================
+# COMMAND NAME STRINGS (JIRITSU_/JIRISTU_) AND XREFS
+==================================================
+
+0010265b | "_ZN10IM_JIRITSU10CImJiritsuC1Ev"
+
+0010267b | "_ZN10IM_JIRITSU10CImJiritsu4initEv"
+
+001026ee | "_ZN10IM_JIRITSU10CImJiritsu4exitEv"
+
+00102711 | "_ZN10IM_JIRITSU10CImJiritsuD1Ev"
+
+0010273d | "_ZN10IM_JIRITSU10CImJiritsu3susEv"
+
+0010276b | "_ZN10IM_JIRITSU10CImJiritsu3resEv"
+
+001027b6 | "_ZN10IM_JIRITSU10CImJiritsu10jit_threadEPv"
+
+00102c04 | "_ZN10IM_JIRITSU10CImJiritsu4stopEv"
+
+00102c42 | "_ZN10IM_JIRITSU10CImJiritsu3runEPKc"
+
+001030af | "_ZN10IM_JIRITSU10CImJiritsuC2Ev"
+
+001030cf | "_ZN10IM_JIRITSU10CImJiritsu5inactEv"
+
+001030f3 | "_ZN10IM_JIRITSU10CImJiritsu3actEv"
+
+00103115 | "_ZN10IM_JIRITSU10CImJiritsu3reqEjNS0_11IMJ_REQUESTEPKcS3_S3_j"
+
+001031b3 | "_ZN10IM_JIRITSU10CImJiritsu7releaseEv"
+
+001031e7 | "_ZN10IM_JIRITSU10CImJiritsuD2Ev"
+
+001140a8 | "JIRISTU_PARSER_CONTROL"
+   XREF 0010bf90 | PARAM | block=.text | in=cmd_high_capacity_get_file
+
+001140cd | "JIRITSU_MODE"
+   XREF 0010c074 | PARAM | block=.text | in=(data/table)
+
+001140da | "JIRITSU_MOUNT"
+   XREF 0010c0c4 | PARAM | block=.text | in=(data/table)
+
+001140e8 | "JIRITSU_FORMAT"
+   XREF 0010c0e0 | PARAM | block=.text | in=(data/table)
+
+001140f7 | "JIRITSU_START"
+   XREF 0010c0fc | PARAM | block=.text | in=(data/table)
+
+00114105 | "JIRITSU_DEBUG"
+   XREF 0010c118 | PARAM | block=.text | in=(data/table)
+
+00114113 | "JIRITSU_FIRMUP"
+   XREF 0010c134 | PARAM | block=.text | in=(data/table)
+
+00114122 | "JIRITSU_SET_FILE"
+   XREF 0010c150 | PARAM | block=.text | in=(data/table)
+
+00114133 | "JIRITSU_GET_FILE"
+   XREF 0010c15c | PARAM | block=.text | in=(data/table)
+
+00114144 | "JIRISTU_FILE_DELETE"
+   XREF 0010c178 | PARAM | block=.text | in=(data/table)
+
+00114158 | "JIRISTU_GET_FILELIST"
+   XREF 0010c194 | PARAM | block=.text | in=(data/table)
+
+0011416d | "JIRISTU_GET_FILE_HASH"
+   XREF 0010c1a0 | PARAM | block=.text | in=(data/table)
+
+00114183 | "JIRITSU_COMPARE_MEDIA"
+   XREF 0010c1ac | PARAM | block=.text | in=(data/table)
+
+00114199 | "JIRISTU_GET_VERSION"
+   XREF 0010c1bc | PARAM | block=.text | in=(data/table)
+
+001141ad | "JIRITSU_FACTORY"
+   XREF 0010c1dc | PARAM | block=.text | in=(data/table)
+
+001141bd | "JIRITSU_SET_FILE_PATH"
+   XREF 0010c1f8 | PARAM | block=.text | in=(data/table)
+
+001141d3 | "JIRITSU_SET_FILE2"
+   XREF 0010c204 | PARAM | block=.text | in=(data/table)
+
+001141e5 | "JIRITSU_GET_FILE2"
+   XREF 0010c210 | PARAM | block=.text | in=(data/table)
+
+001141f7 | "JIRISTU_FILE_DELETE2"
+   XREF 0010c21c | PARAM | block=.text | in=(data/table)
+
+0013200f | "@JIRITSU_MODE"
+
+00132057 | "@JIRITSU_MOUNT"
+
+0013209f | "@JIRITSU_FORMAT"
+
+001320e7 | "@JIRITSU_START"
+
+0013212f | "@JIRITSU_DEBUG"
+
+00132177 | "@JIRITSU_FIRMUP"
+
+001321bf | "@JIRITSU_SET_FILE"
+
+00132207 | "@JIRITSU_GET_FILE"
+
+0013224e | "	@JIRITSU_FILE_DELETE"
+
+00132296 | "
+@JIRITSU_GET_FILELIST"
+
+001322df | "@JIRITSU_GET_FILE_HASH"
+
+00132327 | "@JIRITSU_COMPARE_MEDIA"
+
+0013236e | "@JIRITSU_GET_VERSION"
+
+001323b7 | "@JIRITSU_FACTORY"
+
+001323ff | "@JIRITSU_SET_FILE_PATH"
+
+00132447 | "@JIRITSU_SET_FILE2"
+
+0013248f | "@JIRITSU_GET_FILE2"
+
+001324d7 | "@JIRITSU_FILE_DELETE2"
+
+00132520 | "JIRITSU_TEST_UI_VIEW"
+
+00132568 | "JIRITSU_PARSER_CONTROL"

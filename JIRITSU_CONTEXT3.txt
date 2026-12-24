@@ -1,0 +1,1537 @@
+========== FUNCTION 0010c73c ==========
+50662: ================================================================================
+50663: FUNCTION 355 / 565
+50664: ================================================================================
+50665: NAME: jit_thread
+50666: ENTRY: 0010c73c
+50667: BODY: [[0010c73c, 0010d1c7]]
+50668: SIGNATURE: undefined __thiscall jit_thread(CImJiritsu * this, void * param_1)
+50669: RETURN TYPE: undefined
+50670: THUNK: false
+50671: CALLING CONVENTION: __thiscall
+50672: 
+50673: --- INCOMING REFERENCES ---
+50674: Entry Point -> 0010c73c [EXTERNAL]
+50675: 0014b0e8 -> 0010c73c [DATA]
+50676: 001061ec -> 0010c73c [COMPUTED_CALL]
+50677: 00137a34 -> 0010c73c [INDIRECTION]
+50678: 00138b48 -> 0010c73c [DATA]
+50679: 
+50680: --- DISASSEMBLY ---
+50681: 0010c73c  mov x12,#0x2c10
+50682: 0010c740  sub sp,sp,x12
+50683: 0010c744  stp x29,x30,[sp]
+50684:        -> Stack[-0x2c10] [WRITE]
+50685: 0010c748  mov x29,sp
+50686: 0010c74c  stp x21,x22,[sp, #0x20]
+50687:        -> Stack[-0x2bf0] [WRITE]
+50688: 0010c750  adrp x21,0x14a000
+50689: 0010c754  stp x19,x20,[sp, #0x10]
+50690:        -> Stack[-0x2c00] [WRITE]
+50691: 0010c758  mov x19,x0
+50692: 0010c75c  mov x20,x1
+50693: 0010c760  ldr x0,[x21, #0xf90]
+50694:        -> 0014af90 [READ]
+50695: 0010c764  stp x23,x24,[sp, #0x30]
+50696:        -> Stack[-0x2be0] [WRITE]
+50697: 0010c768  add x23,sp,#0x208
+50698: 0010c76c  stp x25,x26,[sp, #0x40]
+50699:        -> Stack[-0x2bd0] [WRITE]
+50700: 0010c770  adrp x26,0x136000
+50701: 0010c774  mov w25,w20
+50702: 0010c778  stp x27,x28,[sp, #0x50]
+50703:        -> Stack[-0x2bc0] [WRITE]
+50704: 0010c77c  add x26,x26,#0x86e
+50705: 0010c780  ldr x1,[x0]
+50706:        -> 0014c0c8 [READ]
+50707: 0010c784  str x1,[sp, #0x2c08]
+50708:        -> Stack[-0x8] [WRITE]
+50709: 0010c788  mov x1,#0x0
+50710: 0010c78c  mov w0,#0x0
+50711: 0010c790  adrp x1,0x136000
+50712: 0010c794  add x1,x1,#0x83b
+50713:        -> 0013683b [PARAM]
+50714: 0010c798  bl 0x0010c2a4
+50715:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+50716: 0010c79c  mov x2,#0x1a48
+50717: 0010c7a0  mov w0,#0x2
+50718: 0010c7a4  str w0,[x19, #0x8]
+50719: 0010c7a8  add x28,sp,x2
+50720: 0010c7ac  mov w0,#0xffffff84
+50721: 0010c7b0  adrp x1,0x136000
+50722: 0010c7b4  add x1,x1,#0x850
+50723:        -> 00136850 [PARAM]
+50724: 0010c7b8  bl 0x00106750
+50725:        -> 00106750 [UNCONDITIONAL_CALL]
+50726: 0010c7bc  mov w2,w20
+50727: 0010c7c0  adrp x1,0x136000
+50728: 0010c7c4  add x1,x1,#0x85c
+50729:        -> 0013685c [PARAM]
+50730: 0010c7c8  mov w0,#0xffffff84
+50731: 0010c7cc  bl 0x00106150
+50732:        -> 00106150 [UNCONDITIONAL_CALL]
+50733: 0010c7d0  bl 0x00106450
+50734:        -> 00106450 [UNCONDITIONAL_CALL]
+50735: 0010c7d4  mov x1,#0x1
+50736: 0010c7d8  bl 0x001066a0
+50737:        -> 001066a0 [UNCONDITIONAL_CALL]
+50738: 0010c7dc  str x21,[sp, #0x68]
+50739:        -> Stack[-0x2ba8] [WRITE]
+50740: 0010c7e0  ldr w0,[x19, #0x8]
+50741: 0010c7e4  cmp w0,#0x7
+50742: 0010c7e8  b.eq 0x0010d168
+50743:        -> 0010d168 [CONDITIONAL_JUMP]
+50744: 0010c7ec  mov w2,w25
+50745: 0010c7f0  mov x1,x26
+50746:        -> 0013686e [PARAM]
+50747: 0010c7f4  mov w0,#0xffffff84
+50748: 0010c7f8  bl 0x00106150
+50749:        -> 00106150 [UNCONDITIONAL_CALL]
+50750: 0010c7fc  mov w2,#0xffffffff
+50751: 0010c800  add x1,sp,#0x80
+50752: 0010c804  mov w0,w25
+50753: 0010c808  bl 0x00106580
+50754:        -> 00106580 [UNCONDITIONAL_CALL]
+50755: 0010c80c  mov w2,w0
+50756: 0010c810  cbz w0,0x0010c828
+50757:        -> 0010c828 [CONDITIONAL_JUMP]
+50758: 0010c814  adrp x1,0x136000
+50759: 0010c818  mov w0,#0xffffff81
+50760: 0010c81c  add x1,x1,#0x87d
+50761:        -> 0013687d [PARAM]
+50762: 0010c820  bl 0x00106150
+50763:        -> 00106150 [UNCONDITIONAL_CALL]
+50764: 0010c824  b 0x0010c7e0
+50765:        -> 0010c7e0 [UNCONDITIONAL_JUMP]
+50766: 0010c828  ldr x20,[sp, #0x80]
+50767:        -> Stack[-0x2b90] [READ]
+50768: 0010c82c  mov w0,#0x9
+50769: 0010c830  str w0,[x19, #0x8]
+50770: 0010c834  cbnz x20,0x0010c84c
+50771:        -> 0010c84c [CONDITIONAL_JUMP]
+50772: 0010c838  adrp x1,0x136000
+50773: 0010c83c  mov w0,#0xffffff81
+50774: 0010c840  add x1,x1,#0x88d
+50775:        -> 0013688d [PARAM]
+50776: 0010c844  bl 0x00106750
+50777:        -> 00106750 [UNCONDITIONAL_CALL]
+50778: 0010c848  b 0x0010c7e0
+50779:        -> 0010c7e0 [UNCONDITIONAL_JUMP]
+50780: 0010c84c  ldr w0,[x20]
+50781: 0010c850  cmp w0,#0x2
+50782: 0010c854  b.eq 0x0010cff0
+50783:        -> 0010cff0 [CONDITIONAL_JUMP]
+50784: 0010c858  cmp w0,#0x3
+50785: 0010c85c  b.eq 0x0010d144
+50786:        -> 0010d144 [CONDITIONAL_JUMP]
+50787: 0010c860  cmp w0,#0x1
+50788: 0010c864  b.ne 0x0010d160
+50789:        -> 0010d160 [CONDITIONAL_JUMP]
+50790: 0010c868  mov w0,#0x0
+50791: 0010c86c  adrp x1,0x136000
+50792: 0010c870  add x1,x1,#0x89c
+50793:        -> 0013689c [PARAM]
+50794: 0010c874  bl 0x0010c2a4
+50795:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+50796: 0010c878  adrp x22,0x113000
+50797: 0010c87c  mov w1,#0x0
+50798: 0010c880  add x0,x22,#0x197
+50799:        -> 00113197 [PARAM]
+50800: 0010c884  bl 0x001062e0
+50801:        -> 001062e0 [UNCONDITIONAL_CALL]
+50802: 0010c888  mov w21,w0
+50803: 0010c88c  tbz w0,#0x1f,0x0010c8a8
+50804:        -> 0010c8a8 [CONDITIONAL_JUMP]
+50805: 0010c890  adrp x1,0x136000
+50806: 0010c894  add x1,x1,#0x8b5
+50807:        -> 001368b5 [PARAM]
+50808: 0010c898  mov w0,#0xffffff84
+50809: 0010c89c  bl 0x00106750
+50810:        -> 00106750 [UNCONDITIONAL_CALL]
+50811: 0010c8a0  mov w0,#0x7
+50812: 0010c8a4  b 0x0010c960
+50813:        -> 0010c960 [UNCONDITIONAL_JUMP]
+50814: 0010c8a8  add x1,sp,#0x88
+50815: 0010c8ac  bl 0x00113158
+50816:        -> 00113158 [UNCONDITIONAL_CALL]
+50817: 0010c8b0  cbz w0,0x0010c8c0
+50818:        -> 0010c8c0 [CONDITIONAL_JUMP]
+50819: 0010c8b4  adrp x1,0x113000
+50820: 0010c8b8  add x1,x1,#0x1a2
+50821:        -> 001131a2 [PARAM]
+50822: 0010c8bc  b 0x0010c898
+50823:        -> 0010c898 [UNCONDITIONAL_JUMP]
+50824: 0010c8c0  mov w0,w21
+50825: 0010c8c4  bl 0x00106ca0
+50826:        -> 00106ca0 [UNCONDITIONAL_CALL]
+50827: 0010c8c8  adrp x21,0x113000
+50828: 0010c8cc  add x1,sp,#0x108
+50829: 0010c8d0  add x0,x21,#0x485
+50830:        -> 00113485 [PARAM]
+50831: 0010c8d4  bl 0x00113148
+50832:        -> 00113148 [UNCONDITIONAL_CALL]
+50833: 0010c8d8  cbnz w0,0x0010c944
+50834:        -> 0010c944 [CONDITIONAL_JUMP]
+50835: 0010c8dc  ldr w0,[sp, #0x118]
+50836:        -> Stack[-0x2af8] [READ]
+50837: 0010c8e0  and w0,w0,#0xf000
+50838: 0010c8e4  cmp w0,#0x4, LSL #12
+50839: 0010c8e8  b.ne 0x0010c944
+50840:        -> 0010c944 [CONDITIONAL_JUMP]
+50841: 0010c8ec  mov w0,#0x0
+50842: 0010c8f0  add x21,x21,#0x485
+50843: 0010c8f4  adrp x1,0x136000
+50844: 0010c8f8  add x1,x1,#0x8c6
+50845:        -> 001368c6 [PARAM]
+50846: 0010c8fc  bl 0x0010c2a4
+50847:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+50848: 0010c900  adrp x0,0x113000
+50849: 0010c904  mov x1,x21
+50850:        -> 00113485 [PARAM]
+50851: 0010c908  add x0,x0,#0x4af
+50852:        -> 001134af [PARAM]
+50853: 0010c90c  bl 0x00106130
+50854:        -> 00106130 [UNCONDITIONAL_CALL]
+50855: 0010c910  cbnz w0,0x0010c968
+50856:        -> 0010c968 [CONDITIONAL_JUMP]
+50857: 0010c914  mov w0,#0x1
+50858: 0010c918  adrp x1,0x136000
+50859: 0010c91c  add x1,x1,#0x8ec
+50860:        -> 001368ec [PARAM]
+50861: 0010c920  bl 0x0010c2a4
+50862:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+50863: 0010c924  adrp x0,0x136000
+50864: 0010c928  add x1,sp,#0x188
+50865: 0010c92c  add x0,x0,#0x900
+50866:        -> 00136900 [PARAM]
+50867: 0010c930  bl 0x00113148
+50868:        -> 00113148 [UNCONDITIONAL_CALL]
+50869: 0010c934  cbnz w0,0x0010c988
+50870:        -> 0010c988 [CONDITIONAL_JUMP]
+50871: 0010c938  adrp x1,0x136000
+50872: 0010c93c  add x1,x1,#0x913
+50873:        -> 00136913 [PARAM]
+50874: 0010c940  b 0x0010c898
+50875:        -> 0010c898 [UNCONDITIONAL_JUMP]
+50876: 0010c944  mov w0,#0xffffff81
+50877: 0010c948  add x2,x21,#0x485
+50878:        -> 00113485 [PARAM]
+50879: 0010c94c  mov w3,#0xc
+50880: 0010c950  adrp x1,0x136000
+50881: 0010c954  add x1,x1,#0x8da
+50882:        -> 001368da [PARAM]
+50883: 0010c958  bl 0x00106a20
+50884:        -> 00106a20 [UNCONDITIONAL_CALL]
+50885: 0010c95c  mov w0,#0xc
+50886: 0010c960  str w0,[x19, #0x8]
+50887: 0010c964  b 0x0010cfe0
+50888:        -> 0010cfe0 [UNCONDITIONAL_JUMP]
+50889: 0010c968  adrp x1,0x136000
+50890: 0010c96c  mov x2,x21
+50891:        -> 00113485 [PARAM]
+50892: 0010c970  add x1,x1,#0x8e2
+50893:        -> 001368e2 [PARAM]
+50894: 0010c974  mov w3,#0xc
+50895: 0010c978  mov w0,#0xffffff81
+50896: 0010c97c  bl 0x00106a20
+50897:        -> 00106a20 [UNCONDITIONAL_CALL]
+50898: 0010c980  mov w0,#0xb
+50899: 0010c984  b 0x0010c960
+50900:        -> 0010c960 [UNCONDITIONAL_JUMP]
+50901: 0010c988  mov x0,x19
+50902: 0010c98c  adrp x24,0x113000
+50903: 0010c990  bl 0x00106630
+50904:        -> 00106630 [UNCONDITIONAL_CALL]
+50905: 0010c994  add x27,x24,#0xddc
+50906: 0010c998  mov x0,x27
+50907:        -> 00113ddc [PARAM]
+50908: 0010c99c  bl 0x00106170
+50909:        -> 00106170 [UNCONDITIONAL_CALL]
+50910: 0010c9a0  cbnz w0,0x0010ca8c
+50911:        -> 0010ca8c [CONDITIONAL_JUMP]
+50912: 0010c9a4  adrp x1,0x113000
+50913: 0010c9a8  add x0,x1,#0xe30
+50914:        -> 00113e30 [PARAM]
+50915: 0010c9ac  bl 0x00106170
+50916:        -> 00106170 [UNCONDITIONAL_CALL]
+50917: 0010c9b0  adrp x1,0x113000
+50918: 0010c9b4  str x1,[sp, #0x70]
+50919:        -> Stack[-0x2ba0] [WRITE]
+50920: 0010c9b8  cbnz w0,0x0010ca28
+50921:        -> 0010ca28 [CONDITIONAL_JUMP]
+50922: 0010c9bc  adrp x2,0x136000
+50923: 0010c9c0  add x2,x2,#0x926
+50924:        -> 00136926 [PARAM]
+50925: 0010c9c4  mov x1,x2
+50926:        -> 00136926 [PARAM]
+50927: 0010c9c8  mov w0,#0xffffff84
+50928: 0010c9cc  str x2,[sp, #0x78]
+50929:        -> 00136926 [DATA]
+50930:        -> Stack[-0x2b98] [WRITE]
+50931: 0010c9d0  bl 0x00106750
+50932:        -> 00106750 [UNCONDITIONAL_CALL]
+50933: 0010c9d4  ldr x2,[sp, #0x78]
+50934:        -> 00136926 [PARAM]
+50935:        -> Stack[-0x2b98] [READ]
+50936: 0010c9d8  mov w1,#0xff
+50937: 0010c9dc  movk w1,#0x80ff, LSL #16
+50938: 0010c9e0  mov w0,#0x0
+50939: 0010c9e4  bl 0x00106800
+50940:        -> 00106800 [UNCONDITIONAL_CALL]
+50941: 0010c9e8  mov x1,x21
+50942:        -> 00113485 [PARAM]
+50943: 0010c9ec  mov x0,x27
+50944:        -> 00113ddc [PARAM]
+50945: 0010c9f0  bl 0x00106870
+50946:        -> 00106870 [UNCONDITIONAL_CALL]
+50947: 0010c9f4  cbz w0,0x0010ca28
+50948:        -> 0010ca28 [CONDITIONAL_JUMP]
+50949: 0010c9f8  mov w0,#0xffffff81
+50950: 0010c9fc  adrp x1,0x136000
+50951: 0010ca00  add x1,x1,#0x93d
+50952:        -> 0013693d [PARAM]
+50953: 0010ca04  bl 0x00106750
+50954:        -> 00106750 [UNCONDITIONAL_CALL]
+50955: 0010ca08  mov w1,#0xff
+50956: 0010ca0c  mov w0,#0x0
+50957: 0010ca10  adrp x2,0x136000
+50958: 0010ca14  movk w1,#0x80ff, LSL #16
+50959: 0010ca18  add x2,x2,#0x95b
+50960:        -> 0013695b [PARAM]
+50961: 0010ca1c  bl 0x00106800
+50962:        -> 00106800 [UNCONDITIONAL_CALL]
+50963: 0010ca20  mov w0,#0x16
+50964: 0010ca24  b 0x0010c960
+50965:        -> 0010c960 [UNCONDITIONAL_JUMP]
+50966: 0010ca28  add x0,x24,#0xddc
+50967:        -> 00113ddc [PARAM]
+50968: 0010ca2c  bl 0x00106900
+50969:        -> 00106900 [UNCONDITIONAL_CALL]
+50970: 0010ca30  mov w21,w0
+50971: 0010ca34  ldr x0,[sp, #0x70]
+50972:        -> Stack[-0x2ba0] [READ]
+50973: 0010ca38  add x0,x0,#0xe30
+50974:        -> 00113e30 [PARAM]
+50975: 0010ca3c  bl 0x00106900
+50976:        -> 00106900 [UNCONDITIONAL_CALL]
+50977: 0010ca40  cmn w21,w0
+50978: 0010ca44  b.eq 0x0010ca78
+50979:        -> 0010ca78 [CONDITIONAL_JUMP]
+50980: 0010ca48  mov w0,#0xffffff81
+50981: 0010ca4c  adrp x1,0x113000
+50982: 0010ca50  add x1,x1,#0xfbc
+50983:        -> 00113fbc [PARAM]
+50984: 0010ca54  bl 0x00106750
+50985:        -> 00106750 [UNCONDITIONAL_CALL]
+50986: 0010ca58  mov w1,#0xff
+50987: 0010ca5c  mov w0,#0x0
+50988: 0010ca60  adrp x2,0x136000
+50989: 0010ca64  movk w1,#0x80ff, LSL #16
+50990: 0010ca68  add x2,x2,#0x97b
+50991:        -> 0013697b [PARAM]
+50992: 0010ca6c  bl 0x00106800
+50993:        -> 00106800 [UNCONDITIONAL_CALL]
+50994: 0010ca70  mov w0,#0x17
+50995: 0010ca74  b 0x0010c960
+50996:        -> 0010c960 [UNCONDITIONAL_JUMP]
+50997: 0010ca78  adrp x2,0x113000
+50998: 0010ca7c  mov w1,#0x0
+50999: 0010ca80  add x2,x2,#0x945
+51000:        -> 00113945 [PARAM]
+51001: 0010ca84  mov w0,#0x0
+51002: 0010ca88  bl 0x00106800
+51003:        -> 00106800 [UNCONDITIONAL_CALL]
+51004: 0010ca8c  mov w0,#0x0
+51005: 0010ca90  adrp x1,0x136000
+51006: 0010ca94  add x1,x1,#0x9a1
+51007:        -> 001369a1 [PARAM]
+51008: 0010ca98  bl 0x0010c2a4
+51009:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51010: 0010ca9c  adrp x1,0x113000
+51011: 0010caa0  adrp x0,0x136000
+51012: 0010caa4  add x1,x1,#0xeb0
+51013:        -> 00113eb0 [PARAM]
+51014: 0010caa8  add x0,x0,#0x813
+51015:        -> 00136813 [PARAM]
+51016: 0010caac  bl 0x00106b60
+51017:        -> 00106b60 [UNCONDITIONAL_CALL]
+51018: 0010cab0  cbz w0,0x0010cac8
+51019:        -> 0010cac8 [CONDITIONAL_JUMP]
+51020: 0010cab4  adrp x1,0x136000
+51021: 0010cab8  mov w0,#0xffffff81
+51022: 0010cabc  add x1,x1,#0x9b9
+51023:        -> 001369b9 [PARAM]
+51024: 0010cac0  bl 0x00106750
+51025:        -> 00106750 [UNCONDITIONAL_CALL]
+51026: 0010cac4  b 0x0010c980
+51027:        -> 0010c980 [UNCONDITIONAL_JUMP]
+51028: 0010cac8  mov w0,#0x1
+51029: 0010cacc  adrp x1,0x136000
+51030: 0010cad0  add x1,x1,#0x9cf
+51031:        -> 001369cf [PARAM]
+51032: 0010cad4  bl 0x0010c2a4
+51033:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51034: 0010cad8  mov w0,#0x0
+51035: 0010cadc  adrp x1,0x136000
+51036: 0010cae0  add x1,x1,#0x9e7
+51037:        -> 001369e7 [PARAM]
+51038: 0010cae4  bl 0x0010c2a4
+51039:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51040: 0010cae8  ldr x0,[x20, #0x8]
+51041: 0010caec  adrp x21,0x136000
+51042: 0010caf0  add x24,x21,#0xa00
+51043: 0010caf4  mov x1,x24
+51044:        -> 00136a00 [PARAM]
+51045: 0010caf8  bl 0x00106320
+51046:        -> 00106320 [UNCONDITIONAL_CALL]
+51047: 0010cafc  cbz w0,0x0010cb18
+51048:        -> 0010cb18 [CONDITIONAL_JUMP]
+51049: 0010cb00  mov w0,#0xffffff81
+51050: 0010cb04  adrp x1,0x136000
+51051: 0010cb08  add x1,x1,#0xa25
+51052:        -> 00136a25 [PARAM]
+51053: 0010cb0c  bl 0x00106750
+51054:        -> 00106750 [UNCONDITIONAL_CALL]
+51055: 0010cb10  mov w0,#0x15
+51056: 0010cb14  b 0x0010c960
+51057:        -> 0010c960 [UNCONDITIONAL_JUMP]
+51058: 0010cb18  mov w0,#0x1
+51059: 0010cb1c  adrp x1,0x136000
+51060: 0010cb20  add x1,x1,#0xa3b
+51061:        -> 00136a3b [PARAM]
+51062: 0010cb24  bl 0x0010c2a4
+51063:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51064: 0010cb28  mov w0,#0x1
+51065: 0010cb2c  adrp x1,0x136000
+51066: 0010cb30  add x1,x1,#0xa54
+51067:        -> 00136a54 [PARAM]
+51068: 0010cb34  bl 0x0010c2a4
+51069:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51070: 0010cb38  mov w0,#0x0
+51071: 0010cb3c  adrp x1,0x136000
+51072: 0010cb40  add x1,x1,#0xa6d
+51073:        -> 00136a6d [PARAM]
+51074: 0010cb44  bl 0x0010c2a4
+51075:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51076: 0010cb48  mov w1,#0x1
+51077: 0010cb4c  mov x0,x24
+51078:        -> 00136a00 [PARAM]
+51079: 0010cb50  bl 0x00106740
+51080:        -> 00106740 [UNCONDITIONAL_CALL]
+51081: 0010cb54  str x0,[x19, #0x18]
+51082: 0010cb58  bl 0x00106500
+51083:        -> 00106500 [UNCONDITIONAL_CALL]
+51084: 0010cb5c  mov x24,x0
+51085: 0010cb60  ldr x1,[x19, #0x18]
+51086: 0010cb64  cbnz x1,0x0010cb8c
+51087:        -> 0010cb8c [CONDITIONAL_JUMP]
+51088: 0010cb68  bl 0x00106220
+51089:        -> 00106220 [UNCONDITIONAL_CALL]
+51090: 0010cb6c  mov w3,w0
+51091: 0010cb70  mov x2,x24
+51092: 0010cb74  mov w0,#0xffffff81
+51093: 0010cb78  adrp x1,0x136000
+51094: 0010cb7c  add x1,x1,#0xa8a
+51095:        -> 00136a8a [PARAM]
+51096: 0010cb80  bl 0x00106a20
+51097:        -> 00106a20 [UNCONDITIONAL_CALL]
+51098: 0010cb84  mov w0,#0x12
+51099: 0010cb88  b 0x0010c960
+51100:        -> 0010c960 [UNCONDITIONAL_JUMP]
+51101: 0010cb8c  mov w0,#0x1
+51102: 0010cb90  adrp x1,0x136000
+51103: 0010cb94  add x1,x1,#0xa9a
+51104:        -> 00136a9a [PARAM]
+51105: 0010cb98  bl 0x0010c2a4
+51106:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51107: 0010cb9c  mov w0,#0x0
+51108: 0010cba0  adrp x1,0x136000
+51109: 0010cba4  add x1,x1,#0xab7
+51110:        -> 00136ab7 [PARAM]
+51111: 0010cba8  bl 0x0010c2a4
+51112:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51113: 0010cbac  ldr x0,[x19, #0x18]
+51114: 0010cbb0  adrp x1,0x136000
+51115: 0010cbb4  add x1,x1,#0xae5
+51116:        -> 00136ae5 [PARAM]
+51117: 0010cbb8  bl 0x001063f0
+51118:        -> 001063f0 [UNCONDITIONAL_CALL]
+51119: 0010cbbc  mov x24,x0
+51120: 0010cbc0  bl 0x00106500
+51121:        -> 00106500 [UNCONDITIONAL_CALL]
+51122: 0010cbc4  mov x27,x0
+51123: 0010cbc8  cbz x0,0x0010cbf0
+51124:        -> 0010cbf0 [CONDITIONAL_JUMP]
+51125: 0010cbcc  bl 0x00106220
+51126:        -> 00106220 [UNCONDITIONAL_CALL]
+51127: 0010cbd0  mov w3,w0
+51128: 0010cbd4  mov x2,x27
+51129: 0010cbd8  mov w0,#0xffffff81
+51130: 0010cbdc  adrp x1,0x136000
+51131: 0010cbe0  add x1,x1,#0xaf3
+51132:        -> 00136af3 [PARAM]
+51133: 0010cbe4  bl 0x00106a20
+51134:        -> 00106a20 [UNCONDITIONAL_CALL]
+51135: 0010cbe8  mov w0,#0x14
+51136: 0010cbec  b 0x0010c960
+51137:        -> 0010c960 [UNCONDITIONAL_JUMP]
+51138: 0010cbf0  mov w0,#0x1
+51139: 0010cbf4  adrp x1,0x136000
+51140: 0010cbf8  add x1,x1,#0xb07
+51141:        -> 00136b07 [PARAM]
+51142: 0010cbfc  bl 0x0010c2a4
+51143:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51144: 0010cc00  adrp x1,0x136000
+51145: 0010cc04  add x1,x1,#0xb35
+51146:        -> 00136b35 [PARAM]
+51147: 0010cc08  mov w0,#0x0
+51148: 0010cc0c  bl 0x0010c2a4
+51149:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51150: 0010cc10  blr x24
+51151: 0010cc14  str x0,[x19, #0x20]
+51152: 0010cc18  cbnz x0,0x0010cc34
+51153:        -> 0010cc34 [CONDITIONAL_JUMP]
+51154: 0010cc1c  mov w0,#0xffffff81
+51155: 0010cc20  adrp x1,0x113000
+51156: 0010cc24  add x1,x1,#0x72a
+51157:        -> 0011372a [PARAM]
+51158: 0010cc28  bl 0x00106750
+51159:        -> 00106750 [UNCONDITIONAL_CALL]
+51160: 0010cc2c  mov w0,#0x10
+51161: 0010cc30  b 0x0010c960
+51162:        -> 0010c960 [UNCONDITIONAL_JUMP]
+51163: 0010cc34  mov w0,#0x1
+51164: 0010cc38  adrp x1,0x136000
+51165: 0010cc3c  add x1,x1,#0xb62
+51166:        -> 00136b62 [PARAM]
+51167: 0010cc40  bl 0x0010c2a4
+51168:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51169: 0010cc44  mov w0,#0x0
+51170: 0010cc48  adrp x1,0x136000
+51171: 0010cc4c  add x1,x1,#0xb8f
+51172:        -> 00136b8f [PARAM]
+51173: 0010cc50  bl 0x0010c2a4
+51174:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51175: 0010cc54  ldr x0,[x19, #0x18]
+51176: 0010cc58  adrp x1,0x136000
+51177: 0010cc5c  add x1,x1,#0xbbb
+51178:        -> 00136bbb [PARAM]
+51179: 0010cc60  bl 0x001063f0
+51180:        -> 001063f0 [UNCONDITIONAL_CALL]
+51181: 0010cc64  mov x24,x0
+51182: 0010cc68  bl 0x00106500
+51183:        -> 00106500 [UNCONDITIONAL_CALL]
+51184: 0010cc6c  mov x27,x0
+51185: 0010cc70  cbz x0,0x0010cc98
+51186:        -> 0010cc98 [CONDITIONAL_JUMP]
+51187: 0010cc74  bl 0x00106220
+51188:        -> 00106220 [UNCONDITIONAL_CALL]
+51189: 0010cc78  mov w3,w0
+51190: 0010cc7c  mov x2,x27
+51191: 0010cc80  mov w0,#0xffffff81
+51192: 0010cc84  adrp x1,0x136000
+51193: 0010cc88  add x1,x1,#0xbc7
+51194:        -> 00136bc7 [PARAM]
+51195: 0010cc8c  bl 0x00106a20
+51196:        -> 00106a20 [UNCONDITIONAL_CALL]
+51197: 0010cc90  mov w0,#0x13
+51198: 0010cc94  b 0x0010c960
+51199:        -> 0010c960 [UNCONDITIONAL_JUMP]
+51200: 0010cc98  mov w0,#0x1
+51201: 0010cc9c  adrp x1,0x136000
+51202: 0010cca0  add x1,x1,#0xbd9
+51203:        -> 00136bd9 [PARAM]
+51204: 0010cca4  bl 0x0010c2a4
+51205:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51206: 0010cca8  ldr x0,[sp, #0xb8]
+51207:        -> Stack[-0x2b58] [READ]
+51208: 0010ccac  cmp x0,#0x1
+51209: 0010ccb0  b.le 0x0010cd24
+51210:        -> 0010cd24 [CONDITIONAL_JUMP]
+51211: 0010ccb4  mov w0,#0x0
+51212: 0010ccb8  adrp x1,0x136000
+51213: 0010ccbc  add x1,x1,#0xc05
+51214:        -> 00136c05 [PARAM]
+51215: 0010ccc0  bl 0x0010c2a4
+51216:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51217: 0010ccc4  add x0,x22,#0x197
+51218:        -> 00113197 [PARAM]
+51219: 0010ccc8  mov w1,#0x0
+51220: 0010cccc  bl 0x001062e0
+51221:        -> 001062e0 [UNCONDITIONAL_CALL]
+51222: 0010ccd0  mov w27,w0
+51223: 0010ccd4  tbz w0,#0x1f,0x0010ccf0
+51224:        -> 0010ccf0 [CONDITIONAL_JUMP]
+51225: 0010ccd8  mov w0,#0xffffff81
+51226: 0010ccdc  adrp x1,0x136000
+51227: 0010cce0  add x1,x1,#0xc1a
+51228:        -> 00136c1a [PARAM]
+51229: 0010cce4  bl 0x00106750
+51230:        -> 00106750 [UNCONDITIONAL_CALL]
+51231: 0010cce8  mov w0,#0xf
+51232: 0010ccec  b 0x0010c960
+51233:        -> 0010c960 [UNCONDITIONAL_JUMP]
+51234: 0010ccf0  ldr x2,[sp, #0xb8]
+51235:        -> Stack[-0x2b58] [READ]
+51236: 0010ccf4  mov x1,#0x40
+51237: 0010ccf8  cmp x2,#0x40
+51238: 0010ccfc  csel x2,x2,x1,le
+51239: 0010cd00  add x1,x19,#0x28
+51240: 0010cd04  sxtw x2,w2
+51241: 0010cd08  bl 0x00106620
+51242:        -> 00106620 [UNCONDITIONAL_CALL]
+51243: 0010cd0c  mov w0,w27
+51244: 0010cd10  bl 0x00106ca0
+51245:        -> 00106ca0 [UNCONDITIONAL_CALL]
+51246: 0010cd14  adrp x1,0x136000
+51247: 0010cd18  mov w0,#0x1
+51248: 0010cd1c  add x1,x1,#0xc2a
+51249:        -> 00136c2a [PARAM]
+51250: 0010cd20  bl 0x0010c2a4
+51251:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51252: 0010cd24  mov w1,#0x0
+51253: 0010cd28  adrp x0,0x113000
+51254: 0010cd2c  add x0,x0,#0x4f4
+51255:        -> 001134f4 [PARAM]
+51256: 0010cd30  bl 0x001062e0
+51257:        -> 001062e0 [UNCONDITIONAL_CALL]
+51258: 0010cd34  mov w27,w0
+51259: 0010cd38  tbnz w0,#0x1f,0x0010cd40
+51260:        -> 0010cd40 [CONDITIONAL_JUMP]
+51261: 0010cd3c  bl 0x00106ca0
+51262:        -> 00106ca0 [UNCONDITIONAL_CALL]
+51263: 0010cd40  ldrb w0,[x19, #0x2a]
+51264: 0010cd44  cmp w0,#0x45
+51265: 0010cd48  b.ne 0x0010ce98
+51266:        -> 0010ce98 [CONDITIONAL_JUMP]
+51267: 0010cd4c  cmn w27,#0x1
+51268: 0010cd50  b.eq 0x0010ce98
+51269:        -> 0010ce98 [CONDITIONAL_JUMP]
+51270: 0010cd54  ldr x20,[x20, #0x8]
+51271: 0010cd58  mov x0,x20
+51272: 0010cd5c  bl 0x00106220
+51273:        -> 00106220 [UNCONDITIONAL_CALL]
+51274: 0010cd60  mov x2,x20
+51275: 0010cd64  mov w3,w0
+51276: 0010cd68  adrp x1,0x136000
+51277: 0010cd6c  mov w0,#0xffffff84
+51278: 0010cd70  add x1,x1,#0xc3f
+51279:        -> 00136c3f [PARAM]
+51280: 0010cd74  adrp x20,0x113000
+51281: 0010cd78  bl 0x00106a20
+51282:        -> 00106a20 [UNCONDITIONAL_CALL]
+51283: 0010cd7c  add x20,x20,#0x9a6
+51284: 0010cd80  mov x1,x23
+51285: 0010cd84  mov x0,x20
+51286:        -> 001139a6 [PARAM]
+51287: 0010cd88  bl 0x00113148
+51288:        -> 00113148 [UNCONDITIONAL_CALL]
+51289: 0010cd8c  cbz w0,0x0010cd98
+51290:        -> 0010cd98 [CONDITIONAL_JUMP]
+51291: 0010cd90  mov w0,#0x11
+51292: 0010cd94  b 0x0010c960
+51293:        -> 0010c960 [UNCONDITIONAL_JUMP]
+51294: 0010cd98  ldr x0,[x19, #0x20]
+51295: 0010cd9c  mov x1,x20
+51296:        -> 001139a6 [PARAM]
+51297: 0010cda0  blr x24
+51298: 0010cda4  tst w0,#0xff
+51299: 0010cda8  b.ne 0x0010ce58
+51300:        -> 0010ce58 [CONDITIONAL_JUMP]
+51301: 0010cdac  ldr x0,[x19, #0x20]
+51302: 0010cdb0  ldr x20,[x0, #0x38]
+51303: 0010cdb4  mov x0,x20
+51304: 0010cdb8  bl 0x00106220
+51305:        -> 00106220 [UNCONDITIONAL_CALL]
+51306: 0010cdbc  mov x2,x20
+51307: 0010cdc0  mov w3,w0
+51308: 0010cdc4  adrp x1,0x136000
+51309: 0010cdc8  mov w0,#0xffffff81
+51310: 0010cdcc  add x1,x1,#0xc53
+51311:        -> 00136c53 [PARAM]
+51312: 0010cdd0  bl 0x00106a20
+51313:        -> 00106a20 [UNCONDITIONAL_CALL]
+51314: 0010cdd4  adrp x1,0x136000
+51315: 0010cdd8  adrp x0,0x113000
+51316: 0010cddc  add x1,x1,#0xc66
+51317:        -> 00136c66 [PARAM]
+51318: 0010cde0  add x0,x0,#0x9e9
+51319:        -> 001139e9 [PARAM]
+51320: 0010cde4  bl 0x00106c90
+51321:        -> 00106c90 [UNCONDITIONAL_CALL]
+51322: 0010cde8  mov x20,x0
+51323: 0010cdec  cbz x0,0x0010ce28
+51324:        -> 0010ce28 [CONDITIONAL_JUMP]
+51325: 0010cdf0  ldr x0,[x19, #0x20]
+51326: 0010cdf4  ldr x3,[x0, #0x38]
+51327: 0010cdf8  cbnz x3,0x0010ce04
+51328:        -> 0010ce04 [CONDITIONAL_JUMP]
+51329: 0010cdfc  adrp x3,0x113000
+51330: 0010ce00  add x3,x3,#0x945
+51331:        -> 00113945 [PARAM]
+51332: 0010ce04  adrp x2,0x136000
+51333: 0010ce08  add x2,x2,#0xc68
+51334:        -> 00136c68 [PARAM]
+51335: 0010ce0c  mov w1,#0x1
+51336: 0010ce10  mov x0,x20
+51337: 0010ce14  bl 0x001064e0
+51338:        -> 001064e0 [UNCONDITIONAL_CALL]
+51339: 0010ce18  mov x0,x20
+51340: 0010ce1c  bl 0x00106af0
+51341:        -> 00106af0 [UNCONDITIONAL_CALL]
+51342: 0010ce20  mov x0,x20
+51343: 0010ce24  bl 0x00106390
+51344:        -> 00106390 [UNCONDITIONAL_CALL]
+51345: 0010ce28  adrp x2,0x136000
+51346: 0010ce2c  orr w1,wzr,#0x800000ff
+51347: 0010ce30  add x2,x2,#0xc8e
+51348:        -> 00136c8e [PARAM]
+51349: 0010ce34  mov w0,#0x0
+51350: 0010ce38  bl 0x00106800
+51351:        -> 00106800 [UNCONDITIONAL_CALL]
+51352: 0010ce3c  mov x3,#0x0
+51353: 0010ce40  adrp x2,0x113000
+51354: 0010ce44  orr w1,wzr,#0x800000ff
+51355: 0010ce48  add x2,x2,#0x2c8
+51356:        -> 001132c8 [PARAM]
+51357: 0010ce4c  mov w0,#0x1
+51358: 0010ce50  bl 0x00106800
+51359:        -> 00106800 [UNCONDITIONAL_CALL]
+51360: 0010ce54  b 0x0010cd90
+51361:        -> 0010cd90 [UNCONDITIONAL_JUMP]
+51362: 0010ce58  ldr w6,[x19, #0xc]
+51363: 0010ce5c  adrp x5,0x136000
+51364: 0010ce60  mov x4,x20
+51365:        -> 001139a6 [PARAM]
+51366: 0010ce64  add x5,x5,#0xcad
+51367:        -> 00136cad [PARAM]
+51368: 0010ce68  add x3,x21,#0xa00
+51369:        -> 00136a00 [PARAM]
+51370: 0010ce6c  mov x0,x19
+51371: 0010ce70  mov w1,w6
+51372: 0010ce74  mov w2,#0x2
+51373: 0010ce78  bl 0x00106b50
+51374:        -> 00106b50 [UNCONDITIONAL_CALL]
+51375: 0010ce7c  cbz w0,0x0010cfe0
+51376:        -> 0010cfe0 [CONDITIONAL_JUMP]
+51377: 0010ce80  adrp x1,0x136000
+51378: 0010ce84  add x1,x1,#0xcba
+51379:        -> 00136cba [PARAM]
+51380: 0010ce88  mov w0,#0xffffff81
+51381: 0010ce8c  bl 0x00106750
+51382:        -> 00106750 [UNCONDITIONAL_CALL]
+51383: 0010ce90  mov w0,#0x18
+51384: 0010ce94  b 0x0010c960
+51385:        -> 0010c960 [UNCONDITIONAL_JUMP]
+51386: 0010ce98  mov w0,#0x0
+51387: 0010ce9c  adrp x1,0x136000
+51388: 0010cea0  add x1,x1,#0xcd2
+51389:        -> 00136cd2 [PARAM]
+51390: 0010cea4  bl 0x0010c2a4
+51391:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51392: 0010cea8  ldr x1,[x20, #0x10]
+51393: 0010ceac  ldr x0,[x19, #0x20]
+51394: 0010ceb0  blr x24
+51395: 0010ceb4  tst w0,#0xff
+51396: 0010ceb8  b.ne 0x0010cf4c
+51397:        -> 0010cf4c [CONDITIONAL_JUMP]
+51398: 0010cebc  ldr x0,[x19, #0x20]
+51399: 0010cec0  ldr x20,[x0, #0x38]
+51400: 0010cec4  cbnz x20,0x0010ced0
+51401:        -> 0010ced0 [CONDITIONAL_JUMP]
+51402: 0010cec8  adrp x20,0x136000
+51403: 0010cecc  add x20,x20,#0x82e
+51404: 0010ced0  mov x0,x20
+51405:        -> 0013682e [PARAM]
+51406: 0010ced4  bl 0x00106220
+51407:        -> 00106220 [UNCONDITIONAL_CALL]
+51408: 0010ced8  mov x2,x20
+51409:        -> 0013682e [PARAM]
+51410: 0010cedc  mov w3,w0
+51411: 0010cee0  adrp x1,0x136000
+51412: 0010cee4  mov w0,#0xffffff81
+51413: 0010cee8  add x1,x1,#0xcfd
+51414:        -> 00136cfd [PARAM]
+51415: 0010ceec  bl 0x00106a20
+51416:        -> 00106a20 [UNCONDITIONAL_CALL]
+51417: 0010cef0  adrp x1,0x136000
+51418: 0010cef4  adrp x0,0x113000
+51419: 0010cef8  add x1,x1,#0xc66
+51420:        -> 00136c66 [PARAM]
+51421: 0010cefc  add x0,x0,#0x9e9
+51422:        -> 001139e9 [PARAM]
+51423: 0010cf00  bl 0x00106c90
+51424:        -> 00106c90 [UNCONDITIONAL_CALL]
+51425: 0010cf04  mov x21,x0
+51426: 0010cf08  cbz x0,0x0010cf30
+51427:        -> 0010cf30 [CONDITIONAL_JUMP]
+51428: 0010cf0c  mov x3,x20
+51429:        -> 0013682e [PARAM]
+51430: 0010cf10  adrp x2,0x136000
+51431: 0010cf14  add x2,x2,#0xd06
+51432:        -> 00136d06 [PARAM]
+51433: 0010cf18  mov w1,#0x1
+51434: 0010cf1c  bl 0x001064e0
+51435:        -> 001064e0 [UNCONDITIONAL_CALL]
+51436: 0010cf20  mov x0,x21
+51437: 0010cf24  bl 0x00106af0
+51438:        -> 00106af0 [UNCONDITIONAL_CALL]
+51439: 0010cf28  mov x0,x21
+51440: 0010cf2c  bl 0x00106390
+51441:        -> 00106390 [UNCONDITIONAL_CALL]
+51442: 0010cf30  adrp x2,0x136000
+51443: 0010cf34  orr w1,wzr,#0x800000ff
+51444: 0010cf38  add x2,x2,#0xd22
+51445:        -> 00136d22 [PARAM]
+51446: 0010cf3c  mov w0,#0x0
+51447: 0010cf40  bl 0x00106800
+51448:        -> 00106800 [UNCONDITIONAL_CALL]
+51449: 0010cf44  mov x3,x20
+51450:        -> 0013682e [PARAM]
+51451: 0010cf48  b 0x0010ce40
+51452:        -> 0010ce40 [UNCONDITIONAL_JUMP]
+51453: 0010cf4c  ldrb w0,[x19, #0x28]
+51454: 0010cf50  cmp w0,#0x4a
+51455: 0010cf54  b.ne 0x0010cfb8
+51456:        -> 0010cfb8 [CONDITIONAL_JUMP]
+51457: 0010cf58  ldrb w0,[x19, #0x29]
+51458: 0010cf5c  cmp w0,#0x4a
+51459: 0010cf60  b.eq 0x0010cf6c
+51460:        -> 0010cf6c [CONDITIONAL_JUMP]
+51461: 0010cf64  add x0,x22,#0x197
+51462:        -> 00113197 [PARAM]
+51463: 0010cf68  bl 0x00106780
+51464:        -> 00106780 [UNCONDITIONAL_CALL]
+51465: 0010cf6c  add x0,x19,#0x28
+51466: 0010cf70  mov w1,#0x3a
+51467: 0010cf74  bl 0x001064b0
+51468:        -> 001064b0 [UNCONDITIONAL_CALL]
+51469: 0010cf78  cbz x0,0x0010cf84
+51470:        -> 0010cf84 [CONDITIONAL_JUMP]
+51471: 0010cf7c  add x0,x0,#0x1
+51472: 0010cf80  str x0,[x20, #0x18]
+51473: 0010cf84  ldr w6,[x19, #0xc]
+51474: 0010cf88  adrp x4,0x113000
+51475: 0010cf8c  ldr x5,[x20, #0x18]
+51476: 0010cf90  add x4,x4,#0x9a6
+51477:        -> 001139a6 [PARAM]
+51478: 0010cf94  add x3,x21,#0xa00
+51479:        -> 00136a00 [PARAM]
+51480: 0010cf98  mov x0,x19
+51481: 0010cf9c  mov w1,w6
+51482: 0010cfa0  mov w2,#0x2
+51483: 0010cfa4  bl 0x00106b50
+51484:        -> 00106b50 [UNCONDITIONAL_CALL]
+51485: 0010cfa8  cbz w0,0x0010cfb8
+51486:        -> 0010cfb8 [CONDITIONAL_JUMP]
+51487: 0010cfac  adrp x1,0x136000
+51488: 0010cfb0  add x1,x1,#0xd36
+51489:        -> 00136d36 [PARAM]
+51490: 0010cfb4  b 0x0010ce88
+51491:        -> 0010ce88 [UNCONDITIONAL_JUMP]
+51492: 0010cfb8  mov w0,#0xffffff84
+51493: 0010cfbc  adrp x1,0x136000
+51494: 0010cfc0  add x1,x1,#0xd44
+51495:        -> 00136d44 [PARAM]
+51496: 0010cfc4  bl 0x00106750
+51497:        -> 00106750 [UNCONDITIONAL_CALL]
+51498: 0010cfc8  adrp x1,0x136000
+51499: 0010cfcc  add x1,x1,#0xd4e
+51500:        -> 00136d4e [PARAM]
+51501: 0010cfd0  mov w0,#0xe
+51502: 0010cfd4  str w0,[x19, #0x8]
+51503: 0010cfd8  mov w0,#0x1
+51504: 0010cfdc  bl 0x0010c2a4
+51505:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51506: 0010cfe0  ldr x1,[sp, #0x80]
+51507:        -> Stack[-0x2b90] [READ]
+51508: 0010cfe4  mov w0,w25
+51509: 0010cfe8  bl 0x00106fc0
+51510:        -> 00106fc0 [UNCONDITIONAL_CALL]
+51511: 0010cfec  b 0x0010c7e0
+51512:        -> 0010c7e0 [UNCONDITIONAL_JUMP]
+51513: 0010cff0  mov w0,#0x19
+51514: 0010cff4  str w0,[x19, #0x8]
+51515: 0010cff8  mov x2,#0x2a00
+51516: 0010cffc  mov w1,#0x0
+51517: 0010d000  mov x0,x23
+51518: 0010d004  bl 0x00106460
+51519:        -> 00106460 [UNCONDITIONAL_CALL]
+51520: 0010d008  str x23,[x19]
+51521: 0010d00c  mov x0,x28
+51522: 0010d010  adrp x1,0x113000
+51523: 0010d014  add x1,x1,#0x9e9
+51524:        -> 001139e9 [PARAM]
+51525: 0010d018  bl 0x00106650
+51526:        -> 00106650 [UNCONDITIONAL_CALL]
+51527: 0010d01c  mov w24,#0x1
+51528: 0010d020  mov w0,#0x213
+51529: 0010d024  adrp x1,0x136000
+51530: 0010d028  movk w0,#0x2017, LSL #16
+51531: 0010d02c  add x1,x1,#0xd79
+51532:        -> 00136d79 [PARAM]
+51533: 0010d030  str w24,[sp, #0x220]
+51534:        -> Stack[-0x29f0] [WRITE]
+51535: 0010d034  str w0,[sp, #0x228]
+51536:        -> Stack[-0x29e8] [WRITE]
+51537: 0010d038  mov w0,#0x0
+51538: 0010d03c  bl 0x0010c2a4
+51539:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51540: 0010d040  ldr x0,[x19, #0x18]
+51541: 0010d044  adrp x1,0x136000
+51542: 0010d048  add x1,x1,#0xda4
+51543:        -> 00136da4 [PARAM]
+51544: 0010d04c  bl 0x001063f0
+51545:        -> 001063f0 [UNCONDITIONAL_CALL]
+51546: 0010d050  mov x22,x0
+51547: 0010d054  bl 0x00106500
+51548:        -> 00106500 [UNCONDITIONAL_CALL]
+51549: 0010d058  mov x21,x0
+51550: 0010d05c  cbz x0,0x0010d084
+51551:        -> 0010d084 [CONDITIONAL_JUMP]
+51552: 0010d060  bl 0x00106220
+51553:        -> 00106220 [UNCONDITIONAL_CALL]
+51554: 0010d064  mov w3,w0
+51555: 0010d068  mov x2,x21
+51556: 0010d06c  mov w0,#0xffffff81
+51557: 0010d070  adrp x1,0x136000
+51558: 0010d074  add x1,x1,#0xbc7
+51559:        -> 00136bc7 [PARAM]
+51560: 0010d078  bl 0x00106a20
+51561:        -> 00106a20 [UNCONDITIONAL_CALL]
+51562: 0010d07c  mov w0,#0x1c
+51563: 0010d080  b 0x0010c960
+51564:        -> 0010c960 [UNCONDITIONAL_JUMP]
+51565: 0010d084  mov w0,w24
+51566: 0010d088  adrp x1,0x136000
+51567: 0010d08c  add x1,x1,#0xdaf
+51568:        -> 00136daf [PARAM]
+51569: 0010d090  bl 0x0010c2a4
+51570:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51571: 0010d094  mov w0,#0x1a
+51572: 0010d098  str w0,[x19, #0x8]
+51573: 0010d09c  adrp x21,0x113000
+51574: 0010d0a0  add x21,x21,#0x4f4
+51575: 0010d0a4  mov x0,x21
+51576:        -> 001134f4 [PARAM]
+51577: 0010d0a8  mov w2,#0x1ed
+51578: 0010d0ac  mov w1,#0x41
+51579: 0010d0b0  bl 0x001062e0
+51580:        -> 001062e0 [UNCONDITIONAL_CALL]
+51581: 0010d0b4  tbz w0,#0x1f,0x0010d0d0
+51582:        -> 0010d0d0 [CONDITIONAL_JUMP]
+51583: 0010d0b8  mov w0,#0xffffff81
+51584: 0010d0bc  adrp x1,0x136000
+51585: 0010d0c0  add x1,x1,#0xdda
+51586:        -> 00136dda [PARAM]
+51587: 0010d0c4  bl 0x00106750
+51588:        -> 00106750 [UNCONDITIONAL_CALL]
+51589: 0010d0c8  mov w0,#0x1b
+51590: 0010d0cc  b 0x0010c960
+51591:        -> 0010c960 [UNCONDITIONAL_JUMP]
+51592: 0010d0d0  bl 0x00106ca0
+51593:        -> 00106ca0 [UNCONDITIONAL_CALL]
+51594: 0010d0d4  mov w0,#0x0
+51595: 0010d0d8  adrp x1,0x136000
+51596: 0010d0dc  add x1,x1,#0xdea
+51597:        -> 00136dea [PARAM]
+51598: 0010d0e0  bl 0x0010c2a4
+51599:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51600: 0010d0e4  ldr x2,[x20, #0x18]
+51601: 0010d0e8  mov x1,x23
+51602: 0010d0ec  ldr x0,[x19, #0x20]
+51603: 0010d0f0  blr x22
+51604: 0010d0f4  mov x0,x21
+51605:        -> 001134f4 [PARAM]
+51606: 0010d0f8  bl 0x00106780
+51607:        -> 00106780 [UNCONDITIONAL_CALL]
+51608: 0010d0fc  str xzr,[x19]
+51609: 0010d100  ldr x20,[x20, #0x18]
+51610: 0010d104  cbnz x20,0x0010d110
+51611:        -> 0010d110 [CONDITIONAL_JUMP]
+51612: 0010d108  adrp x20,0x136000
+51613: 0010d10c  add x20,x20,#0x836
+51614: 0010d110  mov x0,x20
+51615:        -> 00136836 [PARAM]
+51616: 0010d114  bl 0x00106220
+51617:        -> 00106220 [UNCONDITIONAL_CALL]
+51618: 0010d118  mov x2,x20
+51619:        -> 00136836 [PARAM]
+51620: 0010d11c  mov w3,w0
+51621: 0010d120  adrp x1,0x136000
+51622: 0010d124  mov w0,#0xffffff84
+51623: 0010d128  add x1,x1,#0xe14
+51624:        -> 00136e14 [PARAM]
+51625: 0010d12c  bl 0x00106a20
+51626:        -> 00106a20 [UNCONDITIONAL_CALL]
+51627: 0010d130  mov w0,#0x1d
+51628: 0010d134  adrp x1,0x136000
+51629: 0010d138  add x1,x1,#0xe22
+51630:        -> 00136e22 [PARAM]
+51631: 0010d13c  str w0,[x19, #0x8]
+51632: 0010d140  b 0x0010cfd8
+51633:        -> 0010cfd8 [UNCONDITIONAL_JUMP]
+51634: 0010d144  adrp x1,0x136000
+51635: 0010d148  add x1,x1,#0xe4c
+51636:        -> 00136e4c [PARAM]
+51637: 0010d14c  mov w0,#0xffffff81
+51638: 0010d150  bl 0x00106750
+51639:        -> 00106750 [UNCONDITIONAL_CALL]
+51640: 0010d154  mov x0,x19
+51641: 0010d158  bl 0x00106630
+51642:        -> 00106630 [UNCONDITIONAL_CALL]
+51643: 0010d15c  b 0x0010c8a0
+51644:        -> 0010c8a0 [UNCONDITIONAL_JUMP]
+51645: 0010d160  mov w0,#0x2
+51646: 0010d164  b 0x0010c960
+51647:        -> 0010c960 [UNCONDITIONAL_JUMP]
+51648: 0010d168  mov w0,#0xa
+51649: 0010d16c  str w0,[x19, #0x8]
+51650: 0010d170  adrp x1,0x136000
+51651: 0010d174  mov w0,#0x1
+51652: 0010d178  add x1,x1,#0xe54
+51653:        -> 00136e54 [PARAM]
+51654: 0010d17c  bl 0x0010c2a4
+51655:        -> 0010c2a4 [UNCONDITIONAL_CALL]
+51656: 0010d180  ldr x0,[sp, #0x68]
+51657:        -> Stack[-0x2ba8] [READ]
+51658: 0010d184  ldr x0,[x0, #0xf90]
+51659:        -> 0014af90 [READ]
+51660:        -> 0014c0c8 [PARAM]
+51661: 0010d188  ldr x1,[sp, #0x2c08]
+51662:        -> Stack[-0x8] [READ]
+51663: 0010d18c  ldr x2,[x0]
+51664:        -> 0014c0c8 [READ]
+51665: 0010d190  subs x1,x1,x2
+51666: 0010d194  mov x2,#0x0
+51667: 0010d198  b.eq 0x0010d1a0
+51668:        -> 0010d1a0 [CONDITIONAL_JUMP]
+51669: 0010d19c  bl 0x00106260
+51670:        -> 00106260 [UNCONDITIONAL_CALL]
+51671: 0010d1a0  mov w0,#0x0
+51672: 0010d1a4  mov x12,#0x2c10
+51673: 0010d1a8  ldp x29,x30,[sp]
+51674:        -> Stack[-0x2c10] [DATA]
+51675: 0010d1ac  ldp x19,x20,[sp, #0x10]
+51676:        -> Stack[-0x2c00] [READ]
+51677: 0010d1b0  ldp x21,x22,[sp, #0x20]
+51678:        -> Stack[-0x2bf0] [READ]
+51679: 0010d1b4  ldp x23,x24,[sp, #0x30]
+51680:        -> Stack[-0x2be0] [READ]
+51681: 0010d1b8  ldp x25,x26,[sp, #0x40]
+51682:        -> Stack[-0x2bd0] [READ]
+51683: 0010d1bc  ldp x27,x28,[sp, #0x50]
+51684:        -> Stack[-0x2bc0] [READ]
+51685: 0010d1c0  add sp,sp,x12
+51686: 0010d1c4  ret
+51687: 
+51688: --- DECOMPILED C ---
+51689: 
+51690: /* IM_JIRITSU::CImJiritsu::jit_thread(void*) */
+51691: 
+51692: undefined8 __thiscall IM_JIRITSU::CImJiritsu::jit_thread(CImJiritsu *this,void *param_1)
+51693: 
+51694: {
+51695:   int *piVar1;
+51696:   char cVar2;
+51697:   uint uVar3;
+51698:   int iVar4;
+51699:   undefined4 uVar5;
+51700:   int iVar6;
+51701:   undefined8 uVar7;
+51702:   uchar *puVar8;
+51703:   size_t sVar9;
+51704:   code *pcVar10;
+51705:   long lVar11;
+51706:   FILE *pFVar12;
+51707:   char *pcVar13;
+51708:   int *local_2b90;
+51709:   undefined1 auStack_2b88 [48];
+51710:   long local_2b58;
+51711:   undefined1 auStack_2b08 [16];
+51712:   uint local_2af8;
+51713:   undefined1 auStack_2a88 [128];
+51714:   undefined1 auStack_2a08 [24];
+51715:   undefined4 local_29f0;
+51716:   undefined4 local_29e8;
+51717:   char acStack_11c8 [4544];
+51718:   long local_8;
+51719:   
+51720:   local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+51721:   FUN_0010c2a4(0,"[JIT] jit_thread B. ");
+51722:   *(undefined4 *)(this + 8) = 2;
+51723:   jiritsu_cpp_logrec(0x84,"jit_thread:");
+51724:   jiritsu_cpp_logrec(0x84,"begin. qid=0x%08x",(uint)param_1);
+51725:   uVar7 = osal_thread_id();
+51726:   osal_set_cpu(uVar7,1);
+51727:   do {
+51728:     while( true ) {
+51729:       while( true ) {
+51730:         if (*(int *)(this + 8) == 7) {
+51731:           *(undefined4 *)(this + 8) = 10;
+51732:           FUN_0010c2a4(1,"[JIT] jit_thread E. ");
+51733:           if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+51734:                     /* WARNING: Subroutine does not return */
+51735:             __stack_chk_fail(PTR___stack_chk_guard_0014af90,
+51736:                              local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+51737:           }
+51738:           return 0;
+51739:         }
+51740:         jiritsu_cpp_logrec(0x84,"rcv (qid:0x%x)",(uint)param_1);
+51741:         uVar3 = osal_rcv_msg_tmo((ulong)param_1 & 0xffffffff,&local_2b90,0xffffffff);
+51742:         piVar1 = local_2b90;
+51743:         if (uVar3 == 0) break;
+51744:         jiritsu_cpp_logrec(0x81,"rcv failed(%d).",uVar3);
+51745:       }
+51746:       *(undefined4 *)(this + 8) = 9;
+51747:       if (local_2b90 != (int *)0x0) break;
+51748:       jiritsu_cpp_logrec(0x81,"packet failed.");
+51749:     }
+51750:     iVar4 = *local_2b90;
+51751:     if (iVar4 == 2) {
+51752:       *(undefined4 *)(this + 8) = 0x19;
+51753:       memset(auStack_2a08,0,0x2a00);
+51754:       *(undefined1 **)this = auStack_2a08;
+51755:       strcpy(acStack_11c8,"/tmp/jiritsu/jit.log");
+51756:       local_29f0 = 1;
+51757:       local_29e8 = 0x20170213;
+51758:       FUN_0010c2a4(0,"[JIT] libJit_so method load RunScriptI B. ");
+51759:       pcVar10 = (code *)dlsym(*(undefined8 *)(this + 0x18),"RunScriptI");
+51760:       puVar8 = (uchar *)dlerror();
+51761:       if (puVar8 != (uchar *)0x0) {
+51762:         sVar9 = strlen((char *)puVar8);
+51763:         jiritsu_cppdump_logrec(0x81,"sym load err pErr",puVar8,(uint)sVar9);
+51764:         uVar5 = 0x1c;
+51765:         goto LAB_0010c960;
+51766:       }
+51767:       FUN_0010c2a4(1,"[JIT] libJit_so method load RunScriptI E. ");
+51768:       *(undefined4 *)(this + 8) = 0x1a;
+51769:       iVar4 = open("/tmp/jbusy",0x41,0x1ed);
+51770:       if (iVar4 < 0) {
+51771:         jiritsu_cpp_logrec(0x81,"jbusy oepn fail");
+51772:         uVar5 = 0x1b;
+51773:         goto LAB_0010c960;
+51774:       }
+51775:       close(iVar4);
+51776:       FUN_0010c2a4(0,"[JIT] libJit_so method run RunScriptI B. ");
+51777:       (*pcVar10)(*(undefined8 *)(this + 0x20),auStack_2a08,*(undefined8 *)(piVar1 + 6));
+51778:       unlink("/tmp/jbusy");
+51779:       *(undefined8 *)this = 0;
+51780:       puVar8 = *(uchar **)(piVar1 + 6);
+51781:       if (puVar8 == (uchar *)0x0) {
+51782:         puVar8 = "none";
+51783:       }
+51784:       sVar9 = strlen((char *)puVar8);
+51785:       jiritsu_cppdump_logrec(0x84,"run done Func",puVar8,(uint)sVar9);
+51786:       pcVar13 = "[JIT] libJit_so method run RunScriptI E. ";
+51787:       *(undefined4 *)(this + 8) = 0x1d;
+51788: LAB_0010cfd8:
+51789:       FUN_0010c2a4(1,pcVar13);
+51790:     }
+51791:     else {
+51792:       if (iVar4 == 3) {
+51793:         jiritsu_cpp_logrec(0x81,"exiting");
+51794:         release(this);
+51795:       }
+51796:       else {
+51797:         if (iVar4 != 1) {
+51798:           uVar5 = 2;
+51799:           goto LAB_0010c960;
+51800:         }
+51801:         FUN_0010c2a4(0,"[JIT] libJit_so load B. ");
+51802:         iVar4 = open("/tmp/jmode",0);
+51803:         if (iVar4 < 0) {
+51804:           pcVar13 = "jmode open fail.";
+51805:         }
+51806:         else {
+51807:           iVar6 = FUN_00113158(iVar4,auStack_2b88);
+51808:           if (iVar6 == 0) {
+51809:             close(iVar4);
+51810:             iVar4 = FUN_00113148(&DAT_00113485,auStack_2b08);
+51811:             if ((iVar4 != 0) || ((local_2af8 & 0xf000) != 0x4000)) {
+51812:               jiritsu_cppdump_logrec(0x81,"not dir","/tmp/jiritsu",0xc);
+51813:               uVar5 = 0xc;
+51814:               goto LAB_0010c960;
+51815:             }
+51816:             FUN_0010c2a4(0,"[JIT] sys_mount B. ");
+51817:             iVar4 = sys_mount("/dev/nflasha6",&DAT_00113485);
+51818:             if (iVar4 != 0) {
+51819:               jiritsu_cppdump_logrec(0x81,"mount dir","/tmp/jiritsu",0xc);
+51820: LAB_0010c980:
+51821:               uVar5 = 0xb;
+51822:               goto LAB_0010c960;
+51823:             }
+51824:             FUN_0010c2a4(1,"[JIT] sys_mount E. ");
+51825:             iVar4 = FUN_00113148("/tmp/jiritsu/jinit",auStack_2a88);
+51826:             if (iVar4 == 0) {
+51827:               pcVar13 = "libJit.so crashed.";
+51828:               goto LAB_0010c898;
+51829:             }
+51830:             release(this);
+51831:             iVar4 = sys_file_chk_exist("/tmp/jiritsu.bak.tar");
+51832:             if (iVar4 == 0) {
+51833:               iVar4 = sys_file_chk_exist("/tmp/jiritsu.bak.hash");
+51834:               if (iVar4 == 0) {
+51835:                 jiritsu_cpp_logrec(0x84,"Recovery mode execute.");
+51836:                 UI_PrintString(0,0x80ff00ff,"Recovery mode execute.");
+51837:                 iVar4 = sys_tar_extract("/tmp/jiritsu.bak.tar",&DAT_00113485);
+51838:                 if (iVar4 != 0) {
+51839:                   jiritsu_cpp_logrec(0x81,"Recovery file extract error. ");
+51840:                   UI_PrintString(0,0x80ff00ff,"Recovery error.(extract failed)");
+51841:                   uVar5 = 0x16;
+51842:                   goto LAB_0010c960;
+51843:                 }
+51844:               }
+51845:               iVar4 = sys_file_remove("/tmp/jiritsu.bak.tar");
+51846:               iVar6 = sys_file_remove("/tmp/jiritsu.bak.hash");
+51847:               if (iVar4 + iVar6 != 0) {
+51848:                 jiritsu_cpp_logrec(0x81,"Recovery file remove error.");
+51849:                 UI_PrintString(0,0x80ff00ff,"Recovery error.(backup delete failed)");
+51850:                 uVar5 = 0x17;
+51851:                 goto LAB_0010c960;
+51852:               }
+51853:               UI_PrintString(0,0,"");
+51854:             }
+51855:             FUN_0010c2a4(0,"[JIT] ramdisk_mount B. ");
+51856:             iVar4 = ramdisk_mount("/tmp/jiritsu/ramdsk_libJit","size=5M");
+51857:             if (iVar4 != 0) {
+51858:               jiritsu_cpp_logrec(0x81,"RAM_DISK mount error.");
+51859:               goto LAB_0010c980;
+51860:             }
+51861:             FUN_0010c2a4(1,"[JIT] ramdisk_mount E. ");
+51862:             FUN_0010c2a4(0,"[JIT] libJit_so copy B. ");
+51863:             iVar4 = sys_file_copy(*(undefined8 *)(piVar1 + 2),"/tmp/jiritsu/ramdsk_libJit/libJit.so"
+51864:                                  );
+51865:             if (iVar4 == 0) {
+51866:               FUN_0010c2a4(1,"[JIT] libJit_so copy E. ");
+51867:               FUN_0010c2a4(1,"[JIT] libJit_so load E. ");
+51868:               FUN_0010c2a4(0,"[JIT] libJit_so dll open B. ");
+51869:               uVar7 = dlopen("/tmp/jiritsu/ramdsk_libJit/libJit.so",1);
+51870:               *(undefined8 *)(this + 0x18) = uVar7;
+51871:               puVar8 = (uchar *)dlerror();
+51872:               if (*(long *)(this + 0x18) == 0) {
+51873:                 sVar9 = strlen((char *)puVar8);
+51874:                 jiritsu_cppdump_logrec(0x81,"dlopen err pErr",puVar8,(uint)sVar9);
+51875:                 uVar5 = 0x12;
+51876:               }
+51877:               else {
+51878:                 FUN_0010c2a4(1,"[JIT] libJit_so dll open E. ");
+51879:                 FUN_0010c2a4(0,"[JIT] libJit_so method load CreateScriptI B. ");
+51880:                 pcVar10 = (code *)dlsym(*(undefined8 *)(this + 0x18),"CreateScriptI");
+51881:                 puVar8 = (uchar *)dlerror();
+51882:                 if (puVar8 == (uchar *)0x0) {
+51883:                   FUN_0010c2a4(1,"[JIT] libJit_so method load CreateScriptI E. ");
+51884:                   FUN_0010c2a4(0,"[JIT] libJit_so method run CreateScriptI B. ");
+51885:                   lVar11 = (*pcVar10)();
+51886:                   *(long *)(this + 0x20) = lVar11;
+51887:                   if (lVar11 == 0) {
+51888:                     jiritsu_cpp_logrec(0x81,"create fail");
+51889:                     uVar5 = 0x10;
+51890:                   }
+51891:                   else {
+51892:                     FUN_0010c2a4(1,"[JIT] libJit_so method run CreateScriptI E. ");
+51893:                     FUN_0010c2a4(0,"[JIT] libJit_so method load LoadScriptI B. ");
+51894:                     pcVar10 = (code *)dlsym(*(undefined8 *)(this + 0x18),"LoadScriptI");
+51895:                     puVar8 = (uchar *)dlerror();
+51896:                     if (puVar8 == (uchar *)0x0) {
+51897:                       FUN_0010c2a4(1,"[JIT] libJit_so method load LoadScriptI E. ");
+51898:                       if (1 < local_2b58) {
+51899:                         FUN_0010c2a4(0,"[JIT] jmode open B. ");
+51900:                         iVar4 = open("/tmp/jmode",0);
+51901:                         if (iVar4 < 0) {
+51902:                           jiritsu_cpp_logrec(0x81,"jmode open fail");
+51903:                           uVar5 = 0xf;
+51904:                           goto LAB_0010c960;
+51905:                         }
+51906:                         lVar11 = local_2b58;
+51907:                         if (0x40 < local_2b58) {
+51908:                           lVar11 = 0x40;
+51909:                         }
+51910:                         read(iVar4,this + 0x28,(long)(int)lVar11);
+51911:                         close(iVar4);
+51912:                         FUN_0010c2a4(1,"[JIT] jmode open E. ");
+51913:                       }
+51914:                       iVar4 = open("/tmp/jbusy",0);
+51915:                       if (-1 < iVar4) {
+51916:                         close(iVar4);
+51917:                       }
+51918:                       if ((this[0x2a] == (CImJiritsu)0x45) && (iVar4 != -1)) {
+51919:                         puVar8 = *(uchar **)(piVar1 + 2);
+51920:                         sVar9 = strlen((char *)puVar8);
+51921:                         jiritsu_cppdump_logrec(0x84,"load emergency file",puVar8,(uint)sVar9);
+51922:                         iVar4 = FUN_00113148("/tmp/jiritsu/tmmc.jit",auStack_2a08);
+51923:                         if (iVar4 == 0) {
+51924:                           cVar2 = (*pcVar10)(*(undefined8 *)(this + 0x20),"/tmp/jiritsu/tmmc.jit");
+51925:                           if (cVar2 != '\0') {
+51926:                             iVar4 = req(this,*(undefined4 *)(this + 0xc),2,
+51927:                                         "/tmp/jiritsu/ramdsk_libJit/libJit.so",
+51928:                                         "/tmp/jiritsu/tmmc.jit","_EMERGENCY()");
+51929:                             if (iVar4 == 0) goto LAB_0010cfe0;
+51930:                             pcVar13 = "send emergency run fail";
+51931: LAB_0010ce88:
+51932:                             jiritsu_cpp_logrec(0x81,pcVar13);
+51933:                             uVar5 = 0x18;
+51934:                             goto LAB_0010c960;
+51935:                           }
+51936:                           puVar8 = *(uchar **)(*(long *)(this + 0x20) + 0x38);
+51937:                           sVar9 = strlen((char *)puVar8);
+51938:                           jiritsu_cppdump_logrec(0x81,"load emergency err",puVar8,(uint)sVar9);
+51939:                           pFVar12 = fopen("/tmp/jiritsu/jit.log","a");
+51940:                           if (pFVar12 != (FILE *)0x0) {
+51941:                             pcVar13 = *(char **)(*(long *)(this + 0x20) + 0x38);
+51942:                             if (pcVar13 == (char *)0x0) {
+51943:                               pcVar13 = "";
+51944:                             }
+51945:                             __fprintf_chk(pFVar12,1,"jit_thread: load emergency error: %s\n",pcVar13
+51946:                                          );
+51947:                             fflush(pFVar12);
+51948:                             fclose(pFVar12);
+51949:                           }
+51950:                           UI_PrintString(0,0x800000ff,"Jiritsu load error.[Emergency]");
+51951:                           pcVar13 = (char *)0x0;
+51952:                           goto LAB_0010ce40;
+51953:                         }
+51954:                       }
+51955:                       else {
+51956:                         FUN_0010c2a4(0,"[JIT] libJit_so method run LoadScriptI B. ");
+51957:                         cVar2 = (*pcVar10)(*(undefined8 *)(this + 0x20),*(undefined8 *)(piVar1 + 4))
+51958:                         ;
+51959:                         if (cVar2 != '\0') {
+51960:                           if (this[0x28] == (CImJiritsu)0x4a) {
+51961:                             if (this[0x29] != (CImJiritsu)0x4a) {
+51962:                               unlink("/tmp/jmode");
+51963:                             }
+51964:                             pcVar13 = strchr((char *)(this + 0x28),0x3a);
+51965:                             if (pcVar13 != (char *)0x0) {
+51966:                               *(char **)(piVar1 + 6) = pcVar13 + 1;
+51967:                             }
+51968:                             iVar4 = req(this,*(undefined4 *)(this + 0xc),2,
+51969:                                         "/tmp/jiritsu/ramdsk_libJit/libJit.so",
+51970:                                         "/tmp/jiritsu/tmmc.jit",*(undefined8 *)(piVar1 + 6));
+51971:                             if (iVar4 != 0) {
+51972:                               pcVar13 = "send run fail";
+51973:                               goto LAB_0010ce88;
+51974:                             }
+51975:                           }
+51976:                           jiritsu_cpp_logrec(0x84,"load done");
+51977:                           pcVar13 = "[JIT] libJit_so method run LoadScriptI E. ";
+51978:                           *(undefined4 *)(this + 8) = 0xe;
+51979:                           goto LAB_0010cfd8;
+51980:                         }
+51981:                         pcVar13 = *(char **)(*(long *)(this + 0x20) + 0x38);
+51982:                         if ((uchar *)pcVar13 == (uchar *)0x0) {
+51983:                           pcVar13 = "unknown";
+51984:                         }
+51985:                         sVar9 = strlen(pcVar13);
+51986:                         jiritsu_cppdump_logrec(0x81,"load err",(uchar *)pcVar13,(uint)sVar9);
+51987:                         pFVar12 = fopen("/tmp/jiritsu/jit.log","a");
+51988:                         if (pFVar12 != (FILE *)0x0) {
+51989:                           __fprintf_chk(pFVar12,1,"jit_thread: load error: %s\n",pcVar13);
+51990:                           fflush(pFVar12);
+51991:                           fclose(pFVar12);
+51992:                         }
+51993:                         UI_PrintString(0,0x800000ff,"Jiritsu load error.");
+51994: LAB_0010ce40:
+51995:                         UI_PrintString(1,0x800000ff,"%s",pcVar13);
+51996:                       }
+51997:                       uVar5 = 0x11;
+51998:                     }
+51999:                     else {
+52000:                       sVar9 = strlen((char *)puVar8);
+52001:                       jiritsu_cppdump_logrec(0x81,"sym load err pErr",puVar8,(uint)sVar9);
+52002:                       uVar5 = 0x13;
+52003:                     }
+52004:                   }
+52005:                 }
+52006:                 else {
+52007:                   sVar9 = strlen((char *)puVar8);
+52008:                   jiritsu_cppdump_logrec(0x81,"sym create err pErr",puVar8,(uint)sVar9);
+52009:                   uVar5 = 0x14;
+52010:                 }
+52011:               }
+52012:             }
+52013:             else {
+52014:               jiritsu_cpp_logrec(0x81,"libJit.so copy error.");
+52015:               uVar5 = 0x15;
+52016:             }
+52017:             goto LAB_0010c960;
+52018:           }
+52019:           pcVar13 = "not jmode";
+52020:         }
+52021: LAB_0010c898:
+52022:         jiritsu_cpp_logrec(0x84,pcVar13);
+52023:       }
+52024:       uVar5 = 7;
+52025: LAB_0010c960:
+52026:       *(undefined4 *)(this + 8) = uVar5;
+52027:     }
+52028: LAB_0010cfe0:
+52029:     osal_free_msg((ulong)param_1 & 0xffffffff,local_2b90);
+52030:   } while( true );
+52031: }
+52032: 
+52033: 
+52034: 
+52035: 
+52036: ================================================================================
+========== FUNCTION 0010c3d8 ==========
+50053: ================================================================================
+50054: FUNCTION 350 / 565
+50055: ================================================================================
+50056: NAME: req
+50057: ENTRY: 0010c3d8
+50058: BODY: [[0010c3d8, 0010c4c3]]
+50059: SIGNATURE: undefined __thiscall req(CImJiritsu * this, uint param_1, IMJ_REQUEST param_2, char * param_3, char * param_4, char * param_5, uint param_6)
+50060: RETURN TYPE: undefined
+50061: THUNK: false
+50062: CALLING CONVENTION: __thiscall
+50063: 
+50064: --- INCOMING REFERENCES ---
+50065: Entry Point -> 0010c3d8 [EXTERNAL]
+50066: 0014b5a0 -> 0010c3d8 [DATA]
+50067: 00106b5c -> 0010c3d8 [COMPUTED_CALL]
+50068: 00137a0c -> 0010c3d8 [INDIRECTION]
+50069: 00138a78 -> 0010c3d8 [DATA]
+50070: 
+50071: --- DISASSEMBLY ---
+50072: 0010c3d8  stp x29,x30,[sp, #-0x60]!
+50073:        -> Stack[-0x60] [WRITE]
+50074: 0010c3dc  mov x29,sp
+50075: 0010c3e0  stp x21,x22,[sp, #0x20]
+50076:        -> Stack[-0x40] [WRITE]
+50077: 0010c3e4  adrp x21,0x14a000
+50078: 0010c3e8  ldr x0,[x21, #0xf90]
+50079:        -> 0014af90 [READ]
+50080: 0010c3ec  stp x19,x20,[sp, #0x10]
+50081:        -> Stack[-0x50] [WRITE]
+50082: 0010c3f0  mov w20,w1
+50083: 0010c3f4  stp x23,x24,[sp, #0x30]
+50084:        -> Stack[-0x30] [WRITE]
+50085: 0010c3f8  stp x25,x26,[sp, #0x40]
+50086:        -> Stack[-0x20] [WRITE]
+50087: 0010c3fc  ldr x1,[x0]
+50088:        -> 0014c0c8 [READ]
+50089: 0010c400  str x1,[sp, #0x58]
+50090:        -> Stack[-0x8] [WRITE]
+50091: 0010c404  mov x1,#0x0
+50092: 0010c408  cbz w20,0x0010c4a0
+50093:        -> 0010c4a0 [CONDITIONAL_JUMP]
+50094: 0010c40c  mov w25,w2
+50095: 0010c410  mov x24,x3
+50096: 0010c414  mov x23,x4
+50097: 0010c418  mov x22,x5
+50098: 0010c41c  mov w26,w6
+50099: 0010c420  add x1,sp,#0x50
+50100: 0010c424  mov w0,w20
+50101: 0010c428  mov w3,#0x1
+50102: 0010c42c  mov w2,#0x20
+50103: 0010c430  bl 0x00106680
+50104:        -> 00106680 [UNCONDITIONAL_CALL]
+50105: 0010c434  mov w19,w0
+50106: 0010c438  cbnz w0,0x0010c45c
+50107:        -> 0010c45c [CONDITIONAL_JUMP]
+50108: 0010c43c  ldr x0,[sp, #0x50]
+50109:        -> Stack[-0x10] [READ]
+50110: 0010c440  mov w1,w26
+50111: 0010c444  bl 0x00106140
+50112:        -> 00106140 [UNCONDITIONAL_CALL]
+50113: 0010c448  ldr x0,[sp, #0x50]
+50114:        -> Stack[-0x10] [READ]
+50115: 0010c44c  cbnz x0,0x0010c478
+50116:        -> 0010c478 [CONDITIONAL_JUMP]
+50117: 0010c450  mov x1,#0x0
+50118: 0010c454  mov w0,w20
+50119: 0010c458  bl 0x00106fc0
+50120:        -> 00106fc0 [UNCONDITIONAL_CALL]
+50121: 0010c45c  ldr x21,[x21, #0xf90]
+50122:        -> 0014af90 [READ]
+50123: 0010c460  ldr x0,[sp, #0x58]
+50124:        -> Stack[-0x8] [READ]
+50125: 0010c464  ldr x1,[x21]
+50126:        -> 0014c0c8 [READ]
+50127: 0010c468  subs x0,x0,x1
+50128: 0010c46c  mov x1,#0x0
+50129: 0010c470  b.eq 0x0010c4a8
+50130:        -> 0010c4a8 [CONDITIONAL_JUMP]
+50131: 0010c474  bl 0x00106260
+50132:        -> 00106260 [UNCONDITIONAL_CALL]
+50133: 0010c478  str w25,[x0]
+50134: 0010c47c  stp x24,x23,[x0, #0x8]
+50135: 0010c480  ldr x1,[sp, #0x50]
+50136:        -> Stack[-0x10] [READ]
+50137: 0010c484  str x22,[x0, #0x18]
+50138: 0010c488  mov w0,w20
+50139: 0010c48c  bl 0x001064c0
+50140:        -> 001064c0 [UNCONDITIONAL_CALL]
+50141: 0010c490  mov w19,w0
+50142: 0010c494  cbz w0,0x0010c45c
+50143:        -> 0010c45c [CONDITIONAL_JUMP]
+50144: 0010c498  ldr x1,[sp, #0x50]
+50145:        -> Stack[-0x10] [READ]
+50146: 0010c49c  b 0x0010c454
+50147:        -> 0010c454 [UNCONDITIONAL_JUMP]
+50148: 0010c4a0  mov w19,#0xfffffc00
+50149: 0010c4a4  b 0x0010c45c
+50150:        -> 0010c45c [UNCONDITIONAL_JUMP]
+50151: 0010c4a8  mov w0,w19
+50152: 0010c4ac  ldp x19,x20,[sp, #0x10]
+50153:        -> Stack[-0x50] [READ]
+50154: 0010c4b0  ldp x21,x22,[sp, #0x20]
+50155:        -> Stack[-0x40] [READ]
+50156: 0010c4b4  ldp x23,x24,[sp, #0x30]
+50157:        -> Stack[-0x30] [READ]
+50158: 0010c4b8  ldp x25,x26,[sp, #0x40]
+50159:        -> Stack[-0x20] [READ]
+50160: 0010c4bc  ldp x29,x30,[sp], #0x60
+50161:        -> Stack[-0x60] [DATA]
+50162: 0010c4c0  ret
+50163: 
+50164: --- DECOMPILED C ---
+50165: 
+50166: /* IM_JIRITSU::CImJiritsu::req(unsigned int, IM_JIRITSU::CImJiritsu::IMJ_REQUEST, char const*, char
+50167:    const*, char const*, unsigned int) */
+50168: 
+50169: int __thiscall
+50170: IM_JIRITSU::CImJiritsu::req
+50171:           (undefined8 param_1_00,int param_1,undefined4 param_3,undefined8 param_4,
+50172:           undefined8 param_5,undefined8 param_6,undefined4 param_7)
+50173: 
+50174: {
+50175:   int iVar1;
+50176:   undefined4 *local_10;
+50177:   long local_8;
+50178:   
+50179:   local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+50180:   if (param_1 == 0) {
+50181:     iVar1 = -0x400;
+50182:   }
+50183:   else {
+50184:     iVar1 = osal_valloc_msg_wait(param_1,&local_10,0x20,1);
+50185:     if (iVar1 == 0) {
+50186:       osal_set_msg_src(local_10,param_7);
+50187:       if (local_10 == (undefined4 *)0x0) {
+50188:         local_10 = (undefined4 *)0x0;
+50189:       }
+50190:       else {
+50191:         *local_10 = param_3;
+50192:         *(undefined8 *)(local_10 + 2) = param_4;
+50193:         *(undefined8 *)(local_10 + 4) = param_5;
+50194:         *(undefined8 *)(local_10 + 6) = param_6;
+50195:         iVar1 = osal_snd_msg(param_1,local_10);
+50196:         if (iVar1 == 0) goto LAB_0010c45c;
+50197:       }
+50198:       osal_free_msg(param_1,local_10);
+50199:     }
+50200:   }
+50201: LAB_0010c45c:
+50202:   if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+50203:                     /* WARNING: Subroutine does not return */
+50204:     __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+50205:   }
+50206:   return iVar1;
+50207: }
+50208: 
+50209: 
+50210: 
+50211: 
+50212: ================================================================================

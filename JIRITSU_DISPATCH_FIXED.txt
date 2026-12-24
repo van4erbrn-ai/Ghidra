@@ -1,0 +1,356 @@
+========== adj_cmd_set_file ==========
+33111: FUNCTION 178 / 565
+33112: ================================================================================
+33113: NAME: adj_cmd_set_file
+33114: ENTRY: 00106b00
+33115: BODY: [[00106b00, 00106b0f]]
+33116: SIGNATURE: undefined adj_cmd_set_file(void)
+33117: RETURN TYPE: undefined
+33118: THUNK: true
+33119: CALLING CONVENTION: unknown
+33120: 
+33121: --- INCOMING REFERENCES ---
+33122: 0010b9b8 -> 00106b00 [UNCONDITIONAL_CALL]
+33123: 
+33124: --- DISASSEMBLY ---
+33125: 00106b00  adrp x16,0x14b000
+33126: 00106b04  ldr x17,[x16, #0x578]
+33127:        -> 0014b578 [READ]
+33128: 00106b08  add x16,x16,#0x578
+33129: 00106b0c  br x17
+33130:        -> 001098b4 [COMPUTED_CALL]
+33131: 
+33132: --- DECOMPILED C ---
+33133: 
+33134: void adj_cmd_set_file(void)
+33135: 
+33136: {
+33137:   (*(code *)PTR_adj_cmd_set_file_0014b578)();
+33138:   return;
+33139: }
+33140: 
+33141: 
+33142: 
+33143: 
+33144: ================================================================================
+========== adj_cmd_set_file2 ==========
+29679: FUNCTION 91 / 565
+29680: ================================================================================
+29681: NAME: adj_cmd_set_file2
+29682: ENTRY: 00106590
+29683: BODY: [[00106590, 0010659f]]
+29684: SIGNATURE: undefined adj_cmd_set_file2(void)
+29685: RETURN TYPE: undefined
+29686: THUNK: true
+29687: CALLING CONVENTION: unknown
+29688: 
+29689: --- INCOMING REFERENCES ---
+29690: 0010b9e4 -> 00106590 [UNCONDITIONAL_CALL]
+29691: 
+29692: --- DISASSEMBLY ---
+29693: 00106590  adrp x16,0x14b000
+29694: 00106594  ldr x17,[x16, #0x2c0]
+29695:        -> 0014b2c0 [READ]
+29696: 00106598  add x16,x16,#0x2c0
+29697: 0010659c  br x17
+29698:        -> 0010a744 [COMPUTED_CALL]
+29699: 
+29700: --- DECOMPILED C ---
+29701: 
+29702: void adj_cmd_set_file2(void)
+29703: 
+29704: {
+29705:   (*(code *)PTR_adj_cmd_set_file2_0014b2c0)();
+29706:   return;
+29707: }
+29708: 
+29709: 
+29710: 
+29711: 
+29712: ================================================================================
+========== ExecuteSenserCommand REAL ==========
+65734: FUNCTION 427 / 565
+65735: ================================================================================
+65736: NAME: ExecuteSenserCommand
+65737: ENTRY: 00112d74
+65738: BODY: [[00112d74, 00112f17]]
+65739: SIGNATURE: undefined __cdecl ExecuteSenserCommand(OsalPacket * param_1, DmmMgr * param_2, uint * param_3)
+65740: RETURN TYPE: undefined
+65741: THUNK: false
+65742: CALLING CONVENTION: __cdecl
+65743: 
+65744: --- INCOMING REFERENCES ---
+65745: Entry Point -> 00112d74 [EXTERNAL]
+65746: 0014b3e8 -> 00112d74 [DATA]
+65747: 001067ec -> 00112d74 [COMPUTED_CALL]
+65748: 00137c74 -> 00112d74 [INDIRECTION]
+65749: 00139924 -> 00112d74 [DATA]
+65750: 
+65751: --- DISASSEMBLY ---
+65752: 00112d74  stp x29,x30,[sp, #-0xe0]!
+65753:        -> Stack[-0xe0] [WRITE]
+65754: 00112d78  mov x29,sp
+65755: 00112d7c  stp x21,x22,[sp, #0x20]
+65756:        -> Stack[-0xc0] [WRITE]
+65757: 00112d80  adrp x21,0x14a000
+65758: 00112d84  stp x23,x24,[sp, #0x30]
+65759:        -> Stack[-0xb0] [WRITE]
+65760: 00112d88  mov x23,x2
+65761: 00112d8c  ldr x2,[x21, #0xf90]
+65762:        -> 0014af90 [READ]
+65763: 00112d90  stp x19,x20,[sp, #0x10]
+65764:        -> Stack[-0xd0] [WRITE]
+65765: 00112d94  stp x25,x26,[sp, #0x40]
+65766:        -> Stack[-0xa0] [WRITE]
+65767: 00112d98  add x25,sp,#0x78
+65768: 00112d9c  ldr x3,[x2]
+65769:        -> 0014c0c8 [READ]
+65770: 00112da0  str x3,[sp, #0xd8]
+65771:        -> Stack[-0x8] [WRITE]
+65772: 00112da4  mov x3,#0x0
+65773: 00112da8  ldr w0,[x0, #0x20]
+65774: 00112dac  ldr x2,[x1]
+65775: 00112db0  sub w0,w0,#0x1c
+65776: 00112db4  ldr w1,[x1, #0x10]
+65777: 00112db8  ldr x19,[x2, #0x8]
+65778: 00112dbc  stp xzr,xzr,[sp, #0x78]
+65779:        -> Stack[-0x68] [WRITE]
+65780: 00112dc0  stp xzr,xzr,[sp, #0x88]
+65781:        -> Stack[-0x58] [WRITE]
+65782: 00112dc4  stp xzr,xzr,[sp, #0x98]
+65783:        -> Stack[-0x48] [WRITE]
+65784: 00112dc8  stp xzr,xzr,[sp, #0xa8]
+65785:        -> Stack[-0x38] [WRITE]
+65786: 00112dcc  stp xzr,xzr,[sp, #0xb8]
+65787:        -> Stack[-0x28] [WRITE]
+65788: 00112dd0  stp xzr,xzr,[sp, #0xc8]
+65789:        -> Stack[-0x18] [WRITE]
+65790: 00112dd4  ldp x2,x3,[x19]
+65791: 00112dd8  stp x2,x3,[sp, #0x78]
+65792:        -> Stack[-0x68] [WRITE]
+65793: 00112ddc  ldr x2,[x19, #0x10]
+65794: 00112de0  str x2,[sp, #0x88]
+65795:        -> Stack[-0x58] [WRITE]
+65796: 00112de4  ldr w2,[x19, #0x18]
+65797: 00112de8  str w2,[sp, #0x90]
+65798:        -> Stack[-0x50] [WRITE]
+65799: 00112dec  stp w0,w1,[sp, #0xa0]
+65800:        -> Stack[-0x40] [WRITE]
+65801: 00112df0  add x0,x19,#0x1c
+65802: 00112df4  str x0,[sp, #0x98]
+65803:        -> Stack[-0x48] [WRITE]
+65804: 00112df8  str x0,[sp, #0xc8]
+65805:        -> Stack[-0x18] [WRITE]
+65806: 00112dfc  ldr w0,[sp, #0x78]
+65807:        -> Stack[-0x68] [READ]
+65808: 00112e00  stp wzr,w1,[sp, #0xd0]
+65809:        -> Stack[-0x10] [WRITE]
+65810: 00112e04  tbnz w0,#0x1f,0x00112ed0
+65811:        -> 00112ed0 [CONDITIONAL_JUMP]
+65812: 00112e08  bl 0x001062f0
+65813:        -> 001062f0 [UNCONDITIONAL_CALL]
+65814: 00112e0c  mov x20,x0
+65815: 00112e10  cbz x0,0x00112ee8
+65816:        -> 00112ee8 [CONDITIONAL_JUMP]
+65817: 00112e14  ldr x0,[x0]
+65818: 00112e18  cbz x0,0x00112ee8
+65819:        -> 00112ee8 [CONDITIONAL_JUMP]
+65820: 00112e1c  ldp x0,x26,[x20, #0x18]
+65821: 00112e20  adrp x1,0x137000
+65822: 00112e24  add x1,x1,#0x715
+65823:        -> 00137715 [PARAM]
+65824: 00112e28  bl 0x001063f0
+65825:        -> 001063f0 [UNCONDITIONAL_CALL]
+65826: 00112e2c  mov x24,x0
+65827: 00112e30  bl 0x00106500
+65828:        -> 00106500 [UNCONDITIONAL_CALL]
+65829: 00112e34  mov x22,x0
+65830: 00112e38  cbz x0,0x00112e74
+65831:        -> 00112e74 [CONDITIONAL_JUMP]
+65832: 00112e3c  bl 0x00106220
+65833:        -> 00106220 [UNCONDITIONAL_CALL]
+65834: 00112e40  stp xzr,xzr,[sp, #0x58]
+65835:        -> Stack[-0x88] [WRITE]
+65836: 00112e44  mov w1,#0x81
+65837: 00112e48  strh w1,[sp, #0x58]
+65838:        -> Stack[-0x88] [WRITE]
+65839: 00112e4c  adrp x1,0x136000
+65840: 00112e50  add x1,x1,#0xaf3
+65841:        -> 00136af3 [PARAM]
+65842: 00112e54  stp xzr,xzr,[sp, #0x68]
+65843:        -> Stack[-0x78] [WRITE]
+65844: 00112e58  stp x1,x22,[sp, #0x60]
+65845:        -> 00136af3 [DATA]
+65846:        -> Stack[-0x80] [WRITE]
+65847: 00112e5c  str w0,[sp, #0x70]
+65848:        -> Stack[-0x70] [WRITE]
+65849: 00112e60  add x0,sp,#0x58
+65850: 00112e64  bl 0x00107030
+65851:        -> 00107030 [UNCONDITIONAL_CALL]
+65852: 00112e68  mov w0,#0x102
+65853: 00112e6c  movk w0,#0x1000, LSL #16
+65854: 00112e70  b 0x00112e8c
+65855:        -> 00112e8c [UNCONDITIONAL_JUMP]
+65856: 00112e74  ldr w0,[sp, #0x78]
+65857:        -> Stack[-0x68] [READ]
+65858: 00112e78  mov x4,x26
+65859: 00112e7c  ldr x3,[x20]
+65860: 00112e80  add x2,sp,#0xa8
+65861: 00112e84  mov x1,x25
+65862: 00112e88  blr x24
+65863: 00112e8c  ldp x2,x3,[sp, #0xa8]
+65864:        -> Stack[-0x38] [READ]
+65865:        -> Stack[-0x38] [DATA]
+65866: 00112e90  stp x2,x3,[x19]
+65867: 00112e94  ldr x1,[sp, #0xb8]
+65868:        -> Stack[-0x28] [READ]
+65869: 00112e98  str x1,[x19, #0x10]
+65870: 00112e9c  ldr x21,[x21, #0xf90]
+65871:        -> 0014af90 [READ]
+65872: 00112ea0  ldr w1,[sp, #0xc0]
+65873:        -> Stack[-0x20] [READ]
+65874: 00112ea4  str w0,[x19]
+65875: 00112ea8  str w1,[x19, #0x18]
+65876: 00112eac  ldr w0,[sp, #0xd0]
+65877:        -> Stack[-0x10] [READ]
+65878: 00112eb0  add w0,w0,#0x1c
+65879: 00112eb4  str w0,[x23]
+65880: 00112eb8  ldr x0,[sp, #0xd8]
+65881:        -> Stack[-0x8] [READ]
+65882: 00112ebc  ldr x1,[x21]
+65883:        -> 0014c0c8 [READ]
+65884: 00112ec0  subs x0,x0,x1
+65885: 00112ec4  mov x1,#0x0
+65886: 00112ec8  b.eq 0x00112efc
+65887:        -> 00112efc [CONDITIONAL_JUMP]
+65888: 00112ecc  bl 0x00106260
+65889:        -> 00106260 [UNCONDITIONAL_CALL]
+65890: 00112ed0  cmn w0,#0x1
+65891: 00112ed4  b.ne 0x00112ef0
+65892:        -> 00112ef0 [CONDITIONAL_JUMP]
+65893: 00112ed8  add x1,sp,#0xa8
+65894: 00112edc  mov x0,x25
+65895: 00112ee0  bl 0x00106a40
+65896:        -> 00106a40 [UNCONDITIONAL_CALL]
+65897: 00112ee4  b 0x00112e8c
+65898:        -> 00112e8c [UNCONDITIONAL_JUMP]
+65899: 00112ee8  mov w0,#0x24
+65900: 00112eec  b 0x00112e6c
+65901:        -> 00112e6c [UNCONDITIONAL_JUMP]
+65902: 00112ef0  mov w0,#0x5
+65903: 00112ef4  movk w0,#0xa000, LSL #16
+65904: 00112ef8  b 0x00112e8c
+65905:        -> 00112e8c [UNCONDITIONAL_JUMP]
+65906: 00112efc  mov w0,#0x0
+65907: 00112f00  ldp x19,x20,[sp, #0x10]
+65908:        -> Stack[-0xd0] [READ]
+65909: 00112f04  ldp x21,x22,[sp, #0x20]
+65910:        -> Stack[-0xc0] [READ]
+65911: 00112f08  ldp x23,x24,[sp, #0x30]
+65912:        -> Stack[-0xb0] [READ]
+65913: 00112f0c  ldp x25,x26,[sp, #0x40]
+65914:        -> Stack[-0xa0] [READ]
+65915: 00112f10  ldp x29,x30,[sp], #0xe0
+65916:        -> Stack[-0xe0] [DATA]
+65917: 00112f14  ret
+65918: 
+65919: --- DECOMPILED C ---
+65920: 
+65921: /* Jiritsu::CParserControl::ExecuteSenserCommand(OsalPacket*, DmmMgr*, unsigned int*) */
+65922: 
+65923: undefined8
+65924: Jiritsu::CParserControl::ExecuteSenserCommand(OsalPacket *param_1,DmmMgr *param_2,uint *param_3)
+65925: 
+65926: {
+65927:   long lVar1;
+65928:   undefined *puVar2;
+65929:   uint uVar3;
+65930:   long *plVar4;
+65931:   code *pcVar5;
+65932:   char *__s;
+65933:   size_t sVar6;
+65934:   ulong *puVar7;
+65935:   undefined8 local_88;
+65936:   char *local_80;
+65937:   char *local_78;
+65938:   ulong local_70;
+65939:   ulong local_68;
+65940:   ulong uStack_60;
+65941:   ulong local_58;
+65942:   ulong local_50;
+65943:   uint *local_48;
+65944:   int local_40;
+65945:   uint uStack_3c;
+65946:   ulong local_38;
+65947:   ulong uStack_30;
+65948:   ulong local_28;
+65949:   undefined8 local_20;
+65950:   uint *local_18;
+65951:   long local_10;
+65952:   long local_8;
+65953:   
+65954:   local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+65955:   puVar7 = *(ulong **)(*(long *)param_2 + 8);
+65956:   local_38 = 0;
+65957:   uStack_30 = 0;
+65958:   local_28 = 0;
+65959:   local_20 = 0;
+65960:   local_68 = *puVar7;
+65961:   uStack_60 = puVar7[1];
+65962:   local_58 = puVar7[2];
+65963:   local_50 = (ulong)(uint)puVar7[3];
+65964:   _local_40 = CONCAT44(*(uint *)(param_2 + 0x10),*(int *)(param_1 + 0x20) + -0x1c);
+65965:   local_48 = (uint *)((long)puVar7 + 0x1c);
+65966:   local_10 = (ulong)*(uint *)(param_2 + 0x10) << 0x20;
+65967:   local_18 = local_48;
+65968:   if ((int)local_68 < 0) {
+65969:     if ((int)local_68 == -1) {
+65970:       uVar3 = DebugCommand((tag_ParserSensReqParam *)&local_68,(tag_ParserSensResParam *)&local_38);
+65971:     }
+65972:     else {
+65973:       uVar3 = 0xa0000005;
+65974:     }
+65975:   }
+65976:   else {
+65977:     plVar4 = (long *)getImInst();
+65978:     if ((plVar4 == (long *)0x0) || (*plVar4 == 0)) {
+65979:       uVar3 = 0x24;
+65980:     }
+65981:     else {
+65982:       lVar1 = plVar4[4];
+65983:       pcVar5 = (code *)dlsym(plVar4[3],"SenserCommandIf");
+65984:       __s = (char *)dlerror();
+65985:       if (__s == (char *)0x0) {
+65986:         uVar3 = (*pcVar5)(local_68 & 0xffffffff,(tag_ParserSensReqParam *)&local_68,&local_38,
+65987:                           *plVar4,lVar1);
+65988:         goto LAB_00112e8c;
+65989:       }
+65990:       sVar6 = strlen(__s);
+65991:       local_88 = 0x81;
+65992:       local_80 = "sym create err pErr";
+65993:       local_70 = sVar6 & 0xffffffff;
+65994:       local_78 = __s;
+65995:       jiritsu_logrec(&local_88);
+65996:       uVar3 = 0x102;
+65997:     }
+65998:     uVar3 = uVar3 | 0x10000000;
+65999:   }
+66000: LAB_00112e8c:
+66001:   *puVar7 = local_38;
+66002:   puVar7[1] = uStack_30;
+66003:   puVar7[2] = local_28;
+66004:   puVar2 = PTR___stack_chk_guard_0014af90;
+66005:   *(uint *)puVar7 = uVar3;
+66006:   *(uint *)(puVar7 + 3) = (uint)local_20;
+66007:   *param_3 = (int)local_10 + 0x1c;
+66008:   if (local_8 - *(long *)puVar2 != 0) {
+66009:                     /* WARNING: Subroutine does not return */
+66010:     __stack_chk_fail(local_8 - *(long *)puVar2,0);
+66011:   }
+66012:   return 0;
+66013: }
+66014: 
+66015: 
+66016: 
+66017: 
+66018: ================================================================================

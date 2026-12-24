@@ -1,0 +1,395 @@
+========== 0010c0fc (1 hits) ==========
+6860: 
+6861: ADDRESS: 001140f7
+6862: TYPE: string
+6863: VALUE: JIRITSU_START
+6864:     XREF FROM: 0010c0fc | TYPE: PARAM
+6865: 
+6866: ADDRESS: 00114105
+6867: TYPE: string
+6868: VALUE: JIRITSU_DEBUG
+6869:     XREF FROM: 0010c118 | TYPE: PARAM
+6870: 
+6871: ADDRESS: 00114113
+6872: TYPE: string
+6873: VALUE: JIRITSU_FIRMUP
+6874:     XREF FROM: 0010c134 | TYPE: PARAM
+6875: 
+---
+========== 0014aaf0 (5 hits) ==========
+30: .eh_frame | START=00137ca0 | END=001399ef | SIZE=0x1d50 | READ=true | WRITE=false | EXECUTE=true
+31: .gcc_except_table | START=001399f0 | END=0013a0eb | SIZE=0x6fc | READ=true | WRITE=false | EXECUTE=true
+32: .init_array | START=0014aae0 | END=0014aae7 | SIZE=0x8 | READ=true | WRITE=false | EXECUTE=false
+33: .fini_array | START=0014aae8 | END=0014aaef | SIZE=0x8 | READ=true | WRITE=false | EXECUTE=false
+34: .data.rel.ro | START=0014aaf0 | END=0014ad4f | SIZE=0x260 | READ=true | WRITE=false | EXECUTE=false
+35: .dynamic | START=0014ad50 | END=0014af6f | SIZE=0x220 | READ=true | WRITE=false | EXECUTE=false
+36: .got | START=0014af70 | END=0014afe7 | SIZE=0x78 | READ=true | WRITE=false | EXECUTE=false
+37: .got.plt | START=0014afe8 | END=0014b81f | SIZE=0x838 | READ=true | WRITE=false | EXECUTE=false
+38: .data | START=0014b820 | END=0014b83f | SIZE=0x20 | READ=true | WRITE=true | EXECUTE=false
+39: .bss | START=0014b840 | END=0014bc8f | SIZE=0x450 | READ=true | WRITE=true | EXECUTE=false
+40: EXTERNAL | START=0014c000 | END=0014c447 | SIZE=0x448 | READ=true | WRITE=true | EXECUTE=false
+41: .comment | START=.comment::00000000 | END=.comment::0000001d | SIZE=0x1e | READ=false | WRITE=false | EXECUTE=false
+42: .shstrtab | START=.shstrtab::00000000 | END=.shstrtab::000000fb | SIZE=0xfc | READ=false | WRITE=false | EXECUTE=false
+43: _elfSectionHeaders | START=_elfSectionHeaders::00000000 | END=_elfSectionHeaders::000006bf | SIZE=0x6c0 | READ=false | WRITE=false | EXECUTE=false
+44: 
+45: ================================================================================
+---
+2808: 0013a050 | Label | lsda_exception_table_0013a050
+2809: 0013a0b0 | Label | lsda_exception_table_0013a0b0
+2810: 0014aae0 | Label | __DT_INIT_ARRAY
+2811: 0014aae8 | Label | __DT_FINI_ARRAY
+2812: 0014aaf0 | Label | DAT_0014aaf0
+2813: 0014aaf8 | Label | PTR_s_/tmp/jiritsu/Cam_AdjustGuide_Fil_0014aaf8
+2814: 0014ab00 | Label | DAT_0014ab00
+2815: 0014ad10 | Label | _ZTIN10libJiritsu19FileAccessExceptionE
+2816: 0014ad10 | Label | typeinfo
+2817: 0014ad28 | Label | _ZTVN10libJiritsu19FileAccessExceptionE
+2818: 0014ad28 | Label | vtable
+2819: 0014ad38 | Label | PTR_~FileAccessException_0014ad38
+2820: 0014ad50 | Label | _DYNAMIC
+2821: 0014af70 | Label | PTR__DYNAMIC_0014af70
+2822: 0014af78 | Label | PTR_vtable_0014af78
+2823: 0014af80 | Label | PTR_~FileAccessException_0014af80
+---
+24007: VALUE: 001070d8
+24008:     XREF FROM: _elfSectionHeaders::00000490 | TYPE: DATA
+24009:     XREF FROM: 0014ae08 | TYPE: DATA
+24010: 
+24011: ADDRESS: 0014aaf0
+24012: TYPE: undefined1
+24013: VALUE: 0x10
+24014:     XREF FROM: _elfSectionHeaders::000004d0 | TYPE: DATA
+24015:     XREF FROM: 001097d8 | TYPE: READ
+24016: 
+24017: ADDRESS: 0014aaf8
+24018: TYPE: pointer
+24019: VALUE: 00114220
+24020:     XREF FROM: 001097e8 | TYPE: READ
+24021: 
+24022: ADDRESS: 0014ab00
+---
+43783: 001097cc  add x2,x2,#0xaf0
+43784: 001097d0  mov x1,#0x0
+43785: 001097d4  lsl x4,x1,#0x4
+43786: 001097d8  ldrb w4,[x4, x2]
+43787:        -> 0014aaf0 [READ]
+43788:        -> 0014ab00 [READ]
+43789: 001097dc  cmp w4,w0
+43790: 001097e0  b.ne 0x001097f0
+43791:        -> 001097f0 [CONDITIONAL_JUMP]
+43792: 001097e4  add x2,x2,w1, SXTW  #0x4
+43793: 001097e8  ldr x0,[x2, #0x8]
+43794:        -> 0014aaf8 [READ]
+43795:        -> 00114220 [DATA]
+43796: 001097ec  b 0x001097c4
+43797:        -> 001097c4 [UNCONDITIONAL_JUMP]
+43798: 001097f0  add x1,x1,#0x1
+---
+43851:     break;
+43852:   default:
+43853:     lVar2 = 0;
+43854:     do {
+43855:       if ((&DAT_0014aaf0)[lVar2 * 0x10] == param_1) {
+43856:         return (&PTR_s__tmp_jiritsu_Cam_AdjustGuide_Fil_0014aaf8)[(long)(int)lVar2 * 2];
+43857:       }
+43858:       lVar2 = lVar2 + 1;
+43859:     } while (lVar2 != 0x22);
+43860:     pcVar1 = "";
+43861:   }
+43862:   return pcVar1;
+43863: }
+43864: 
+43865: 
+43866: 
+---
+========== 0014aaf8 (5 hits) ==========
+2809: 0013a0b0 | Label | lsda_exception_table_0013a0b0
+2810: 0014aae0 | Label | __DT_INIT_ARRAY
+2811: 0014aae8 | Label | __DT_FINI_ARRAY
+2812: 0014aaf0 | Label | DAT_0014aaf0
+2813: 0014aaf8 | Label | PTR_s_/tmp/jiritsu/Cam_AdjustGuide_Fil_0014aaf8
+2814: 0014ab00 | Label | DAT_0014ab00
+2815: 0014ad10 | Label | _ZTIN10libJiritsu19FileAccessExceptionE
+2816: 0014ad10 | Label | typeinfo
+2817: 0014ad28 | Label | _ZTVN10libJiritsu19FileAccessExceptionE
+2818: 0014ad28 | Label | vtable
+2819: 0014ad38 | Label | PTR_~FileAccessException_0014ad38
+2820: 0014ad50 | Label | _DYNAMIC
+2821: 0014af70 | Label | PTR__DYNAMIC_0014af70
+2822: 0014af78 | Label | PTR_vtable_0014af78
+2823: 0014af80 | Label | PTR_~FileAccessException_0014af80
+2824: 0014af88 | Label | PTR_jiritsu_thread_0014af88
+---
+7017: ADDRESS: 00114220
+7018: TYPE: string
+7019: VALUE: /tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_AWB32_CHK.bin
+7020:     XREF FROM: 001097e8 | TYPE: DATA
+7021:     XREF FROM: 0014aaf8 | TYPE: DATA
+7022: 
+7023: ADDRESS: 00114262
+7024: TYPE: string
+7025: VALUE: /tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_AWB58_CHK.bin
+7026: 
+7027: ADDRESS: 001142a4
+7028: TYPE: string
+7029: VALUE: /tmp/jiritsu/Cam_AdjustGuide_Files/Req_Files/REQ_CC_AWB_ADJ_ND.bin
+7030: 
+7031: ADDRESS: 001142e7
+7032: TYPE: string
+---
+24013: VALUE: 0x10
+24014:     XREF FROM: _elfSectionHeaders::000004d0 | TYPE: DATA
+24015:     XREF FROM: 001097d8 | TYPE: READ
+24016: 
+24017: ADDRESS: 0014aaf8
+24018: TYPE: pointer
+24019: VALUE: 00114220
+24020:     XREF FROM: 001097e8 | TYPE: READ
+24021: 
+24022: ADDRESS: 0014ab00
+24023: TYPE: undefined1
+24024: VALUE: 0x11
+24025:     XREF FROM: 001097d8 | TYPE: READ
+24026: 
+24027: ADDRESS: 0014ad10
+24028: TYPE: pointer __((offset(0x10)))
+---
+43790: 001097e0  b.ne 0x001097f0
+43791:        -> 001097f0 [CONDITIONAL_JUMP]
+43792: 001097e4  add x2,x2,w1, SXTW  #0x4
+43793: 001097e8  ldr x0,[x2, #0x8]
+43794:        -> 0014aaf8 [READ]
+43795:        -> 00114220 [DATA]
+43796: 001097ec  b 0x001097c4
+43797:        -> 001097c4 [UNCONDITIONAL_JUMP]
+43798: 001097f0  add x1,x1,#0x1
+43799: 001097f4  cmp x1,#0x22
+43800: 001097f8  b.ne 0x001097d4
+43801:        -> 001097d4 [CONDITIONAL_JUMP]
+43802: 001097fc  adrp x0,0x113000
+43803: 00109800  add x0,x0,#0x945
+43804:        -> 00113945 [DATA]
+43805: 00109804  b 0x001097c4
+---
+43852:   default:
+43853:     lVar2 = 0;
+43854:     do {
+43855:       if ((&DAT_0014aaf0)[lVar2 * 0x10] == param_1) {
+43856:         return (&PTR_s__tmp_jiritsu_Cam_AdjustGuide_Fil_0014aaf8)[(long)(int)lVar2 * 2];
+43857:       }
+43858:       lVar2 = lVar2 + 1;
+43859:     } while (lVar2 != 0x22);
+43860:     pcVar1 = "";
+43861:   }
+43862:   return pcVar1;
+43863: }
+43864: 
+43865: 
+43866: 
+43867: 
+---
+========== 0014b848 (26 hits) ==========
+3096: 0014b810 | Label | PTR_jiritsu_logrec_0014b810
+3097: 0014b818 | Label | PTR_sys_get_dir_size_0014b818
+3098: 0014b820 | Label | PTR_LOOP_0014b820
+3099: 0014b840 | Label | DAT_0014b840
+3100: 0014b848 | Label | DAT_0014b848
+3101: 0014b850 | Label | DAT_0014b850
+3102: 0014bc50 | Label | DAT_0014bc50
+3103: 0014bc58 | Label | DAT_0014bc58
+3104: 0014bc60 | Label | g_cbHandle
+3105: 0014bc68 | Label | g_raw_res_size
+3106: 0014bc6c | Label | DAT_0014bc6c
+3107: 0014bc6d | Label | g_nPrintStatus
+3108: 0014bc6e | Label | DAT_0014bc6e
+3109: 0014c000 | Function | operator.new[]
+3110: 0014c008 | Function | __fxstat
+3111: 0014c010 | Function | Fsys_Move
+---
+43420: 001095e4  ldr x0,[x19]
+43421: 001095e8  adrp x21,0x14b000
+43422: 001095ec  ldr x25,[x0, #0x8]
+43423: 001095f0  ldr x0,[x21, #0x848]
+43424:        -> 0014b848 [READ]
+43425: 001095f4  cbz x0,0x001095fc
+43426:        -> 001095fc [CONDITIONAL_JUMP]
+43427: 001095f8  bl 0x00106440
+43428:        -> 00106440 [UNCONDITIONAL_CALL]
+43429: 001095fc  mov x1,#0x1
+43430: 00109600  mov w0,w23
+43431: 00109604  bl 0x00106160
+43432:        -> 00106160 [UNCONDITIONAL_CALL]
+43433: 00109608  mov x19,x0
+43434: 0010960c  mov x2,x24
+43435: 00109610  add x1,x25,#0x1
+---
+43433: 00109608  mov x19,x0
+43434: 0010960c  mov x2,x24
+43435: 00109610  add x1,x25,#0x1
+43436: 00109614  str x0,[x21, #0x848]
+43437:        -> 0014b848 [WRITE]
+43438: 00109618  bl 0x00106080
+43439:        -> 00106080 [UNCONDITIONAL_CALL]
+43440: 0010961c  mov x2,#0x2400
+43441: 00109620  mov x1,#0x0
+43442: 00109624  mov w3,#0x2f
+43443: 00109628  movk x2,#0x1000, LSL #32
+43444: 0010962c  cmp w22,w1
+43445: 00109630  b.ls 0x00109690
+43446:        -> 00109690 [CONDITIONAL_JUMP]
+43447: 00109634  ldrb w0,[x19, x1]
+43448: 00109638  cmp w0,#0x5c
+---
+43460: 0010965c  mov x0,x19
+43461: 00109660  bl 0x00106440
+43462:        -> 00106440 [UNCONDITIONAL_CALL]
+43463: 00109664  str xzr,[x21, #0x848]
+43464:        -> 0014b848 [WRITE]
+43465: 00109668  b 0x001095b0
+43466:        -> 001095b0 [UNCONDITIONAL_JUMP]
+43467: 0010966c  mov w0,#0x15
+43468: 00109670  movk w0,#0x1000, LSL #16
+43469: 00109674  ldp x21,x22,[sp, #0x20]
+43470:        -> Stack[-0x30] [READ]
+43471: 00109678  ldp x23,x24,[sp, #0x30]
+43472:        -> Stack[-0x20] [READ]
+43473: 0010967c  ldr x25,[sp, #0x40]
+43474:        -> Stack[-0x10] [READ]
+43475: 00109680  str w0,[x20, #0x1c]
+---
+43505:       goto LAB_00109670;
+43506:     }
+43507:     if (*(char *)(param_1 + 0x28) == '\0') {
+43508:       lVar6 = *(long *)(*(long *)param_2 + 8);
+43509:       if (DAT_0014b848 != (void *)0x0) {
+43510:         free(DAT_0014b848);
+43511:       }
+43512:       __dest = calloc((ulong)uVar5,1);
+43513:       DAT_0014b848 = __dest;
+43514:       memcpy(__dest,(void *)(lVar6 + 1),(ulong)uVar2);
+43515:       lVar6 = 0;
+43516:       do {
+43517:         if (uVar2 <= (uint)lVar6) {
+43518:           uVar5 = 0;
+43519:           goto LAB_00109674;
+43520:         }
+---
+43506:     }
+43507:     if (*(char *)(param_1 + 0x28) == '\0') {
+43508:       lVar6 = *(long *)(*(long *)param_2 + 8);
+43509:       if (DAT_0014b848 != (void *)0x0) {
+43510:         free(DAT_0014b848);
+43511:       }
+43512:       __dest = calloc((ulong)uVar5,1);
+43513:       DAT_0014b848 = __dest;
+43514:       memcpy(__dest,(void *)(lVar6 + 1),(ulong)uVar2);
+43515:       lVar6 = 0;
+43516:       do {
+43517:         if (uVar2 <= (uint)lVar6) {
+43518:           uVar5 = 0;
+43519:           goto LAB_00109674;
+43520:         }
+43521:         if (*(char *)((long)__dest + lVar6) == '\\') {
+---
+43509:       if (DAT_0014b848 != (void *)0x0) {
+43510:         free(DAT_0014b848);
+43511:       }
+43512:       __dest = calloc((ulong)uVar5,1);
+43513:       DAT_0014b848 = __dest;
+43514:       memcpy(__dest,(void *)(lVar6 + 1),(ulong)uVar2);
+43515:       lVar6 = 0;
+43516:       do {
+43517:         if (uVar2 <= (uint)lVar6) {
+43518:           uVar5 = 0;
+43519:           goto LAB_00109674;
+43520:         }
+43521:         if (*(char *)((long)__dest + lVar6) == '\\') {
+43522:           *(undefined1 *)((long)__dest + lVar6) = 0x2f;
+43523:         }
+43524:         pbVar1 = (byte *)((long)__dest + lVar6);
+---
+43524:         pbVar1 = (byte *)((long)__dest + lVar6);
+43525:         lVar6 = lVar6 + 1;
+43526:       } while ((0x2c < *pbVar1) || ((0x100000002400U >> ((ulong)*pbVar1 & 0x3f) & 1) == 0));
+43527:       free(__dest);
+43528:       DAT_0014b848 = (void *)0x0;
+43529:     }
+43530:   }
+43531:   else {
+43532:     jiritsu_cpp_logrec(0x81,"adj_cmd_set_file_path: Request raw data size error.(max_size:%d)\n",
+43533:                        0x201);
+43534:   }
+43535:   uVar5 = 0x201;
+43536: LAB_00109670:
+43537:   uVar5 = uVar5 | 0x10000000;
+43538: LAB_00109674:
+43539:   *(uint *)(param_1 + 0x1c) = uVar5;
+---
+44952: 00109fd8  b 0x00109f98
+44953:        -> 00109f98 [UNCONDITIONAL_JUMP]
+44954: 00109fdc  adrp x0,0x14b000
+44955: 00109fe0  ldr x22,[x0, #0x848]
+44956:        -> 0014b848 [READ]
+44957: 00109fe4  cbz x22,0x00109f7c
+44958:        -> 00109f7c [CONDITIONAL_JUMP]
+44959: 00109fe8  mov x0,x21
+44960: 00109fec  bl 0x00106220
+44961:        -> 00106220 [UNCONDITIONAL_CALL]
+44962: 00109ff0  mov x1,x22
+44963: 00109ff4  mov x2,x0
+44964: 00109ff8  mov x0,x21
+44965: 00109ffc  bl 0x001068b0
+44966:        -> 001068b0 [UNCONDITIONAL_CALL]
+44967: 0010a000  cbnz w0,0x0010a010
+---
+45005:   size_t __n_00;
+45006:   
+45007:   __n_00 = (size_t)param_4;
+45008:   memset(param_3,0,__n_00);
+45009:   __s2 = DAT_0014b848;
+45010:   if (param_1 < 5) {
+45011:     switch(param_1) {
+45012:     case 1:
+45013:       __s2 = "/tmp/jiritsu/DIAC.csv";
+45014:       break;
+45015:     case 2:
+45016:       __s2 = "/tmp/jiritsu/libJit.so";
+45017:       break;
+45018:     case 3:
+45019:       __s2 = "/tmp/jiritsu/jit.log";
+45020:       break;
+---
+45028:   else {
+45029:     if (param_1 != 0xff) {
+45030:       return param_3;
+45031:     }
+45032:     if (DAT_0014b848 == (char *)0x0) {
+45033:       return param_3;
+45034:     }
+45035:     __n = strlen(param_2);
+45036:     iVar1 = strncmp(param_2,__s2,__n);
+45037:     if (iVar1 != 0) {
+45038:       if (*__s2 == '/') {
+45039:         pcVar2 = "%s%s";
+45040:       }
+45041:       else {
+45042:         pcVar2 = "%s/%s";
+45043:       }
+---
+45194: 0010a1ac  str w0,[x24]
+45195: 0010a1b0  str w19,[x20]
+45196: 0010a1b4  adrp x19,0x14b000
+45197: 0010a1b8  ldr x0,[x19, #0x848]
+45198:        -> 0014b848 [READ]
+45199: 0010a1bc  cbz x0,0x0010a1c8
+45200:        -> 0010a1c8 [CONDITIONAL_JUMP]
+45201: 0010a1c0  bl 0x00106440
+45202:        -> 00106440 [UNCONDITIONAL_CALL]
+45203: 0010a1c4  str xzr,[x19, #0x848]
+45204:        -> 0014b848 [WRITE]
+45205: 0010a1c8  mov x0,x22
+45206: 0010a1cc  bl 0x00106eb0
+45207:        -> 00106eb0 [UNCONDITIONAL_CALL]
+45208: 0010a1d0  ldr x25,[x25, #0xf90]
+45209:        -> 0014af90 [READ]
+---

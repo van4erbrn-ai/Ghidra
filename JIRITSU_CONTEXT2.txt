@@ -1,0 +1,442 @@
+========== SET_FILE ==========
+44360:               }
+44361:               else {
+44362:                 __buf = (void *)(lVar10 + 3);
+44363:               }
+44364:               uVar6 = write(uVar4,__buf,(ulong)uVar1);
+44365:               uVar9 = uVar6 & 0xffffffff;
+44366:               fsync(uVar4);
+44367:               close(uVar4);
+44368:               if ((uint)uVar6 == uVar1) {
+44369:                 iVar3 = strcmp((char *)__s1,"/tmp/jiritsu/libJit.so");
+44370:                 if (iVar3 == 0) {
+44371:                   jiritsu_cppdump_logrec
+44372:                             (0x84,"adj_cmd_set_file: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16);
+44373:                   lVar10 = dlopen("/tmp/jiritsu/libJit.so",1);
+44374:                   if (lVar10 == 0) {
+44375:                     jiritsu_cppdump_logrec
+44376:                               (0x84,"adj_cmd_set_file: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16)
+44377:                     ;
+44378:                     uVar8 = 0x10000000;
+44379:                     goto LAB_00109b10;
+44380:                   }
+44381:                   dlclose();
+44382:                 }
+44383:                 uVar8 = 0;
+44384:                 goto LAB_00109b10;
+44385:               }
+44386:               jiritsu_cpp_logrec(0x81,"adj_cmd_set_file: write err fd_mem = %u",uVar1);
+44387:               uVar8 = 9;
+44388:             }
+44389:           }
+44390:           else {
+44391:             uVar8 = 0x15;
+44392:           }
+44393:         }
+44394:         goto LAB_001099bc;
+44395:       }
+44396:       goto LAB_001098f8;
+44397:     }
+44398:     uVar8 = 4;
+44399:   }
+44400:   else {
+44401: LAB_001098f4:
+44402:     uVar9 = 0;
+44403: LAB_001098f8:
+44404:     uVar8 = 0x201;
+44405:   }
+44406: LAB_001099bc:
+44407:   uVar8 = uVar8 | 0x10000000;
+44408: LAB_00109b10:
+44409:   puVar2 = PTR___stack_chk_guard_0014af90;
+44410:   *(uint *)(param_1 + 0x1c) = uVar8;
+44411:   if (local_8 - *(long *)puVar2 != 0) {
+44412:                     /* WARNING: Subroutine does not return */
+44413:     __stack_chk_fail(local_8 - *(long *)puVar2,0);
+44414:   }
+44415:   return uVar9;
+44416: }
+44417: 
+44418: 
+44419: 
+44420: 
+44421: ================================================================================
+44422: FUNCTION 328 / 565
+44423: ================================================================================
+44424: NAME: adj_cmd_get_file
+44425: ENTRY: 00109bd8
+44426: BODY: [[00109bd8, 00109ed7] [00109eec, 00109f13]]
+44427: SIGNATURE: undefined adj_cmd_get_file(void)
+44428: RETURN TYPE: undefined
+44429: THUNK: false
+44430: CALLING CONVENTION: unknown
+44431: 
+44432: --- INCOMING REFERENCES ---
+44433: Entry Point -> 00109bd8 [EXTERNAL]
+44434: 0014b788 -> 00109bd8 [DATA]
+44435: 00106f2c -> 00109bd8 [COMPUTED_CALL]
+44436: 00137954 -> 00109bd8 [INDIRECTION]
+44437: 00138624 -> 00109bd8 [DATA]
+44438: 00139a3e -> 00109bd8 [DATA]
+44439: 
+44440: --- DISASSEMBLY ---
+44441: 00109bd8  mov x12,#0x20d0
+44442: 00109bdc  sub sp,sp,x12
+44443: 00109be0  stp x29,x30,[sp]
+44444:        -> Stack[-0x20d0] [WRITE]
+44445: 00109be4  mov x29,sp
+44446: 00109be8  stp x21,x22,[sp, #0x20]
+44447:        -> Stack[-0x20b0] [WRITE]
+44448: 00109bec  adrp x22,0x14a000
+44449: 00109bf0  add x21,sp,#0x888
+44450: 00109bf4  stp x19,x20,[sp, #0x10]
+44451:        -> Stack[-0x20c0] [WRITE]
+44452: 00109bf8  mov x20,x0
+44453: 00109bfc  ldr x0,[x22, #0xf90]
+44454:        -> 0014af90 [READ]
+44455: 00109c00  stp x23,x24,[sp, #0x30]
+44456:        -> Stack[-0x20a0] [WRITE]
+44457: 00109c04  mov x24,x2
+44458: 00109c08  stp x25,x26,[sp, #0x40]
+44459:        -> Stack[-0x2090] [WRITE]
+44460: 00109c0c  mov x26,x1
+44461: 00109c10  str x27,[sp, #0x50]
+44462:        -> Stack[-0x2080] [WRITE]
+44463: 00109c14  ldr x1,[x0]
+44464:        -> 0014c0c8 [READ]
+44465: 00109c18  str x1,[sp, #0x20c8]
+44466:        -> Stack[-0x8] [WRITE]
+44467: 00109c1c  mov x1,#0x0
+44468: 00109c20  mov x0,x21
+44469: 00109c24  bl 0x00106ab0
+44470:        -> 00106ab0 [UNCONDITIONAL_CALL]
+44471: 00109c28  ldr x0,[x26]
+44472: 00109c2c  mov x3,#0x10d0
+44473: 00109c30  mov x2,#0xff1
+44474: 00109c34  mov w1,#0x0
+44475: 00109c38  ldr x23,[x0, #0x8]
+44476: 00109c3c  add x0,sp,#0x1, LSL #12
+44477: 00109c40  stp xzr,xzr,[x0, #0xc0]
+44478:        -> Stack[-0x1010] [WRITE]
+44479: 00109c44  add x0,sp,x3
+44480: 00109c48  bl 0x00106460
+========== SET_FILE2 ==========
+46535:             else {
+46536:               pvVar9 = (void *)(lVar13 + 3);
+46537:             }
+46538:             uVar5 = libJiritsu::CFileAccess::write(aCStack_a48,pvVar9,(ulong)uVar3);
+46539:             libJiritsu::CFileAccess::fsync(aCStack_a48);
+46540:             libJiritsu::CFileAccess::close(aCStack_a48);
+46541:             if (uVar5 == uVar3) {
+46542:               iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/libJit.so");
+46543:               if (iVar7 == 0) {
+46544:                 jiritsu_cppdump_logrec
+46545:                           (0x84,"adj_cmd_set_file2: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16);
+46546:                 lVar13 = dlopen("/tmp/jiritsu/libJit.so",1);
+46547:                 if (lVar13 == 0) {
+46548:                   jiritsu_cppdump_logrec
+46549:                             (0x84,"adj_cmd_set_file2: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16);
+46550:                   uVar6 = 0x10000000;
+46551:                   goto LAB_0010a7dc;
+46552:                 }
+46553:                 dlclose();
+46554:               }
+46555:               goto LAB_0010a94c;
+46556:             }
+46557:             jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: write err fd_mem = %d",uVar5);
+46558:             uVar6 = 9;
+46559:           }
+46560:         }
+46561:         else {
+46562:           jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: directory create error.");
+46563:           uVar6 = 0x1c;
+46564:         }
+46565:       }
+46566:     }
+46567:     else {
+46568: LAB_0010a7d0:
+46569:       uVar5 = 0;
+46570:       uVar6 = 0x201;
+46571:     }
+46572:   }
+46573:   else if (cVar1 == -1) {
+46574:     __n = (ulong)uVar3;
+46575:     uVar6 = DmmMgr::CheckUnitType(__n);
+46576:     iVar7 = DmmMgr::dmm_alloc(param_2,uVar6);
+46577:     if (iVar7 == 0) {
+46578:       bVar2 = *(byte *)(param_1 + 0x2a);
+46579:       if (0x500000 < uVar3 || 0x11 < bVar2) goto LAB_0010a7d0;
+46580:       if (*DAT_0014bc58 == 0) {
+46581:         uVar6 = 0x106;
+46582:         uVar5 = 0;
+46583:         goto LAB_0010a7d8;
+46584:       }
+46585:       uVar11 = (ulong)*(byte *)(param_1 + 0x29);
+46586:       lVar14 = *(long *)(*(long *)param_2 + 8);
+46587:       lVar13 = *DAT_0014bc58 + (ulong)*(byte *)(param_1 + 0x29) * 8;
+46588:       pvVar9 = *(void **)(lVar13 + 0x28);
+46589:       if (pvVar9 == (void *)0x0) {
+46590: LAB_0010a8f0:
+46591:         lVar13 = *DAT_0014bc58;
+46592:         pvVar9 = operator_new__(__n);
+46593:         *(void **)(lVar13 + uVar11 * 8 + 0x28) = pvVar9;
+46594:         *(ulong *)(*DAT_0014bc58 + uVar11 * 8 + 0x1028) = __n;
+46595:       }
+46596:       else if (*(ulong *)(lVar13 + 0x1028) < __n) {
+46597:         operator_delete__(pvVar9);
+46598:         *(undefined8 *)(*DAT_0014bc58 + uVar11 * 8 + 0x28) = 0;
+46599:         goto LAB_0010a8f0;
+46600:       }
+46601:       plVar4 = DAT_0014bc58;
+46602:       memcpy(*(void **)(*DAT_0014bc58 + uVar11 * 8 + 0x28),(void *)(lVar14 + 3),__n);
+46603:       *(uint *)(*plVar4 + uVar11 * 4 + 0xc28) = uVar3;
+46604:       *(uint *)(*plVar4 + uVar11 * 4 + 0x828) = (uint)bVar2;
+46605:       uVar5 = 0;
+46606: LAB_0010a94c:
+46607:       uVar6 = 0;
+46608:       goto LAB_0010a7dc;
+46609:     }
+46610:     uVar5 = 0;
+46611: LAB_0010ab70:
+46612:     uVar6 = 0x15;
+46613:   }
+46614:   else {
+46615:     if ((cVar1 != '\0') || (*(char *)(param_1 + 0x29) == '\x02')) goto LAB_0010a7d0;
+46616:                     /* try { // try from 0010a82c to 0010ab57 has its CatchHandler @ 0010aba8 */
+46617:     uVar5 = sys_mount("/dev/nflasha6",&DAT_00113485);
+46618:     if (uVar5 == 0) {
+46619:       puVar12 = &DAT_00113485;
+46620:       goto LAB_0010a83c;
+46621:     }
+46622:     uVar6 = 4;
+46623:   }
+46624: LAB_0010a7d8:
+46625:   uVar6 = uVar6 | 0x10000000;
+46626: LAB_0010a7dc:
+46627:   if (DAT_0014b848 != (void *)0x0) {
+46628:     free(DAT_0014b848);
+46629:     DAT_0014b848 = (void *)0x0;
+46630:   }
+46631:   *(uint *)(param_1 + 0x1c) = uVar6;
+46632:   libJiritsu::CFileAccess::close(aCStack_a48);
+46633:   if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+46634:                     /* WARNING: Subroutine does not return */
+46635:     __stack_chk_fail(PTR___stack_chk_guard_0014af90,
+46636:                      local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+46637:   }
+46638:   return uVar5;
+46639: }
+46640: 
+46641: 
+46642: 
+46643: 
+46644: ================================================================================
+46645: FUNCTION 334 / 565
+46646: ================================================================================
+46647: NAME: sys_media_mount
+46648: ENTRY: 0010abe0
+46649: BODY: [[0010abe0, 0010adb7]]
+46650: SIGNATURE: undefined sys_media_mount(void)
+46651: RETURN TYPE: undefined
+46652: THUNK: false
+46653: CALLING CONVENTION: unknown
+46654: 
+46655: --- INCOMING REFERENCES ---
+46656: Entry Point -> 0010abe0 [EXTERNAL]
+46657: 0014b1b0 -> 0010abe0 [DATA]
+46658: 0010637c -> 0010abe0 [COMPUTED_CALL]
+46659: 00137984 -> 0010abe0 [INDIRECTION]
+46660: 001387b8 -> 0010abe0 [DATA]
+46661: 
+46662: --- DISASSEMBLY ---
+46663: 0010abe0  sub sp,sp,#0x250
+46664: 0010abe4  mov x2,#0xef
+46665: 0010abe8  stp x29,x30,[sp]
+46666:        -> Stack[-0x250] [WRITE]
+46667: 0010abec  mov x29,sp
+46668: 0010abf0  str x23,[sp, #0x30]
+46669:        -> Stack[-0x220] [WRITE]
+46670: 0010abf4  adrp x23,0x14a000
+========== FILE_COPY ==========
+62004: --- DECOMPILED C ---
+62005: 
+62006: /* libJiritsu::CFileAccess::copy(char const*, char const*, bool) */
+62007: 
+62008: undefined8 libJiritsu::CFileAccess::copy(char *param_1,char *param_2,bool param_3)
+62009: 
+62010: {
+62011:   undefined *puVar1;
+62012:   undefined *puVar2;
+62013:   int iVar3;
+62014:   int iVar4;
+62015:   runtime_error *prVar5;
+62016:   void *__s;
+62017:   tag_FILE_INFO atStack_20c8 [2088];
+62018:   tag_FILE_INFO atStack_18a0 [2080];
+62019:   int local_1080;
+62020:   CFileAccess aCStack_1078 [1062];
+62021:   char acStack_c52 [1042];
+62022:   CFileAccess aCStack_840 [2104];
+62023:   long local_8;
+62024:   
+62025:   local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+62026:   CFileAccess(aCStack_1078);
+62027:   CFileAccess(aCStack_840);
+62028:                     /* try { // try from 00110fc4 to 00110fc7 has its CatchHandler @ 0011104c */
+62029:   if ((!param_3) && (iVar3 = stat(param_2,atStack_20c8), iVar3 == 0)) {
+62030:     prVar5 = (runtime_error *)__cxa_allocate_exception(0x18);
+62031:                     /* try { // try from 00110fe0 to 00110fe3 has its CatchHandler @ 001111e8 */
+62032:     std::runtime_error::runtime_error(prVar5,"Destination file is exists error.");
+62033:     puVar2 = PTR_typeinfo_0014afc8;
+62034:     puVar1 = PTR__FileAccessException_0014af80;
+62035:     *(undefined **)prVar5 = PTR_vtable_0014af78 + 0x10;
+62036:     *(undefined4 *)(prVar5 + 0x10) = 0xffffffff;
+62037:                     /* WARNING: Subroutine does not return */
+62038:                     /* try { // try from 00111048 to 0011108f has its CatchHandler @ 0011104c */
+62039:     __cxa_throw(prVar5,puVar2,puVar1);
+62040:   }
+62041:                     /* try { // try from 00110ff4 to 00110ff7 has its CatchHandler @ 0011104c */
+62042:   iVar3 = open(aCStack_1078,param_1,0);
+62043:   if (iVar3 < 0) {
+62044:     prVar5 = (runtime_error *)__cxa_allocate_exception(0x18);
+62045:                     /* try { // try from 00111014 to 00111017 has its CatchHandler @ 0011122c */
+62046:     std::runtime_error::runtime_error(prVar5,"Source file open error.");
+62047:     *(int *)(prVar5 + 0x10) = iVar3;
+62048:     puVar1 = PTR__FileAccessException_0014af80;
+62049:     *(undefined **)prVar5 = PTR_vtable_0014af78 + 0x10;
+62050:                     /* WARNING: Subroutine does not return */
+62051:     __cxa_throw(prVar5,PTR_typeinfo_0014afc8,puVar1);
+62052:   }
+62053:   iVar3 = open(aCStack_840,param_2,0x101042);
+62054:   if (iVar3 < 0) {
+62055:     prVar5 = (runtime_error *)__cxa_allocate_exception(0x18);
+62056:                     /* try { // try from 001110ac to 001110af has its CatchHandler @ 00111230 */
+62057:     std::runtime_error::runtime_error(prVar5,"Destination file open error.");
+62058:     *(int *)(prVar5 + 0x10) = iVar3;
+62059:     puVar1 = PTR__FileAccessException_0014af80;
+62060:     *(undefined **)prVar5 = PTR_vtable_0014af78 + 0x10;
+62061:                     /* WARNING: Subroutine does not return */
+62062:                     /* try { // try from 001110d8 to 001110e3 has its CatchHandler @ 0011104c */
+62063:     __cxa_throw(prVar5,PTR_typeinfo_0014afc8,puVar1);
+62064:   }
+62065:   __s = operator_new(0x100000);
+62066:   memset(__s,0,0x100000);
+62067:                     /* try { // try from 001110fc to 00111123 has its CatchHandler @ 00111170 */
+62068:   iVar3 = stat(acStack_c52,atStack_18a0);
+62069:   if (iVar3 != 0) {
+62070:     local_1080 = -1;
+62071:   }
+62072:   iVar3 = local_1080;
+62073:   while( true ) {
+62074:     if (iVar3 < 1) {
+62075:       operator_delete(__s);
+62076:                     /* try { // try from 001111a4 to 001111bb has its CatchHandler @ 0011126c */
+62077:       close(aCStack_840);
+62078:       close(aCStack_1078);
+62079:       close(aCStack_840);
+62080:       close(aCStack_1078);
+62081:       if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+62082:                     /* WARNING: Subroutine does not return */
+62083:         __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+62084:       }
+62085:       return 0;
+62086:     }
+62087:     iVar4 = read(aCStack_1078,__s,0x100000);
+62088:     if (iVar4 < 0) break;
+62089:     write(aCStack_840,__s,(long)iVar4);
+62090:     iVar3 = iVar3 - iVar4;
+62091:   }
+62092:   prVar5 = (runtime_error *)__cxa_allocate_exception(0x18);
+62093:                     /* try { // try from 00111140 to 00111143 has its CatchHandler @ 00111234 */
+62094:   std::runtime_error::runtime_error(prVar5,"File read error.");
+62095:   *(int *)(prVar5 + 0x10) = iVar4;
+62096:   puVar2 = PTR_typeinfo_0014afc8;
+62097:   puVar1 = PTR__FileAccessException_0014af80;
+62098:   *(undefined **)prVar5 = PTR_vtable_0014af78 + 0x10;
+62099:                     /* WARNING: Subroutine does not return */
+62100:                     /* try { // try from 0011116c to 0011118b has its CatchHandler @ 00111170 */
+62101:   __cxa_throw(prVar5,puVar2,puVar1);
+62102: }
+62103: 
+62104: 
+62105: 
+62106: 
+62107: ================================================================================
+62108: FUNCTION 414 / 565
+62109: ================================================================================
+62110: NAME: mkdir_Fsys
+62111: ENTRY: 00111294
+62112: BODY: [[00111294, 001113e3] [001113e8, 0011143b] [0011148c, 001114a7]]
+62113: SIGNATURE: undefined __cdecl mkdir_Fsys(char * param_1, char * param_2)
+62114: RETURN TYPE: undefined
+62115: THUNK: false
+62116: CALLING CONVENTION: __cdecl
+62117: 
+62118: --- INCOMING REFERENCES ---
+62119: Entry Point -> 00111294 [EXTERNAL]
+62120: 0014b2e8 -> 00111294 [DATA]
+62121: 001065ec -> 00111294 [COMPUTED_CALL]
+62122: 00137c0c -> 00111294 [INDIRECTION]
+62123: 00139608 -> 00111294 [DATA]
+62124: 00139f0a -> 00111294 [DATA]
+62125: 
+62126: --- DISASSEMBLY ---
+62127: 00111294  sub sp,sp,#0x8a0
+62128: 00111298  mov x2,#0x3ff
+62129: 0011129c  stp x29,x30,[sp]
+62130:        -> Stack[-0x8a0] [WRITE]
+62131: 001112a0  mov x29,sp
+62132: 001112a4  stp x21,x22,[sp, #0x20]
+62133:        -> Stack[-0x880] [WRITE]
+62134: 001112a8  adrp x21,0x14a000
+62135: 001112ac  add x22,sp,#0x78
+62136: 001112b0  stp x19,x20,[sp, #0x10]
+62137:        -> Stack[-0x890] [WRITE]
+62138: 001112b4  mov x19,x0
+62139: 001112b8  mov x20,x1
+62140: 001112bc  ldr x0,[x21, #0xf90]
+========== JIT_THREAD HEADER ==========
+27239: }
+27240: 
+27241: 
+27242: 
+27243: 
+27244: ================================================================================
+27245: FUNCTION 32 / 565
+27246: ================================================================================
+27247: NAME: jit_thread
+27248: ENTRY: 001061e0
+27249: BODY: [[001061e0, 001061ef]]
+27250: SIGNATURE: undefined __thiscall jit_thread(CImJiritsu * this, void * param_1)
+27251: RETURN TYPE: undefined
+27252: THUNK: true
+27253: CALLING CONVENTION: __thiscall
+27254: 
+27255: --- INCOMING REFERENCES ---
+27256: 001077fc -> 001061e0 [UNCONDITIONAL_CALL]
+27257: 
+27258: --- DISASSEMBLY ---
+27259: 001061e0  adrp x16,0x14b000
+27260: 001061e4  ldr x17,[x16, #0xe8]
+27261:        -> 0014b0e8 [READ]
+27262: 001061e8  add x16,x16,#0xe8
+27263: 001061ec  br x17
+27264:        -> 0010c73c [COMPUTED_CALL]
+27265: 
+27266: --- DECOMPILED C ---
+27267: 
+27268: void __thiscall IM_JIRITSU::CImJiritsu::jit_thread(CImJiritsu *this,void *param_1)
+27269: 
+27270: {
+27271:   (*(code *)PTR_jit_thread_0014b0e8)();
+27272:   return;
+27273: }
+27274: 
+27275: 
+27276: 
+27277: 
+27278: ================================================================================
+27279: FUNCTION 33 / 565
+27280: ================================================================================
+27281: NAME: Fsys_Write
+27282: ENTRY: 001061f0

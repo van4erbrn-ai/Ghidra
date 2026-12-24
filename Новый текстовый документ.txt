@@ -1,0 +1,761 @@
+айл открылся. Удалось прочитать Raw-версию отчёта с GitHub — это именно JIRITSU_REAL_HANDLERS_DEEP.txt.
+
+Важное: отчёт содержит декомпиляцию реальных обработчиков, а не только карту вызовов. Уже видны cmd_start (0x00108B90), CImJiritsu::run (0x0010D1C8) и CImJiritsu::stop (0x0010D2E8). GitHub+2
+
+Что установлено по цепочке запуска
+1. cmd_start — 0x00108B90
+Функция не загружает библиотеку напрямую. Она проверяет состояние объекта DAT_0014BC58 и вызывает методы CImJiritsu.
+- При param_1[0x28] == 0 возвращает текущее состояние.
+- При param_1[0x28] == 1 вызывает CImJiritsu::run(DAT_0014BC58, NULL).
+- Если передан NULL, run() подставляет строку MAIN().
+Состояния включают ошибки создания скрипта, загрузки скрипта, открытия SO, поиска символов и выполнения. GitHub+1
+
+2. CImJiritsu::init — 0x0010C4C4
+Здесь обнаружена важная последовательность:
+1. Создаётся динамический ID очереди через osal_dynamic_id.
+2. Создаётся поток jiritsu_thread через osal_create_waitable_thread.
+3. После создания потока отправляется запрос req(..., 1, "/tmp/jiritsu/libJit.so", "/tmp/jiritsu/tmmc.jit", "MAIN()").
+То есть первоначальная загрузка запускается автоматически при инициализации объекта, а не только отдельной командой cmd_start. GitHub
+
+3. CImJiritsu::run — 0x0010D1C8
+Подтверждена двухэтапная схема:
+- req(..., 1, ...) — запрос загрузки.
+- Ожидание состояния 0x0E.
+- req(..., 2, ...) — запрос выполнения.
+При NULL используется MAIN(). GitHub
+
+4. CImJiritsu::stop — 0x0010D2E8
+Отправляет запрос типа 3 с путями libJit.so и tmmc.jit, затем ожидает переход состояния к 10. GitHub
+
+Главный вывод
+У нас уже есть подтверждённая схема:
+cmd_start — 0x00108B90
+CImJiritsu::init — 0x0010C4C4
+jiritsu_thread + очередь сообщений
+Load request → Run request
+libJit.so + tmmc.jit → MAIN()
+Что пока не раскрыто
+Отчёт не содержит декомпиляции самого jiritsu_thread (0x001077EC) и полной реализации req (0x0010C3D8). Поэтому внутренний механизм обработки запросов, включая точную последовательность dlopen, dlsym, CreateScriptI, LoadScriptI и RunScriptI, этим отчётом целиком не подтверждён.
+
+Также замечание: в отчёте 89 записей, но среди них есть внешние символы и thunk-функции. Это не 89 самостоятельных реализаций.
+
+Следующий шаг: сделаем один Ghidra-скрипт, который отдельно выгрузит полную декомпиляцию jiritsu_thread, req и всех функций, вызываемых из jiritsu_thread, с инструкциями и XREF. Это позволит установить точный путь загрузки libJit.so и происхождение передаваемых путей.
+
+ты можешь написать универсальный скрипт на все свои теории общий на все что тебе надо
+Да. Предлагаю сделать один универсальный Ghidra-скрипт полного аудита libJiritsu.so. Не ограничиваться только текущей гипотезой о загрузке libJit.so: выгрузить всё, что может понадобиться для дальнейшего анализа, чтобы не гонять Ghidra по десять раз.
+
+Скрипт будет собирать:
+1. Все функции — декомпиляция, адреса, размеры, параметры, локальные переменные.
+2. Полный Listing — реальные ARM64-инструкции каждой функции.
+3. Граф вызовов — кто кого вызывает, включая thunk-функции.
+4. XREF — входящие и исходящие ссылки на функции, строки и глобальные переменные.
+5. Строки — все найденные строки, пути, имена команд, сообщения об ошибках.
+6. Динамическую загрузку — dlopen, dlsym, dlclose, CreateScriptI, LoadScriptI, RunScriptI.
+7. Файловые операции — open, read, write, stat, mount, umount, remove, rename, mkdir и другие.
+8. Потоки и очереди — osal_create_waitable_thread, osal_snd_msg, osal_rcv_msg_tmo и связанные функции.
+9. Глобальные данные — адреса, значения, ссылки на них.
+10. Импорты и экспорты — внешние символы и таблицы функций.
+Дополнительно он отдельно отметит функции и строки, связанные с JIT, файлами, загрузкой библиотек, командами и состояниями.
+Полный скрипт
+Создай файл:
+
+Z:\a7v\ghidra_scripts\JiritsuUniversalAudit.java
+
+import java.io.*;
+import java.util.*;
+import ghidra.app.script.GhidraScript;
+import ghidra.app.decompiler.*;
+import ghidra.program.model.address.*;
+import ghidra.program.model.listing.*;
+import ghidra.program.model.symbol.*;
+import ghidra.program.model.mem.*;
+import ghidra.program.model.data.*;
+import ghidra.util.task.ConsoleTaskMonitor;
+
+public class JiritsuUniversalAudit extends GhidraScript {
+
+    private PrintWriter out;
+    private DecompInterface decomp;
+    private Listing listing;
+    private ReferenceManager refs;
+    private int functionCount = 0;
+    private int decompileErrors = 0;
+
+    private static final String OUTPUT =
+        "C:\\1\\JIRITSU_UNIVERSAL_AUDIT.txt";
+
+    private static final String[] KEYWORDS = {
+        "jit", "jiritsu", "script", "create",
+        "load", "run", "main", "dlopen", "dlsym",
+        "dlclose", "senser", "command", "request",
+        "queue", "thread", "osal", "mount",
+        "umount", "ramdisk", "ramdsk", "file",
+        "path", "access", "open", "read", "write",
+        "stat", "unlink", "remove", "rename",
+        "mkdir", "rmdir", "copy", "backup",
+        "firmware", "adjust", "factory", "debug",
+        "mode", "busy", "jmode", "jinit",
+        "tmmc", "diac", "libjit", "error",
+        "permission", "auth", "privilege"
+    };
+
+    @Override
+    public void run() throws Exception {
+
+        File file = new File(OUTPUT);
+        File parent = file.getParentFile();
+
+        if (parent != null) {
+            parent.mkdirs();
+        }
+
+        out = new PrintWriter(
+            new BufferedWriter(
+                new OutputStreamWriter(
+                    new FileOutputStream(file),
+                    "UTF-8"
+                )
+            )
+        );
+
+        listing = currentProgram.getListing();
+        refs = currentProgram.getReferenceManager();
+
+        decomp = new DecompInterface();
+        decomp.openProgram(currentProgram);
+        decomp.setSimplificationStyle("decompile");
+
+        header();
+
+        dumpProgramInfo();
+        dumpMemoryMap();
+        dumpSymbols();
+        dumpImportsExports();
+        dumpStrings();
+        dumpKeywordMatches();
+        dumpAllFunctions();
+        dumpGlobalReferences();
+        dumpInterestingReferences();
+        dumpFunctionNameIndex();
+
+        section("FINAL SUMMARY");
+
+        out.println("PROGRAM: " + currentProgram.getName());
+        out.println("FUNCTIONS: " + functionCount);
+        out.println("DECOMPILE ERRORS: " + decompileErrors);
+        out.println("OUTPUT: " + OUTPUT);
+
+        out.flush();
+        out.close();
+
+        decomp.dispose();
+
+        println("====================================");
+        println("UNIVERSAL AUDIT FINISHED");
+        println("FUNCTIONS: " + functionCount);
+        println("DECOMPILE ERRORS: " + decompileErrors);
+        println("OUTPUT: " + OUTPUT);
+        println("====================================");
+    }
+
+    private void header() {
+        out.println("==================================================");
+        out.println("SONY A7V - JIRITSU UNIVERSAL STATIC AUDIT");
+        out.println("==================================================");
+        out.println("PROGRAM: " + currentProgram.getName());
+        out.println("LANGUAGE: " + currentProgram.getLanguageID());
+        out.println("COMPILER: " + currentProgram.getCompilerSpec().getCompilerSpecID());
+        out.println("IMAGE BASE: " + currentProgram.getImageBase());
+        out.println("==================================================");
+    }
+
+    private void section(String name) {
+        out.println();
+        out.println();
+        out.println("##################################################");
+        out.println("# " + name);
+        out.println("##################################################");
+        out.println();
+    }
+
+    private void dumpProgramInfo() {
+
+        section("PROGRAM INFORMATION");
+
+        out.println("Name: " + currentProgram.getName());
+        out.println("Executable: " + currentProgram.getExecutablePath());
+        out.println("Image base: " + currentProgram.getImageBase());
+        out.println("Language: " + currentProgram.getLanguageID());
+        out.println("Compiler: " + currentProgram.getCompilerSpec().getCompilerSpecID());
+
+        out.println("Min address: " + currentProgram.getMinAddress());
+        out.println("Max address: " + currentProgram.getMaxAddress());
+
+        out.println("Pointer size: " +
+            currentProgram.getDefaultPointerSize());
+
+        out.println("Function count: " +
+            currentProgram.getFunctionManager().getFunctionCount());
+    }
+
+    private void dumpMemoryMap() {
+
+        section("MEMORY MAP");
+
+        Memory memory = currentProgram.getMemory();
+
+        for (MemoryBlock block : memory.getBlocks()) {
+
+            out.println("----------------------------------");
+            out.println("NAME: " + block.getName());
+            out.println("START: " + block.getStart());
+            out.println("END: " + block.getEnd());
+            out.println("SIZE: " + block.getSize());
+            out.println("READ: " + block.isRead());
+            out.println("WRITE: " + block.isWrite());
+            out.println("EXECUTE: " + block.isExecute());
+            out.println("INITIALIZED: " + block.isInitialized());
+            out.println("VOLATILE: " + block.isVolatile());
+        }
+    }
+
+    private void dumpSymbols() {
+
+        section("ALL SYMBOLS");
+
+        SymbolIterator symbols =
+            currentProgram.getSymbolTable().getAllSymbols(true);
+
+        while (symbols.hasNext()) {
+
+            Symbol s = symbols.next();
+
+            out.println(
+                s.getAddress() + " | " +
+                s.getSymbolType() + " | " +
+                s.getName() + " | " +
+                s.getSource()
+            );
+        }
+    }
+
+    private void dumpImportsExports() {
+
+        section("EXTERNAL SYMBOLS AND IMPORTS");
+
+        SymbolIterator symbols =
+            currentProgram.getSymbolTable().getAllSymbols(true);
+
+        while (symbols.hasNext()) {
+
+            Symbol s = symbols.next();
+
+            if (s.isExternal()) {
+                out.println(
+                    s.getAddress() + " | " +
+                    s.getName() + " | " +
+                    s.getSymbolType()
+                );
+            }
+        }
+
+        section("FUNCTIONS WITH EXTERNAL OR THUNK STATUS");
+
+        FunctionIterator functions =
+            currentProgram.getFunctionManager().getFunctions(true);
+
+        while (functions.hasNext()) {
+
+            Function f = functions.next();
+
+            if (f.isExternal() || f.isThunk()) {
+                out.println(
+                    f.getEntryPoint() + " | " +
+                    f.getName() + " | external=" +
+                    f.isExternal() + " | thunk=" +
+                    f.isThunk()
+                );
+
+                if (f.isThunk()) {
+                    Function target = f.getThunkedFunction(true);
+
+                    if (target != null) {
+                        out.println("  THUNK TARGET: " +
+                            target.getEntryPoint() + " " +
+                            target.getName());
+                    }
+                }
+            }
+        }
+    }
+
+    private void dumpStrings() {
+
+        section("ALL DEFINED STRING DATA");
+
+        DataIterator data =
+            listing.getDefinedData(true);
+
+        while (data.hasNext()) {
+
+            Data d = data.next();
+
+            String type = d.getDataType().getName();
+
+            if (type.toLowerCase().contains("string")) {
+
+                Object value = d.getValue();
+
+                out.println(
+                    d.getAddress() + " | " +
+                    type + " | " +
+                    String.valueOf(value)
+                );
+
+                ReferenceIterator incoming =
+                    refs.getReferencesTo(d.getAddress());
+
+                while (incoming.hasNext()) {
+                    Reference r = incoming.next();
+
+                    out.println("  XREF FROM: " +
+                        r.getFromAddress() +
+                        " TYPE: " + r.getReferenceType());
+                }
+            }
+        }
+    }
+
+    private void dumpKeywordMatches() {
+
+        section("KEYWORD MATCHES");
+
+        DataIterator data =
+            listing.getDefinedData(true);
+
+        while (data.hasNext()) {
+
+            Data d = data.next();
+            Object value = d.getValue();
+
+            if (value == null) {
+                continue;
+            }
+
+            String text = String.valueOf(value);
+            String lower = text.toLowerCase();
+
+            for (String keyword : KEYWORDS) {
+
+                if (lower.contains(keyword)) {
+
+                    out.println(
+                        d.getAddress() + " | " +
+                        keyword + " | " + text
+                    );
+
+                    break;
+                }
+            }
+        }
+    }
+
+    private void dumpAllFunctions() throws Exception {
+
+        section("ALL FUNCTIONS - DECOMPILATION AND LISTING");
+
+        FunctionIterator functions =
+            currentProgram.getFunctionManager().getFunctions(true);
+
+        while (functions.hasNext()) {
+
+            monitor.checkCancelled();
+
+            Function f = functions.next();
+
+            functionCount++;
+
+            out.println();
+            out.println();
+            out.println("==================================================");
+            out.println("FUNCTION " + functionCount);
+            out.println("==================================================");
+
+            out.println("NAME: " + f.getName());
+            out.println("ENTRY: " + f.getEntryPoint());
+            out.println("BODY: " + f.getBody());
+            out.println("SIZE: " + f.getBody().getNumAddresses());
+            out.println("EXTERNAL: " + f.isExternal());
+            out.println("THUNK: " + f.isThunk());
+            out.println("RETURN TYPE: " + f.getReturnType());
+
+            out.println("SIGNATURE: " + f.getSignature());
+
+            out.println("PARAMETERS:");
+
+            for (Parameter p : f.getParameters()) {
+                out.println(
+                    "  " + p.getDataType() +
+                    " " + p.getName() +
+                    " STORAGE: " + p.getVariableStorage()
+                );
+            }
+
+            out.println("LOCAL VARIABLES:");
+
+            for (Variable v : f.getLocalVariables()) {
+                out.println(
+                    "  " + v.getDataType() +
+                    " " + v.getName() +
+                    " STORAGE: " + v.getVariableStorage()
+                );
+            }
+
+            dumpFunctionReferences(f);
+            dumpIncomingReferences(f);
+
+            if (!f.isExternal()) {
+                dumpDecompilation(f);
+                dumpAssembly(f);
+            }
+        }
+
+        out.flush();
+    }
+
+    private void dumpDecompilation(Function f) {
+
+        out.println();
+        out.println("----- DECOMPILATION -----");
+
+        try {
+
+            DecompileResults result =
+                decomp.decompileFunction(f, 120, monitor);
+
+            if (result != null &&
+                result.decompileCompleted() &&
+                result.getDecompiledFunction() != null) {
+
+                out.println(
+                    result.getDecompiledFunction().getC()
+                );
+
+            } else {
+
+                decompileErrors++;
+
+                out.println("DECOMPILATION FAILED");
+
+                if (result != null) {
+                    out.println(result.getErrorMessage());
+                }
+            }
+
+        } catch (Exception e) {
+
+            decompileErrors++;
+            out.println("ERROR: " + e.toString());
+        }
+    }
+
+    private void dumpAssembly(Function f) {
+
+        out.println();
+        out.println("----- ARM64 LISTING -----");
+
+        InstructionIterator instructions =
+            listing.getInstructions(f.getBody(), true);
+
+        while (instructions.hasNext()) {
+
+            Instruction ins = instructions.next();
+
+            out.println(
+                ins.getAddress() + " | " +
+                ins.getMnemonicString() + " | " +
+                ins.toString()
+            );
+        }
+    }
+
+    private void dumpFunctionReferences(Function f) {
+
+        out.println();
+        out.println("----- OUTGOING REFERENCES -----");
+
+        InstructionIterator instructions =
+            listing.getInstructions(f.getBody(), true);
+
+        while (instructions.hasNext()) {
+
+            Instruction ins = instructions.next();
+
+            Reference[] references =
+                refs.getReferencesFrom(ins.getAddress());
+
+            for (Reference r : references) {
+
+                out.println(
+                    r.getFromAddress() + " -> " +
+                    r.getToAddress() +
+                    " | TYPE: " + r.getReferenceType() +
+                    " | SOURCE: " + r.getSource()
+                );
+
+                if (r.getReferenceType().isCall()) {
+
+                    Function target =
+                        currentProgram.getFunctionManager()
+                            .getFunctionAt(r.getToAddress());
+
+                    if (target != null) {
+                        out.println(
+                            "  CALL TARGET: " +
+                            target.getName() +
+                            " ENTRY: " +
+                            target.getEntryPoint()
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    private void dumpIncomingReferences(Function f) {
+
+        out.println();
+        out.println("----- INCOMING REFERENCES -----");
+
+        ReferenceIterator incoming =
+            refs.getReferencesTo(f.getEntryPoint());
+
+        while (incoming.hasNext()) {
+
+            Reference r = incoming.next();
+
+            Function source =
+                currentProgram.getFunctionManager()
+                    .getFunctionContaining(r.getFromAddress());
+
+            out.println(
+                r.getFromAddress() + " -> " +
+                r.getToAddress() +
+                " | TYPE: " + r.getReferenceType()
+            );
+
+            if (source != null) {
+                out.println(
+                    "  SOURCE FUNCTION: " +
+                    source.getName() +
+                    " ENTRY: " +
+                    source.getEntryPoint()
+                );
+            }
+        }
+    }
+
+    private void dumpGlobalReferences() {
+
+        section("REFERENCES TO GLOBAL DATA");
+
+        InstructionIterator instructions =
+            listing.getInstructions(true);
+
+        while (instructions.hasNext()) {
+
+            Instruction ins = instructions.next();
+
+            Reference[] references =
+                refs.getReferencesFrom(ins.getAddress());
+
+            for (Reference r : references) {
+
+                if (r.getReferenceType().isCall()) {
+                    continue;
+                }
+
+                Address target = r.getToAddress();
+
+                if (target == null) {
+                    continue;
+                }
+
+                Function owner =
+                    currentProgram.getFunctionManager()
+                        .getFunctionContaining(target);
+
+                if (owner == null) {
+
+                    out.println(
+                        r.getFromAddress() + " -> " +
+                        target + " | " +
+                        r.getReferenceType()
+                    );
+                }
+            }
+        }
+    }
+
+    private void dumpInterestingReferences() {
+
+        section("INTERESTING FUNCTION REFERENCES");
+
+        FunctionIterator functions =
+            currentProgram.getFunctionManager().getFunctions(true);
+
+        while (functions.hasNext()) {
+
+            Function f = functions.next();
+
+            String name = f.getName().toLowerCase();
+
+            boolean match = false;
+
+            for (String keyword : KEYWORDS) {
+
+                if (name.contains(keyword)) {
+                    match = true;
+                    break;
+                }
+            }
+
+            if (!match) {
+                continue;
+            }
+
+            out.println();
+            out.println(
+                f.getEntryPoint() + " | " +
+                f.getName()
+            );
+
+            ReferenceIterator incoming =
+                refs.getReferencesTo(f.getEntryPoint());
+
+            while (incoming.hasNext()) {
+
+                Reference r = incoming.next();
+
+                Function source =
+                    currentProgram.getFunctionManager()
+                        .getFunctionContaining(r.getFromAddress());
+
+                out.println(
+                    "  XREF: " + r.getFromAddress() +
+                    " TYPE: " + r.getReferenceType()
+                );
+
+                if (source != null) {
+                    out.println(
+                        "  FROM FUNCTION: " +
+                        source.getEntryPoint() +
+                        " " + source.getName()
+                    );
+                }
+            }
+        }
+    }
+
+    private void dumpFunctionNameIndex() {
+
+        section("FUNCTION NAME INDEX");
+
+        FunctionIterator functions =
+            currentProgram.getFunctionManager().getFunctions(true);
+
+        while (functions.hasNext()) {
+
+            Function f = functions.next();
+
+            out.println(
+                f.getEntryPoint() + " | " +
+                f.getName() + " | " +
+                f.getBody().getNumAddresses()
+            );
+        }
+    }
+}
+
+Как запустить
+1. Открой в Ghidra именно программу libJiritsu.so.
+2. Открой Script Manager.
+3. Найди JiritsuUniversalAudit.java.
+4. Запусти скрипт.
+5. Дождись сообщения UNIVERSAL AUDIT FINISHED.
+Результат
+C:\1\JIRITSU_UNIVERSAL_AUDIT.txt
+
+Важно: это статический аудит. Скрипт не запускает код камеры, не меняет прошивку и не вызывает функции исследуемой библиотеки. Он только читает базу Ghidra и сохраняет результаты.
+
+Отчёт может получиться очень большим: в нём будет декомпиляция и Listing всех функций. Если Ghidra выдаст ошибку компиляции, пришли текст ошибки — исправлю скрипт целиком, а не отдельными фрагментами.
+
+https://github.com/van4erbrn-ai/Ghidra/blob/main/JIRITSU_UNIVERSAL_AUDIT.txt
+Работа заняла 2 с
+Прочитал JIRITSU_UNIVERSAL_AUDIT.txt с GitHub. Отчёт большой — 66 557 строк, 698 записей функций. Теперь у нас есть полный Listing и декомпиляция, в том числе нужные участки jit_thread, req, init и run. Открыть полный отчёт
+
+Уже нашёл важное: реальная функция jit_thread находится по адресу 0x0010C73C, а 0x001061E0 — только 16-байтовый thunk. Аналогично req: реальная реализация — 0x0010C3D8, thunk — 0x00106B50. Для дальнейшего анализа нужно использовать реальные адреса. GitHub+1
+
+1. Как запускается загрузчик
+Восстановленная последовательность:
+cmd_start — 0x00108B90
+
+Проверяет состояние экземпляра Jiritsu. Если состояние равно 10, вызывает init.
+CImJiritsu::init — 0x0010C4C4
+
+Создаёт очередь и поток, затем отправляет запрос загрузки типа 1.
+jit_thread — 0x0010C73C
+
+Получает сообщение, обрабатывает запрос типа 1.
+sys_file_copy → dlopen
+
+Копирует библиотеку в RAM-диск и загружает её.
+dlsym
+
+Ищет CreateScriptI, затем LoadScriptI.
+Загрузка скрипта и последующий RunScriptI
+GitHub+2
+2. Важнейшая находка: откуда берётся libJit.so
+В jit_thread обнаружена операция:
+sys_file_copy(
+    *(undefined8 *)(piVar1 + 2),
+    "/tmp/jiritsu/ramdsk_libJit/libJit.so"
+);
+
+dlopen(
+    "/tmp/jiritsu/ramdsk_libJit/libJit.so",
+    1
+);
+Первый аргумент — путь, переданный в сообщении очереди. При штатной инициализации он равен:
+/tmp/jiritsu/libJit.so
+Следовательно, libJit.so не встроена непосредственно в libJiritsu.so: загрузчик ожидает её как отдельный файл в файловой системе камеры. Затем создаёт RAM-копию и загружает именно её. GitHub+1
+
+3. Формат сообщения очереди
+Функция req (0x0010C3D8) выделяет сообщение размером 0x20 байт:
+Смещение	Содержимое
++0x00	Тип запроса
++0x04	Служебная часть / источник сообщения
++0x08	Путь к библиотеке
++0x10	Путь к скрипту
++0x18	Имя функции
+Здесь важно: req записывает три указателя в сообщение, а jit_thread использует их при загрузке и запуске. GitHub
+
+4. Что ещё обнаружено
+Есть отдельная ветка аварийного запуска:
+- Проверяется /tmp/jbusy.
+- При определённом значении jmode загружается /tmp/jiritsu/tmmc.jit.
+- Вызывается LoadScriptI.
+- Отправляется запрос выполнения с именем _EMERGENCY().
+Это отдельный сценарий, который стоит исследовать вместе с обычным MAIN(). GitHub
+
+5. Что исследовать дальше
+Самый важный пока неразрешённый вопрос — кто и каким способом помещает исходный libJit.so в /tmp/jiritsu/libJit.so.
+
+Предлагаю следующий порядок:
+1. Найти все места записи и копирования в /tmp/jiritsu/libJit.so.
+2. Проследить команды JIRITSU_SET_FILE и JIRITSU_SET_FILE2.
+3. Исследовать таблицу идентификаторов файлов и все 34 дополнительных записи.
+4. Найти, откуда вызываются обработчики передачи файлов.
+5. Проверить, есть ли другой загрузчик, который восстанавливает или устанавливает libJit.so.
+6. Разобрать FUN_00113148 и FUN_00113158, используемые при проверке файлов и jmode.
+Мой вывод: мы уже восстановили механизм исполнения Jiritsu. Теперь нужно восстановить происхождение самой библиотеки libJit.so — это следующий ключевой участок исследования. Не будем пока делать вывод, что она загружается только через один файловый обработчик.

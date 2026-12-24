@@ -1,0 +1,1515 @@
+==================================================
+STEP 3: REAL HANDLERS DECOMPILATION
+==================================================
+
+==================================================
+FUNCTION: adj_cmd_set_file @ 001098b4
+SIZE: 804 bytes
+==================================================
+
+----- INCOMING REFERENCES -----
+  FROM: Entry Point | TYPE: EXTERNAL | CALLER: (non-function)
+  FROM: 0014b578 | TYPE: DATA | CALLER: (non-function)
+  FROM: 00106b0c | TYPE: COMPUTED_CALL | CALLER: adj_cmd_set_file @ 00106b00
+  FROM: 0013794c | TYPE: INDIRECTION | CALLER: (non-function)
+  FROM: 001385e0 | TYPE: DATA | CALLER: (non-function)
+
+----- DECOMPILATION -----
+
+ulong adj_cmd_set_file(long param_1,DmmMgr *param_2)
+
+{
+  uint uVar1;
+  undefined *puVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  ulong uVar6;
+  uchar *__s1;
+  size_t sVar7;
+  uint uVar8;
+  void *__buf;
+  ulong uVar9;
+  long lVar10;
+  glob_t local_d0 [2];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  if (*(char *)(param_1 + 0x28) == '\0') {
+    uVar8 = *(uint *)(param_1 + 0x20);
+    uVar6 = sys_mount("/dev/nflasha6",&DAT_00113485);
+    uVar9 = uVar6 & 0xffffffff;
+    if ((int)uVar6 == 0) {
+      __s1 = (uchar *)get_jiritsu_area_filename(*(undefined1 *)(param_1 + 0x29));
+      if (((*__s1 == '\0') || (iVar3 = strcmp((char *)__s1,"/tmp/jiritsu/jit.log"), iVar3 == 0)) ||
+         (iVar3 = strcmp((char *)__s1,"/tmp/jiritsu/history.txt"), iVar3 == 0)) goto LAB_001098f4;
+      iVar3 = strcmp((char *)__s1,"/tmp/jiritsu/libJit.so");
+      if (iVar3 == 0) {
+        uVar6 = sys_file_chk_exist("/tmp/jbusy");
+        uVar9 = uVar6 & 0xffffffff;
+        if ((int)uVar6 == 0) {
+          uVar8 = 0x11;
+          goto LAB_001099bc;
+        }
+      }
+      if (*(byte *)(param_1 + 0x2a) < 2) {
+        glob("/tmp/jiritsu/*",0,(__errfunc *)0x0,local_d0);
+        iVar3 = 0;
+        for (uVar6 = 0; uVar6 < local_d0[0].gl_pathc; uVar6 = (ulong)((int)uVar6 + 1)) {
+          iVar5 = FUN_00113148(local_d0[0].gl_pathv[uVar6]);
+          if (iVar5 == 0) {
+            iVar3 = iVar3 + (int)local_d0[1].gl_opendir;
+          }
+        }
+        globfree(local_d0);
+        uVar1 = uVar8 - 3;
+        if (0x1800000U - iVar3 < uVar1) {
+          jiritsu_cpp_logrec(0x81,"adj_cmd_set_file: file size over err size = %u",uVar1);
+          uVar8 = 0xf;
+        }
+        else {
+          uVar4 = DmmMgr::CheckUnitType
+                            ((ulong)(uVar1 + (*(char *)(param_1 + 0x2a) == '\x01') * uVar1));
+          iVar3 = DmmMgr::dmm_alloc(param_2,uVar4);
+          if (iVar3 == 0) {
+            lVar10 = *(long *)(*(long *)param_2 + 8);
+            if (*(char *)(param_1 + 0x2a) == '\x01') {
+              libCommuTalk(lVar10 + 3,lVar10 + (ulong)uVar8,uVar1);
+            }
+            uVar4 = open((char *)__s1,0x241,0x1ed);
+            if ((int)uVar4 < 0) {
+              jiritsu_cpp_logrec(0x81,"adj_cmd_set_file: open err fd_mem = %d",uVar4);
+              sVar7 = strlen((char *)__s1);
+              jiritsu_cppdump_logrec(0x84,"adj_cmd_set_file: file",__s1,(uint)sVar7);
+              uVar8 = 8;
+            }
+            else {
+              if (*(char *)(param_1 + 0x2a) == '\x01') {
+                __buf = (void *)(lVar10 + (ulong)uVar8);
+              }
+              else {
+                __buf = (void *)(lVar10 + 3);
+              }
+              uVar6 = write(uVar4,__buf,(ulong)uVar1);
+              uVar9 = uVar6 & 0xffffffff;
+              fsync(uVar4);
+              close(uVar4);
+              if ((uint)uVar6 == uVar1) {
+                iVar3 = strcmp((char *)__s1,"/tmp/jiritsu/libJit.so");
+                if (iVar3 == 0) {
+                  jiritsu_cppdump_logrec
+                            (0x84,"adj_cmd_set_file: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16);
+                  lVar10 = dlopen("/tmp/jiritsu/libJit.so",1);
+                  if (lVar10 == 0) {
+                    jiritsu_cppdump_logrec
+                              (0x84,"adj_cmd_set_file: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16)
+                    ;
+                    uVar8 = 0x10000000;
+                    goto LAB_00109b10;
+                  }
+                  dlclose();
+                }
+                uVar8 = 0;
+                goto LAB_00109b10;
+              }
+              jiritsu_cpp_logrec(0x81,"adj_cmd_set_file: write err fd_mem = %u",uVar1);
+              uVar8 = 9;
+            }
+          }
+          else {
+            uVar8 = 0x15;
+          }
+        }
+        goto LAB_001099bc;
+      }
+      goto LAB_001098f8;
+    }
+    uVar8 = 4;
+  }
+  else {
+LAB_001098f4:
+    uVar9 = 0;
+LAB_001098f8:
+    uVar8 = 0x201;
+  }
+LAB_001099bc:
+  uVar8 = uVar8 | 0x10000000;
+LAB_00109b10:
+  puVar2 = PTR___stack_chk_guard_0014af90;
+  *(uint *)(param_1 + 0x1c) = uVar8;
+  if (local_8 - *(long *)puVar2 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)puVar2,0);
+  }
+  return uVar9;
+}
+
+
+
+----- ARM64 LISTING (first 150 instructions) -----
+  001098b4 | stp x29,x30,[sp, #-0x140]!
+  001098b8 | mov x29,sp
+  001098bc | stp x21,x22,[sp, #0x20]
+  001098c0 | adrp x22,0x14a000
+  001098c4 | stp x19,x20,[sp, #0x10]
+  001098c8 | mov x20,x0
+  001098cc | ldr x0,[x22, #0xf90]
+  001098d0 | stp x23,x24,[sp, #0x30]
+  001098d4 | mov x23,x1
+  001098d8 | stp x25,x26,[sp, #0x40]
+  001098dc | stp x27,x28,[sp, #0x50]
+  001098e0 | ldr x1,[x0]
+  001098e4 | str x1,[sp, #0x138]
+  001098e8 | mov x1,#0x0
+  001098ec | ldrb w0,[x20, #0x28]
+  001098f0 | cbz w0,0x00109900
+  001098f4 | mov w19,#0x0
+  001098f8 | mov w1,#0x201
+  001098fc | b 0x001099bc
+  00109900 | ldr w26,[x20, #0x20]
+  00109904 | adrp x1,0x113000
+  00109908 | adrp x0,0x113000
+  0010990c | add x1,x1,#0x485
+  00109910 | add x0,x0,#0x4af
+  00109914 | bl 0x00106130
+  00109918 | mov w19,w0
+  0010991c | cbnz w0,0x00109b3c
+  00109920 | ldrb w0,[x20, #0x29]
+  00109924 | bl 0x001064d0
+  00109928 | ldrb w1,[x0]
+  0010992c | mov x21,x0
+  00109930 | cbz w1,0x001098f4
+  00109934 | adrp x1,0x113000
+  00109938 | add x1,x1,#0x9e9
+  0010993c | bl 0x00106cd0
+  00109940 | cbz w0,0x001098f4
+  00109944 | adrp x1,0x113000
+  00109948 | mov x0,x21
+  0010994c | add x1,x1,#0x9fe
+  00109950 | bl 0x00106cd0
+  00109954 | cbz w0,0x001098f4
+  00109958 | adrp x24,0x113000
+  0010995c | mov x0,x21
+  00109960 | add x1,x24,#0x9d2
+  00109964 | bl 0x00106cd0
+  00109968 | cbnz w0,0x00109b4c
+  0010996c | adrp x0,0x113000
+  00109970 | add x0,x0,#0x4f4
+  00109974 | bl 0x00106170
+  00109978 | mov w19,w0
+  0010997c | cbnz w0,0x00109b4c
+  00109980 | mov w1,#0x11
+  00109984 | b 0x001099bc
+  00109988 | mov x0,x28
+  0010998c | bl 0x00106f30
+  00109990 | sub w25,w26,#0x3
+  00109994 | mov w0,#0x1800000
+  00109998 | sub w0,w0,w27
+  0010999c | cmp w0,w25
+  001099a0 | b.cs 0x001099c4
+  001099a4 | mov w2,w25
+  001099a8 | adrp x1,0x113000
+  001099ac | mov w0,#0xffffff81
+  001099b0 | add x1,x1,#0xa2c
+  001099b4 | bl 0x00106150
+  001099b8 | mov w1,#0xf
+  001099bc | movk w1,#0x1000, LSL #16
+  001099c0 | b 0x00109b10
+  001099c4 | ldrb w0,[x20, #0x2a]
+  001099c8 | cmp w0,#0x1
+  001099cc | cset w0,eq
+  001099d0 | madd w0,w0,w25,w25
+  001099d4 | bl 0x001062a0
+  001099d8 | mov w1,w0
+  001099dc | mov x0,x23
+  001099e0 | bl 0x001067c0
+  001099e4 | cbnz w0,0x00109b44
+  001099e8 | ldr x0,[x23]
+  001099ec | ldr x27,[x0, #0x8]
+  001099f0 | ldrb w0,[x20, #0x2a]
+  001099f4 | cmp w0,#0x1
+  001099f8 | b.ne 0x00109a0c
+  001099fc | mov w2,w25
+  00109a00 | add x1,x27,w26, UXTW 
+  00109a04 | add x0,x27,#0x3
+  00109a08 | bl 0x00106540
+  00109a0c | mov x0,x21
+  00109a10 | mov w2,#0x1ed
+  00109a14 | mov w1,#0x241
+  00109a18 | bl 0x001062e0
+  00109a1c | mov w23,w0
+  00109a20 | tbz w0,#0x1f,0x00109a60
+  00109a24 | mov w2,w0
+  00109a28 | adrp x1,0x113000
+  00109a2c | add x1,x1,#0xa5b
+  00109a30 | mov w0,#0xffffff81
+  00109a34 | bl 0x00106150
+  00109a38 | mov x0,x21
+  00109a3c | bl 0x00106220
+  00109a40 | mov w3,w0
+  00109a44 | mov x2,x21
+  00109a48 | adrp x1,0x113000
+  00109a4c | mov w0,#0xffffff84
+  00109a50 | add x1,x1,#0xa82
+  00109a54 | bl 0x00106a20
+  00109a58 | mov w1,#0x8
+  00109a5c | b 0x001099bc
+  00109a60 | ldrb w1,[x20, #0x2a]
+  00109a64 | mov w2,w25
+  00109a68 | cmp w1,#0x1
+  00109a6c | b.ne 0x00109ab0
+  00109a70 | add x1,x27,w26, UXTW 
+  00109a74 | bl 0x00106d40
+  00109a78 | mov w19,w0
+  00109a7c | mov w0,w23
+  00109a80 | bl 0x00106970
+  00109a84 | mov w0,w23
+  00109a88 | bl 0x00106ca0
+  00109a8c | cmp w19,w25
+  00109a90 | b.eq 0x00109ab8
+  00109a94 | mov w2,w25
+  00109a98 | adrp x1,0x113000
+  00109a9c | mov w0,#0xffffff81
+  00109aa0 | add x1,x1,#0xa99
+  00109aa4 | bl 0x00106150
+  00109aa8 | mov w1,#0x9
+  00109aac | b 0x001099bc
+  00109ab0 | add x1,x27,#0x3
+  00109ab4 | b 0x00109a74
+  00109ab8 | add x24,x24,#0x9d2
+  00109abc | mov x0,x21
+  00109ac0 | mov x1,x24
+  00109ac4 | bl 0x00106cd0
+  00109ac8 | cbnz w0,0x00109b34
+  00109acc | mov x2,x24
+  00109ad0 | adrp x21,0x113000
+  00109ad4 | mov w3,#0x16
+  00109ad8 | add x21,x21,#0xa82
+  00109adc | mov x1,x21
+  00109ae0 | mov w0,#0xffffff84
+  00109ae4 | bl 0x00106a20
+  00109ae8 | mov x0,x24
+  00109aec | mov w1,#0x1
+  00109af0 | bl 0x00106740
+  00109af4 | cbnz x0,0x00109b30
+  00109af8 | mov x1,x21
+  00109afc | mov x2,x24
+  00109b00 | mov w3,#0x16
+  00109b04 | mov w0,#0xffffff84
+  00109b08 | bl 0x00106a20
+  ... (truncated)
+
+----- OUTGOING CALLS -----
+  00109914 -> sys_mount (00106130)
+  00109924 -> get_jiritsu_area_filename (001064d0)
+  0010993c -> strcmp (00106cd0)
+  00109950 -> strcmp (00106cd0)
+  00109964 -> strcmp (00106cd0)
+  00109974 -> sys_file_chk_exist (00106170)
+  0010998c -> globfree (00106f30)
+  001099b4 -> jiritsu_cpp_logrec (00106150)
+  001099d4 -> CheckUnitType (001062a0)
+  001099e0 -> dmm_alloc (001067c0)
+  00109a08 -> libCommuTalk (00106540)
+  00109a18 -> open (001062e0)
+  00109a34 -> jiritsu_cpp_logrec (00106150)
+  00109a3c -> strlen (00106220)
+  00109a54 -> jiritsu_cppdump_logrec (00106a20)
+  00109a74 -> write (00106d40)
+  00109a80 -> fsync (00106970)
+  00109a88 -> close (00106ca0)
+  00109aa4 -> jiritsu_cpp_logrec (00106150)
+  00109ac4 -> strcmp (00106cd0)
+  00109ae4 -> jiritsu_cppdump_logrec (00106a20)
+  00109af0 -> dlopen (00106740)
+  00109b08 -> jiritsu_cppdump_logrec (00106a20)
+  00109b2c -> __stack_chk_fail (00106260)
+  00109b30 -> dlclose (001067f0)
+  00109b70 -> glob (00106950)
+  00109b9c -> FUN_00113148 (00113148)
+
+==================================================
+FUNCTION: adj_cmd_set_file2 @ 0010a744
+SIZE: 1160 bytes
+==================================================
+
+----- INCOMING REFERENCES -----
+  FROM: Entry Point | TYPE: EXTERNAL | CALLER: (non-function)
+  FROM: 0014b2c0 | TYPE: DATA | CALLER: (non-function)
+  FROM: 0010659c | TYPE: COMPUTED_CALL | CALLER: adj_cmd_set_file2 @ 00106590
+  FROM: 0013797c | TYPE: INDIRECTION | CALLER: (non-function)
+  FROM: 00138764 | TYPE: DATA | CALLER: (non-function)
+  FROM: 00139a6b | TYPE: DATA | CALLER: (non-function)
+
+----- DECOMPILATION -----
+
+uint adj_cmd_set_file2(long param_1,DmmMgr *param_2)
+
+{
+  char cVar1;
+  byte bVar2;
+  uint uVar3;
+  long *plVar4;
+  uint uVar5;
+  uint uVar6;
+  int iVar7;
+  uint uVar8;
+  void *pvVar9;
+  size_t sVar10;
+  ulong uVar11;
+  undefined *puVar12;
+  long lVar13;
+  ulong __n;
+  long lVar14;
+  CFileAccess aCStack_a48 [2104];
+  uchar local_210 [520];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  libJiritsu::CFileAccess::CFileAccess(aCStack_a48);
+  memset(local_210,0,0x202);
+  cVar1 = *(char *)(param_1 + 0x28);
+  uVar6 = *(uint *)(param_1 + 0x20);
+  uVar3 = uVar6 - 3;
+  if (cVar1 == '\x01') {
+    puVar12 = &DAT_00113754;
+    *(undefined1 *)(param_1 + 0x29) = 0xff;
+LAB_0010a83c:
+    if ((((*(byte *)(param_1 + 0x2a) < 2) &&
+         (get_access_filename(*(undefined1 *)(param_1 + 0x29),puVar12,local_210,0x202),
+         local_210[0] != '\0')) &&
+        (iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/jit.log"), iVar7 != 0)) &&
+       (iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/history.txt"), iVar7 != 0)) {
+      iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/libJit.so");
+      if (iVar7 == 0) {
+        uVar5 = sys_file_chk_exist("/tmp/jbusy");
+        if (uVar5 == 0) {
+          uVar6 = 0x11;
+          goto LAB_0010a7d8;
+        }
+      }
+      else {
+        uVar5 = 0;
+      }
+      if ((*(char *)(param_1 + 0x28) == '\0') &&
+         (iVar7 = sys_get_dir_size(puVar12,1), 0x1800000U - iVar7 < uVar3)) {
+        jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: file size over err size = %u",uVar3);
+        uVar6 = 0xf;
+      }
+      else {
+        iVar7 = sys_dir_create2(local_210);
+        if (iVar7 == 0) {
+          uVar8 = DmmMgr::CheckUnitType
+                            ((ulong)(uVar3 + (*(char *)(param_1 + 0x2a) == '\x01') * uVar3));
+          iVar7 = DmmMgr::dmm_alloc(param_2,uVar8);
+          if (iVar7 != 0) goto LAB_0010ab70;
+          lVar13 = *(long *)(*(long *)param_2 + 8);
+          if (*(char *)(param_1 + 0x2a) == '\x01') {
+            libCommuTalk(lVar13 + 3,lVar13 + (ulong)uVar6,uVar3);
+          }
+          uVar5 = libJiritsu::CFileAccess::open(aCStack_a48,(char *)local_210,0x241);
+          if ((int)uVar5 < 0) {
+            jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: open err ret = %d",uVar5);
+            sVar10 = strlen((char *)local_210);
+            jiritsu_cppdump_logrec(0x84,"adj_cmd_set_file2: file",local_210,(uint)sVar10);
+            uVar6 = 8;
+          }
+          else {
+            if (*(char *)(param_1 + 0x2a) == '\x01') {
+              pvVar9 = (void *)(lVar13 + (ulong)uVar6);
+            }
+            else {
+              pvVar9 = (void *)(lVar13 + 3);
+            }
+            uVar5 = libJiritsu::CFileAccess::write(aCStack_a48,pvVar9,(ulong)uVar3);
+            libJiritsu::CFileAccess::fsync(aCStack_a48);
+            libJiritsu::CFileAccess::close(aCStack_a48);
+            if (uVar5 == uVar3) {
+              iVar7 = strcmp((char *)local_210,"/tmp/jiritsu/libJit.so");
+              if (iVar7 == 0) {
+                jiritsu_cppdump_logrec
+                          (0x84,"adj_cmd_set_file2: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16);
+                lVar13 = dlopen("/tmp/jiritsu/libJit.so",1);
+                if (lVar13 == 0) {
+                  jiritsu_cppdump_logrec
+                            (0x84,"adj_cmd_set_file2: file",(uchar *)"/tmp/jiritsu/libJit.so",0x16);
+                  uVar6 = 0x10000000;
+                  goto LAB_0010a7dc;
+                }
+                dlclose();
+              }
+              goto LAB_0010a94c;
+            }
+            jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: write err fd_mem = %d",uVar5);
+            uVar6 = 9;
+          }
+        }
+        else {
+          jiritsu_cpp_logrec(0x81,"adj_cmd_set_file2: directory create error.");
+          uVar6 = 0x1c;
+        }
+      }
+    }
+    else {
+LAB_0010a7d0:
+      uVar5 = 0;
+      uVar6 = 0x201;
+    }
+  }
+  else if (cVar1 == -1) {
+    __n = (ulong)uVar3;
+    uVar6 = DmmMgr::CheckUnitType(__n);
+    iVar7 = DmmMgr::dmm_alloc(param_2,uVar6);
+    if (iVar7 == 0) {
+      bVar2 = *(byte *)(param_1 + 0x2a);
+      if (0x500000 < uVar3 || 0x11 < bVar2) goto LAB_0010a7d0;
+      if (*DAT_0014bc58 == 0) {
+        uVar6 = 0x106;
+        uVar5 = 0;
+        goto LAB_0010a7d8;
+      }
+      uVar11 = (ulong)*(byte *)(param_1 + 0x29);
+      lVar14 = *(long *)(*(long *)param_2 + 8);
+      lVar13 = *DAT_0014bc58 + (ulong)*(byte *)(param_1 + 0x29) * 8;
+      pvVar9 = *(void **)(lVar13 + 0x28);
+      if (pvVar9 == (void *)0x0) {
+LAB_0010a8f0:
+        lVar13 = *DAT_0014bc58;
+        pvVar9 = operator_new__(__n);
+        *(void **)(lVar13 + uVar11 * 8 + 0x28) = pvVar9;
+        *(ulong *)(*DAT_0014bc58 + uVar11 * 8 + 0x1028) = __n;
+      }
+      else if (*(ulong *)(lVar13 + 0x1028) < __n) {
+        operator_delete__(pvVar9);
+        *(undefined8 *)(*DAT_0014bc58 + uVar11 * 8 + 0x28) = 0;
+        goto LAB_0010a8f0;
+      }
+      plVar4 = DAT_0014bc58;
+      memcpy(*(void **)(*DAT_0014bc58 + uVar11 * 8 + 0x28),(void *)(lVar14 + 3),__n);
+      *(uint *)(*plVar4 + uVar11 * 4 + 0xc28) = uVar3;
+      *(uint *)(*plVar4 + uVar11 * 4 + 0x828) = (uint)bVar2;
+      uVar5 = 0;
+LAB_0010a94c:
+      uVar6 = 0;
+      goto LAB_0010a7dc;
+    }
+    uVar5 = 0;
+LAB_0010ab70:
+    uVar6 = 0x15;
+  }
+  else {
+    if ((cVar1 != '\0') || (*(char *)(param_1 + 0x29) == '\x02')) goto LAB_0010a7d0;
+                    /* try { // try from 0010a82c to 0010ab57 has its CatchHandler @ 0010aba8 */
+    uVar5 = sys_mount("/dev/nflasha6",&DAT_00113485);
+    if (uVar5 == 0) {
+      puVar12 = &DAT_00113485;
+      goto LAB_0010a83c;
+    }
+    uVar6 = 4;
+  }
+LAB_0010a7d8:
+  uVar6 = uVar6 | 0x10000000;
+LAB_0010a7dc:
+  if (DAT_0014b848 != (void *)0x0) {
+    free(DAT_0014b848);
+    DAT_0014b848 = (void *)0x0;
+  }
+  *(uint *)(param_1 + 0x1c) = uVar6;
+  libJiritsu::CFileAccess::close(aCStack_a48);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_0014af90,
+                     local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+  }
+  return uVar5;
+}
+
+
+
+----- ARM64 LISTING (first 150 instructions) -----
+  0010a744 | sub sp,sp,#0xac0
+  0010a748 | stp x29,x30,[sp]
+  0010a74c | mov x29,sp
+  0010a750 | stp x19,x20,[sp, #0x10]
+  0010a754 | adrp x19,0x14a000
+  0010a758 | mov x20,x0
+  0010a75c | ldr x0,[x19, #0xf90]
+  0010a760 | stp x21,x22,[sp, #0x20]
+  0010a764 | add x22,sp,#0x78
+  0010a768 | stp x23,x24,[sp, #0x30]
+  0010a76c | add x23,sp,#0x8b0
+  0010a770 | stp x25,x26,[sp, #0x40]
+  0010a774 | mov x26,x1
+  0010a778 | stp x27,x28,[sp, #0x50]
+  0010a77c | ldr x1,[x0]
+  0010a780 | str x1,[sp, #0xab8]
+  0010a784 | mov x1,#0x0
+  0010a788 | mov x0,x22
+  0010a78c | bl 0x00106ab0
+  0010a790 | mov x0,x23
+  0010a794 | mov x2,#0x202
+  0010a798 | mov w1,#0x0
+  0010a79c | bl 0x00106460
+  0010a7a0 | ldrb w0,[x20, #0x28]
+  0010a7a4 | ldr w27,[x20, #0x20]
+  0010a7a8 | str x19,[sp, #0x68]
+  0010a7ac | cmp w0,#0x1
+  0010a7b0 | sub w21,w27,#0x3
+  0010a7b4 | b.eq 0x0010a860
+  0010a7b8 | cmp w0,#0xff
+  0010a7bc | b.eq 0x0010a874
+  0010a7c0 | cbnz w0,0x0010a7d0
+  0010a7c4 | ldrb w0,[x20, #0x29]
+  0010a7c8 | cmp w0,#0x2
+  0010a7cc | b.ne 0x0010a81c
+  0010a7d0 | mov w19,#0x0
+  0010a7d4 | mov w21,#0x201
+  0010a7d8 | movk w21,#0x1000, LSL #16
+  0010a7dc | adrp x23,0x14b000
+  0010a7e0 | ldr x0,[x23, #0x848]
+  0010a7e4 | cbz x0,0x0010a7f0
+  0010a7e8 | bl 0x00106440
+  0010a7ec | str xzr,[x23, #0x848]
+  0010a7f0 | str w21,[x20, #0x1c]
+  0010a7f4 | mov x0,x22
+  0010a7f8 | bl 0x00106eb0
+  0010a7fc | ldr x0,[sp, #0x68]
+  0010a800 | ldr x0,[x0, #0xf90]
+  0010a804 | ldr x1,[sp, #0xab8]
+  0010a808 | ldr x2,[x0]
+  0010a80c | subs x1,x1,x2
+  0010a810 | mov x2,#0x0
+  0010a814 | b.eq 0x0010abbc
+  0010a818 | bl 0x00106260
+  0010a81c | adrp x24,0x113000
+  0010a820 | adrp x0,0x113000
+  0010a824 | add x1,x24,#0x485
+  0010a828 | add x0,x0,#0x4af
+  0010a82c | bl 0x00106130
+  0010a830 | mov w19,w0
+  0010a834 | cbnz w0,0x0010ab64
+  0010a838 | add x24,x24,#0x485
+  0010a83c | ldrb w0,[x20, #0x2a]
+  0010a840 | cmp w0,#0x1
+  0010a844 | b.hi 0x0010a7d0
+  0010a848 | ldrb w0,[x20, #0x29]
+  0010a84c | mov x2,x23
+  0010a850 | mov x1,x24
+  0010a854 | mov w3,#0x202
+  0010a858 | bl 0x00106e30
+  0010a85c | b 0x0010a954
+  0010a860 | mov w0,#0xffffffff
+  0010a864 | adrp x24,0x113000
+  0010a868 | add x24,x24,#0x754
+  0010a86c | strb w0,[x20, #0x29]
+  0010a870 | b 0x0010a83c
+  0010a874 | mov w25,w21
+  0010a878 | mov x0,x25
+  0010a87c | bl 0x001062a0
+  0010a880 | mov w1,w0
+  0010a884 | mov x0,x26
+  0010a888 | bl 0x001067c0
+  0010a88c | mov w19,w0
+  0010a890 | cbnz w0,0x0010ab6c
+  0010a894 | ldrb w27,[x20, #0x2a]
+  0010a898 | cmp w21,#0x500, LSL #12
+  0010a89c | ccmp w27,#0x11,#0x2,ls
+  0010a8a0 | b.hi 0x0010a7d0
+  0010a8a4 | adrp x24,0x14b000
+  0010a8a8 | ldr x0,[x24, #0xc58]
+  0010a8ac | ldr x0,[x0]
+  0010a8b0 | cbz x0,0x0010ab78
+  0010a8b4 | ldr x1,[x26]
+  0010a8b8 | ldrb w23,[x20, #0x29]
+  0010a8bc | ldr x28,[x1, #0x8]
+  0010a8c0 | ldrb w1,[x20, #0x29]
+  0010a8c4 | add x1,x0,x1, LSL #0x3
+  0010a8c8 | ldr x0,[x1, #0x28]
+  0010a8cc | cbz x0,0x0010a8f0
+  0010a8d0 | ldr x1,[x1, #0x1028]
+  0010a8d4 | cmp x25,x1
+  0010a8d8 | b.ls 0x0010a918
+  0010a8dc | bl 0x00106ba0
+  0010a8e0 | ldr x0,[x24, #0xc58]
+  0010a8e4 | ldr x0,[x0]
+  0010a8e8 | add x0,x0,x23, LSL #0x3
+  0010a8ec | str xzr,[x0, #0x28]
+  0010a8f0 | ldr x0,[x24, #0xc58]
+  0010a8f4 | ldr x26,[x0]
+  0010a8f8 | mov x0,x25
+  0010a8fc | bl 0x00106020
+  0010a900 | add x26,x26,x23, LSL #0x3
+  0010a904 | str x0,[x26, #0x28]
+  0010a908 | ldr x0,[x24, #0xc58]
+  0010a90c | ldr x0,[x0]
+  0010a910 | add x0,x0,x23, LSL #0x3
+  0010a914 | str x25,[x0, #0x1028]
+  0010a918 | ldr x24,[x24, #0xc58]
+  0010a91c | mov x2,x25
+  0010a920 | add x1,x28,#0x3
+  0010a924 | ldr x0,[x24]
+  0010a928 | add x0,x0,x23, LSL #0x3
+  0010a92c | ldr x0,[x0, #0x28]
+  0010a930 | bl 0x00106080
+  0010a934 | ldr x0,[x24]
+  0010a938 | add x0,x0,x23, LSL #0x2
+  0010a93c | str w21,[x0, #0xc28]
+  0010a940 | ldr x0,[x24]
+  0010a944 | add x23,x0,x23, LSL #0x2
+  0010a948 | str w27,[x23, #0x828]
+  0010a94c | mov w21,#0x0
+  0010a950 | b 0x0010a7dc
+  0010a954 | ldrb w0,[sp, #0x8b0]
+  0010a958 | cbz w0,0x0010a7d0
+  0010a95c | adrp x1,0x113000
+  0010a960 | mov x0,x23
+  0010a964 | add x1,x1,#0x9e9
+  0010a968 | bl 0x00106cd0
+  0010a96c | cbz w0,0x0010a7d0
+  0010a970 | adrp x1,0x113000
+  0010a974 | mov x0,x23
+  0010a978 | add x1,x1,#0x9fe
+  0010a97c | bl 0x00106cd0
+  0010a980 | cbz w0,0x0010a7d0
+  0010a984 | adrp x25,0x113000
+  0010a988 | mov x0,x23
+  0010a98c | add x1,x25,#0x9d2
+  0010a990 | bl 0x00106cd0
+  0010a994 | cbnz w0,0x0010a9b4
+  0010a998 | adrp x0,0x113000
+  ... (truncated)
+
+----- OUTGOING CALLS -----
+  0010a78c -> CFileAccess (00106ab0)
+  0010a79c -> memset (00106460)
+  0010a7e8 -> free (00106440)
+  0010a7f8 -> close (00106eb0)
+  0010a818 -> __stack_chk_fail (00106260)
+  0010a82c -> sys_mount (00106130)
+  0010a858 -> get_access_filename (00106e30)
+  0010a87c -> CheckUnitType (001062a0)
+  0010a888 -> dmm_alloc (001067c0)
+  0010a8dc -> operator.delete[] (00106ba0)
+  0010a8fc -> operator.new[] (00106020)
+  0010a930 -> memcpy (00106080)
+  0010a968 -> strcmp (00106cd0)
+  0010a97c -> strcmp (00106cd0)
+  0010a990 -> strcmp (00106cd0)
+  0010a9a0 -> sys_file_chk_exist (00106170)
+  0010a9c8 -> sys_get_dir_size (00107040)
+  0010a9ec -> jiritsu_cpp_logrec (00106150)
+  0010a9f8 -> sys_dir_create2 (00106ae0)
+  0010aa0c -> jiritsu_cpp_logrec (00106750)
+  0010aa24 -> CheckUnitType (001062a0)
+  0010aa30 -> dmm_alloc (001067c0)
+  0010aa58 -> libCommuTalk (00106540)
+  0010aa68 -> open (001069d0)
+  0010aa84 -> jiritsu_cpp_logrec (00106150)
+  0010aa8c -> strlen (00106220)
+  0010aaa4 -> jiritsu_cppdump_logrec (00106a20)
+  0010aac4 -> write (00106ef0)
+  0010aadc -> fsync (001066d0)
+  0010aae4 -> close (00106eb0)
+  0010ab00 -> jiritsu_cpp_logrec (00106150)
+  0010ab14 -> strcmp (00106cd0)
+  0010ab30 -> jiritsu_cppdump_logrec (00106a20)
+  0010ab3c -> dlopen (00106740)
+  0010ab54 -> jiritsu_cppdump_logrec (00106a20)
+  0010ab5c -> dlclose (001067f0)
+
+==================================================
+FUNCTION: cmd_high_capacity_send_file @ 0010b8ac
+SIZE: 328 bytes
+==================================================
+
+----- INCOMING REFERENCES -----
+  FROM: Entry Point | TYPE: EXTERNAL | CALLER: (non-function)
+  FROM: 0014b460 | TYPE: DATA | CALLER: (non-function)
+  FROM: 001068dc | TYPE: COMPUTED_CALL | CALLER: cmd_high_capacity_send_file @ 001068d0
+  FROM: 001379ac | TYPE: INDIRECTION | CALLER: (non-function)
+  FROM: 001388e4 | TYPE: DATA | CALLER: (non-function)
+  FROM: 00139a88 | TYPE: DATA | CALLER: (non-function)
+  FROM: 00139a93 | TYPE: DATA | CALLER: (non-function)
+
+----- DECOMPILATION -----
+
+int cmd_high_capacity_send_file(char *param_1)
+
+{
+  uint uVar1;
+  int iVar2;
+  DmmMgr *pDVar3;
+  
+  pDVar3 = DAT_0014bc50;
+  if (*param_1 == '\x01') {
+    if (DAT_0014bc50 != (DmmMgr *)0x0) {
+      DmmMgr::~DmmMgr(DAT_0014bc50);
+      operator_delete(pDVar3);
+    }
+    uVar1 = DmmMgr::CheckUnitType((ulong)(uint)(*(int *)(param_1 + 4) << 1));
+    pDVar3 = operator_new(0x20);
+                    /* try { // try from 0010b920 to 0010b923 has its CatchHandler @ 0010b9f4 */
+    DmmMgr::DmmMgr(pDVar3,uVar1);
+    iVar2 = *(int *)(pDVar3 + 0x1c);
+    if (iVar2 == 0) {
+      iVar2 = 0x10;
+    }
+    DAT_0014bc50 = pDVar3;
+  }
+  else {
+    if (*param_1 == '\x04') {
+      switch(*(undefined2 *)(param_1 + 0x26)) {
+      case 6:
+        adj_cmd_set_firm(param_1,DAT_0014bc50);
+        break;
+      case 7:
+        adj_cmd_set_file(param_1,DAT_0014bc50);
+        break;
+      case 0xc:
+        adj_cmd_compare_media(param_1);
+        break;
+      case 0xf:
+        adj_cmd_set_file_path(param_1,DAT_0014bc50);
+        break;
+      case 0x10:
+        adj_cmd_set_file2(param_1,DAT_0014bc50);
+      }
+    }
+    else {
+      packet_set_error(param_1,0xffffff80,0);
+    }
+    if (DAT_0014bc50 == (DmmMgr *)0x0) {
+      iVar2 = 0;
+    }
+    else {
+      DmmMgr::dmm_free(DAT_0014bc50);
+      pDVar3 = DAT_0014bc50;
+      iVar2 = *(int *)(DAT_0014bc50 + 0x1c);
+      if (iVar2 == 0) {
+        DmmMgr::~DmmMgr(DAT_0014bc50);
+        operator_delete(pDVar3);
+        DAT_0014bc50 = (DmmMgr *)0x0;
+      }
+    }
+  }
+  return iVar2;
+}
+
+
+
+----- ARM64 LISTING (first 150 instructions) -----
+  0010b8ac | stp x29,x30,[sp, #-0x30]!
+  0010b8b0 | mov x29,sp
+  0010b8b4 | stp x19,x20,[sp, #0x10]
+  0010b8b8 | mov x19,x0
+  0010b8bc | adrp x20,0x14b000
+  0010b8c0 | str x21,[sp, #0x20]
+  0010b8c4 | ldrb w1,[x0]
+  0010b8c8 | cmp w1,#0x1
+  0010b8cc | b.eq 0x0010b8e8
+  0010b8d0 | cmp w1,#0x4
+  0010b8d4 | b.eq 0x0010b94c
+  0010b8d8 | mov x2,#0x0
+  0010b8dc | mov w1,#0xffffff80
+  0010b8e0 | bl 0x00106e90
+  0010b8e4 | b 0x0010b980
+  0010b8e8 | ldr x21,[x20, #0xc50]
+  0010b8ec | cbz x21,0x0010b900
+  0010b8f0 | mov x0,x21
+  0010b8f4 | bl 0x00106c10
+  0010b8f8 | mov x0,x21
+  0010b8fc | bl 0x00106840
+  0010b900 | ldr w0,[x19, #0x4]
+  0010b904 | lsl w0,w0,#0x1
+  0010b908 | bl 0x001062a0
+  0010b90c | mov w21,w0
+  0010b910 | mov x0,#0x20
+  0010b914 | bl 0x001068a0
+  0010b918 | mov x19,x0
+  0010b91c | mov w1,w21
+  0010b920 | bl 0x00106060
+  0010b924 | str x19,[x20, #0xc50]
+  0010b928 | mov w0,#0x10
+  0010b92c | ldr w19,[x19, #0x1c]
+  0010b930 | cmp w19,#0x0
+  0010b934 | csel w19,w19,w0,ne
+  0010b938 | mov w0,w19
+  0010b93c | ldp x19,x20,[sp, #0x10]
+  0010b940 | ldr x21,[sp, #0x20]
+  0010b944 | ldp x29,x30,[sp], #0x30
+  0010b948 | ret
+  0010b94c | ldrh w0,[x0, #0x26]
+  0010b950 | sub w0,w0,#0x6
+  0010b954 | cmp w0,#0xa
+  0010b958 | b.hi 0x0010b980
+  0010b95c | adrp x1,0x113000
+  0010b960 | add x1,x1,#0xfd8
+  0010b964 | ldrb w0,[x1, w0, UXTW ]
+  0010b968 | adr x1,0x10b974
+  0010b96c | add x0,x1,w0, SXTB  #0x2
+  0010b970 | br x0
+  0010b974 | ldr x1,[x20, #0xc50]
+  0010b978 | mov x0,x19
+  0010b97c | bl 0x00106480
+  0010b980 | ldr x0,[x20, #0xc50]
+  0010b984 | cbz x0,0x0010b9ec
+  0010b988 | bl 0x00106b30
+  0010b98c | ldr x21,[x20, #0xc50]
+  0010b990 | ldr w19,[x21, #0x1c]
+  0010b994 | cbnz w19,0x0010b938
+  0010b998 | mov x0,x21
+  0010b99c | bl 0x00106c10
+  0010b9a0 | mov x0,x21
+  0010b9a4 | bl 0x00106840
+  0010b9a8 | str xzr,[x20, #0xc50]
+  0010b9ac | b 0x0010b938
+  0010b9b0 | ldr x1,[x20, #0xc50]
+  0010b9b4 | mov x0,x19
+  0010b9b8 | bl 0x00106b00
+  0010b9bc | b 0x0010b980
+  0010b9c0 | mov x0,x19
+  0010b9c4 | bl 0x00106c30
+  0010b9c8 | b 0x0010b980
+  0010b9cc | ldr x1,[x20, #0xc50]
+  0010b9d0 | mov x0,x19
+  0010b9d4 | bl 0x00106600
+  0010b9d8 | b 0x0010b980
+  0010b9dc | ldr x1,[x20, #0xc50]
+  0010b9e0 | mov x0,x19
+  0010b9e4 | bl 0x00106590
+  0010b9e8 | b 0x0010b980
+  0010b9ec | mov w19,#0x0
+  0010b9f0 | b 0x0010b938
+
+----- OUTGOING CALLS -----
+  0010b8e0 -> packet_set_error (00106e90)
+  0010b8f4 -> ~DmmMgr (00106c10)
+  0010b8fc -> operator.delete (00106840)
+  0010b908 -> CheckUnitType (001062a0)
+  0010b914 -> operator.new (001068a0)
+  0010b920 -> DmmMgr (00106060)
+  0010b97c -> adj_cmd_set_firm (00106480)
+  0010b988 -> dmm_free (00106b30)
+  0010b99c -> ~DmmMgr (00106c10)
+  0010b9a4 -> operator.delete (00106840)
+  0010b9b8 -> adj_cmd_set_file (00106b00)
+  0010b9c4 -> adj_cmd_compare_media (00106c30)
+  0010b9d4 -> adj_cmd_set_file_path (00106600)
+  0010b9e4 -> adj_cmd_set_file2 (00106590)
+
+==================================================
+FUNCTION: adj_cmd_set_firm @ 0010b49c
+SIZE: 1040 bytes
+==================================================
+
+----- INCOMING REFERENCES -----
+  FROM: Entry Point | TYPE: EXTERNAL | CALLER: (non-function)
+  FROM: 0014b238 | TYPE: DATA | CALLER: (non-function)
+  FROM: 0010648c | TYPE: COMPUTED_CALL | CALLER: adj_cmd_set_firm @ 00106480
+  FROM: 001379a4 | TYPE: INDIRECTION | CALLER: (non-function)
+  FROM: 001388a4 | TYPE: DATA | CALLER: (non-function)
+
+----- DECOMPILATION -----
+
+uint adj_cmd_set_firm(long param_1,DmmMgr *param_2)
+
+{
+  uint uVar1;
+  byte bVar2;
+  uint uVar3;
+  int iVar4;
+  uint uVar5;
+  uint __fd;
+  int iVar6;
+  ssize_t sVar7;
+  uint *puVar8;
+  char *pcVar9;
+  void *__buf;
+  long lVar10;
+  undefined1 auStack_18 [16];
+  long local_8;
+  
+  uVar1 = *(uint *)(param_1 + 0x20);
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  uVar3 = uVar1 - 1;
+  if (uVar3 < 0x1800001) {
+    bVar2 = *(byte *)(param_1 + 0x28);
+    iVar4 = sys_file_chk_exist("/tmp/jbusy",0x1800000,0);
+    if (iVar4 == 0) {
+      uVar5 = 0x11;
+      jiritsu_cpp_logrec(0x81,"jiritsu running");
+    }
+    else {
+      iVar4 = sys_mount("/dev/nflasha6",&DAT_00113485);
+      if (iVar4 == 0) {
+        if ((bVar2 >> 1 & 1) != 0) {
+          uVar5 = sys_tar_compress(&DAT_00113485,"/tmp/jiritsu.bak.tar");
+          if (uVar5 == 0) {
+            uVar5 = sys_file_md5hash("/tmp/jiritsu.bak.tar",auStack_18);
+            if (uVar5 == 0) {
+              uVar5 = sys_file_create3("/tmp/jiritsu.bak.hash",auStack_18,0x10);
+              if (uVar5 == 0) goto LAB_0010b614;
+              pcVar9 = "Recovery file hash file save error.";
+            }
+            else {
+              pcVar9 = "Recovery file hash create error.";
+            }
+          }
+          else {
+            pcVar9 = "Recovery file compress error.";
+          }
+LAB_0010b59c:
+          jiritsu_cpp_logrec(0x81,pcVar9);
+          goto LAB_0010b5a4;
+        }
+LAB_0010b614:
+        uVar5 = DmmMgr::CheckUnitType((ulong)(uVar3 + (bVar2 & 1) * uVar3));
+        iVar4 = DmmMgr::dmm_alloc(param_2,uVar5);
+        if (iVar4 == 0) {
+          lVar10 = *(long *)(*(long *)param_2 + 8);
+          __buf = (void *)(lVar10 + 1);
+          sys_binary_md5hash(__buf,uVar3,auStack_18);
+          uVar5 = sys_file_create3("/tmp/jiritsu/jiritsu.hash",auStack_18,0x10);
+          if (uVar5 != 0) {
+            pcVar9 = "Hash file create error.";
+            goto LAB_0010b59c;
+          }
+          if ((bVar2 & 1) != 0) {
+            libCommuTalk(__buf,lVar10 + (ulong)uVar1,uVar3);
+          }
+          iVar4 = ramdisk_mount("/tmp/jiritsu/ramdsk","size=5M");
+          if (iVar4 != 0) goto LAB_0010b564;
+          __fd = open("/tmp/jiritsu/ramdsk/jiritsu.dat",0x241,0x1ed);
+          if ((int)__fd < 0) {
+            jiritsu_cpp_logrec(0x81,"open err (fd_file = %d)",__fd);
+            uVar5 = 8;
+            jiritsu_cppdump_logrec
+                      (0x81,"open err file = %s",(uchar *)"/tmp/jiritsu/ramdsk/jiritsu.dat",0x1f);
+            ramdisk_umount("/tmp/jiritsu/ramdsk",1);
+          }
+          else {
+            if ((bVar2 & 1) != 0) {
+              __buf = (void *)(lVar10 + (ulong)uVar1);
+            }
+            sVar7 = write(__fd,__buf,(ulong)uVar3);
+            fsync(__fd);
+            close(__fd);
+            if ((uint)sVar7 == uVar3) {
+              iVar4 = sys_tar_extract("/tmp/jiritsu/ramdsk/jiritsu.dat",&DAT_00113485);
+              if (iVar4 == 0) {
+                iVar4 = ramdisk_umount("/tmp/jiritsu/ramdsk",1);
+                if (iVar4 == 0) {
+                  iVar4 = sys_file_remove("/tmp/jiritsu/jcount");
+                  if (iVar4 == 0) {
+                    iVar4 = sys_file_chk_exist("/tmp/jiritsu/DIAC.csv");
+                    if ((iVar4 == 0) && (iVar4 = sens_list_update(), iVar4 != 0)) {
+                      jiritsu_cpp_logrec(0x81,"DIAC list update error.");
+                      goto LAB_0010b794;
+                    }
+                    if ((bVar2 & 2) == 0) goto LAB_0010b5a4;
+                    iVar4 = sys_file_remove("/tmp/jiritsu.bak.tar");
+                    iVar6 = sys_file_remove("/tmp/jiritsu.bak.hash");
+                    if (iVar4 + iVar6 == 0) goto LAB_0010b5a4;
+                    pcVar9 = "Recovery file remove error.";
+                  }
+                  else {
+                    pcVar9 = "Jiritsu count file delete error.";
+                  }
+                  uVar5 = 0xb;
+                  jiritsu_cpp_logrec(0x81,pcVar9);
+                }
+                else {
+                  uVar5 = 5;
+                  jiritsu_cpp_logrec(0x81,"RAM_DISK umount error.");
+                }
+              }
+              else {
+                uVar5 = 0x10;
+                jiritsu_cpp_logrec(0x81,"Tar file extract error.");
+              }
+            }
+            else {
+              puVar8 = (uint *)__errno_location();
+              jiritsu_cpp_logrec(0x81,"write err :errno=%d",*puVar8);
+              jiritsu_cpp_logrec(0x81,"write err (ret = %d)",(uint)sVar7);
+              ramdisk_umount("/tmp/jiritsu/ramdsk",1);
+LAB_0010b794:
+              uVar5 = 9;
+            }
+          }
+        }
+        else {
+          uVar5 = 0x15;
+          jiritsu_cpp_logrec(0x81,"DMM allocate error.");
+        }
+      }
+      else {
+        jiritsu_cpp_logrec(0x81,"Jiritsu partition mount error.");
+LAB_0010b564:
+        uVar5 = 4;
+      }
+    }
+  }
+  else {
+    uVar5 = 0xf;
+    jiritsu_cpp_logrec(0x81,"firm size over");
+  }
+  uVar5 = uVar5 | 0x10000000;
+LAB_0010b5a4:
+  *(uint *)(param_1 + 0x1c) = uVar5;
+  if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_0014af90,
+                     local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+  }
+  return uVar5;
+}
+
+
+
+----- ARM64 LISTING (first 150 instructions) -----
+  0010b49c | stp x29,x30,[sp, #-0xb0]!
+  0010b4a0 | mov x29,sp
+  0010b4a4 | stp x21,x22,[sp, #0x20]
+  0010b4a8 | mov x22,x0
+  0010b4ac | adrp x0,0x14a000
+  0010b4b0 | stp x23,x24,[sp, #0x30]
+  0010b4b4 | mov x23,x1
+  0010b4b8 | ldr x1,[x0, #0xf90]
+  0010b4bc | stp x19,x20,[sp, #0x10]
+  0010b4c0 | stp x25,x26,[sp, #0x40]
+  0010b4c4 | stp x27,x28,[sp, #0x50]
+  0010b4c8 | ldr w27,[x22, #0x20]
+  0010b4cc | ldr x2,[x1]
+  0010b4d0 | str x2,[sp, #0xa8]
+  0010b4d4 | mov x2,#0x0
+  0010b4d8 | str x0,[sp, #0x78]
+  0010b4dc | mov w1,#0x1800000
+  0010b4e0 | sub w20,w27,#0x1
+  0010b4e4 | cmp w20,w1
+  0010b4e8 | b.ls 0x0010b508
+  0010b4ec | mov w19,#0xf
+  0010b4f0 | adrp x1,0x113000
+  0010b4f4 | mov w0,#0xffffff81
+  0010b4f8 | add x1,x1,#0xd9e
+  0010b4fc | bl 0x00106750
+  0010b500 | movk w19,#0x1000, LSL #16
+  0010b504 | b 0x0010b5a4
+  0010b508 | adrp x0,0x113000
+  0010b50c | ldrb w21,[x22, #0x28]
+  0010b510 | add x0,x0,#0x4f4
+  0010b514 | bl 0x00106170
+  0010b518 | cbnz w0,0x0010b534
+  0010b51c | adrp x1,0x113000
+  0010b520 | mov w0,#0xffffff81
+  0010b524 | add x1,x1,#0xdad
+  0010b528 | mov w19,#0x11
+  0010b52c | bl 0x00106750
+  0010b530 | b 0x0010b500
+  0010b534 | adrp x24,0x113000
+  0010b538 | add x19,x24,#0x485
+  0010b53c | mov x1,x19
+  0010b540 | adrp x0,0x113000
+  0010b544 | add x0,x0,#0x4af
+  0010b548 | bl 0x00106130
+  0010b54c | str x24,[sp, #0x80]
+  0010b550 | cbz w0,0x0010b56c
+  0010b554 | adrp x1,0x113000
+  0010b558 | mov w0,#0xffffff81
+  0010b55c | add x1,x1,#0xdbd
+  0010b560 | bl 0x00106750
+  0010b564 | mov w19,#0x4
+  0010b568 | b 0x0010b500
+  0010b56c | and w0,w21,#0x2
+  0010b570 | str w0,[sp, #0x74]
+  0010b574 | tbz w21,#0x1,0x0010b614
+  0010b578 | adrp x25,0x113000
+  0010b57c | add x25,x25,#0xddc
+  0010b580 | mov x0,x19
+  0010b584 | mov x1,x25
+  0010b588 | bl 0x00106010
+  0010b58c | mov w19,w0
+  0010b590 | cbz w0,0x0010b5c8
+  0010b594 | adrp x1,0x113000
+  0010b598 | add x1,x1,#0xdf1
+  0010b59c | mov w0,#0xffffff81
+  0010b5a0 | bl 0x00106750
+  0010b5a4 | ldr x0,[sp, #0x78]
+  0010b5a8 | str w19,[x22, #0x1c]
+  0010b5ac | ldr x0,[x0, #0xf90]
+  0010b5b0 | ldr x1,[sp, #0xa8]
+  0010b5b4 | ldr x2,[x0]
+  0010b5b8 | subs x1,x1,x2
+  0010b5bc | mov x2,#0x0
+  0010b5c0 | b.eq 0x0010b88c
+  0010b5c4 | bl 0x00106260
+  0010b5c8 | add x26,sp,#0x98
+  0010b5cc | mov x0,x25
+  0010b5d0 | mov x1,x26
+  0010b5d4 | bl 0x00106610
+  0010b5d8 | mov w19,w0
+  0010b5dc | cbz w0,0x0010b5ec
+  0010b5e0 | adrp x1,0x113000
+  0010b5e4 | add x1,x1,#0xe0f
+  0010b5e8 | b 0x0010b59c
+  0010b5ec | mov x1,x26
+  0010b5f0 | mov w2,#0x10
+  0010b5f4 | adrp x0,0x113000
+  0010b5f8 | add x0,x0,#0xe30
+  0010b5fc | bl 0x001064f0
+  0010b600 | mov w19,w0
+  0010b604 | cbz w0,0x0010b614
+  0010b608 | adrp x1,0x113000
+  0010b60c | add x1,x1,#0xe46
+  0010b610 | b 0x0010b59c
+  0010b614 | and w21,w21,#0x1
+  0010b618 | madd w0,w21,w20,w20
+  0010b61c | bl 0x001062a0
+  0010b620 | mov w1,w0
+  0010b624 | mov x0,x23
+  0010b628 | bl 0x001067c0
+  0010b62c | cbz w0,0x0010b648
+  0010b630 | adrp x1,0x113000
+  0010b634 | mov w0,#0xffffff81
+  0010b638 | add x1,x1,#0xe6a
+  0010b63c | mov w19,#0x15
+  0010b640 | bl 0x00106750
+  0010b644 | b 0x0010b500
+  0010b648 | ldr x0,[x23]
+  0010b64c | add x19,sp,#0x98
+  0010b650 | mov x2,x19
+  0010b654 | mov w1,w20
+  0010b658 | ldr x26,[x0, #0x8]
+  0010b65c | add x25,x26,#0x1
+  0010b660 | mov x0,x25
+  0010b664 | bl 0x00106640
+  0010b668 | mov x1,x19
+  0010b66c | mov w2,#0x10
+  0010b670 | adrp x0,0x113000
+  0010b674 | add x0,x0,#0xe7e
+  0010b678 | bl 0x001064f0
+  0010b67c | mov w19,w0
+  0010b680 | cbz w0,0x0010b690
+  0010b684 | adrp x1,0x113000
+  0010b688 | add x1,x1,#0xe98
+  0010b68c | b 0x0010b59c
+  0010b690 | cbz w21,0x0010b6a4
+  0010b694 | mov w2,w20
+  0010b698 | add x1,x26,w27, UXTW 
+  0010b69c | mov x0,x25
+  0010b6a0 | bl 0x00106540
+  0010b6a4 | adrp x23,0x113000
+  0010b6a8 | add x28,x23,#0xeb8
+  0010b6ac | mov x0,x28
+  0010b6b0 | adrp x1,0x113000
+  0010b6b4 | add x1,x1,#0xeb0
+  0010b6b8 | bl 0x00106b60
+  0010b6bc | str x23,[sp, #0x68]
+  0010b6c0 | cbnz w0,0x0010b564
+  0010b6c4 | adrp x5,0x113000
+  0010b6c8 | add x23,x5,#0xecc
+  0010b6cc | mov x0,x23
+  0010b6d0 | mov w2,#0x1ed
+  0010b6d4 | mov w1,#0x241
+  0010b6d8 | bl 0x001062e0
+  0010b6dc | adrp x5,0x113000
+  0010b6e0 | str x5,[sp, #0x88]
+  0010b6e4 | mov w24,w0
+  0010b6e8 | tbz w0,#0x1f,0x0010b72c
+  0010b6ec | mov w2,w0
+  0010b6f0 | adrp x1,0x113000
+  ... (truncated)
+
+----- OUTGOING CALLS -----
+  0010b4fc -> jiritsu_cpp_logrec (00106750)
+  0010b514 -> sys_file_chk_exist (00106170)
+  0010b52c -> jiritsu_cpp_logrec (00106750)
+  0010b548 -> sys_mount (00106130)
+  0010b560 -> jiritsu_cpp_logrec (00106750)
+  0010b588 -> sys_tar_compress (00106010)
+  0010b5a0 -> jiritsu_cpp_logrec (00106750)
+  0010b5c4 -> __stack_chk_fail (00106260)
+  0010b5d4 -> sys_file_md5hash (00106610)
+  0010b5fc -> sys_file_create3 (001064f0)
+  0010b61c -> CheckUnitType (001062a0)
+  0010b628 -> dmm_alloc (001067c0)
+  0010b640 -> jiritsu_cpp_logrec (00106750)
+  0010b664 -> sys_binary_md5hash (00106640)
+  0010b678 -> sys_file_create3 (001064f0)
+  0010b6a0 -> libCommuTalk (00106540)
+  0010b6b8 -> ramdisk_mount (00106b60)
+  0010b6d8 -> open (001062e0)
+  0010b6fc -> jiritsu_cpp_logrec (00106150)
+  0010b718 -> jiritsu_cppdump_logrec (00106a20)
+  0010b724 -> ramdisk_umount (001068c0)
+  0010b738 -> write (00106d40)
+  0010b744 -> fsync (00106970)
+  0010b74c -> close (00106ca0)
+  0010b758 -> __errno_location (00106bb0)
+  0010b76c -> jiritsu_cpp_logrec (00106150)
+  0010b780 -> jiritsu_cpp_logrec (00106150)
+  0010b790 -> ramdisk_umount (001068c0)
+  0010b7b4 -> sys_tar_extract (00106870)
+  0010b7cc -> jiritsu_cpp_logrec (00106750)
+  0010b7e0 -> ramdisk_umount (001068c0)
+  0010b7f8 -> jiritsu_cpp_logrec (00106750)
+  0010b808 -> sys_file_remove (00106900)
+  0010b820 -> jiritsu_cpp_logrec (00106750)
+  0010b830 -> sys_file_chk_exist (00106170)
+  0010b838 -> sens_list_update (00106ff0)
+  0010b84c -> jiritsu_cpp_logrec (00106750)
+  0010b864 -> sys_file_remove (00106900)
+  0010b874 -> sys_file_remove (00106900)
+
+==================================================
+FUNCTION: get_jiritsu_area_filename @ 00109798
+SIZE: 160 bytes
+==================================================
+
+----- INCOMING REFERENCES -----
+  FROM: Entry Point | TYPE: EXTERNAL | CALLER: (non-function)
+  FROM: 0014b260 | TYPE: DATA | CALLER: (non-function)
+  FROM: 001064dc | TYPE: COMPUTED_CALL | CALLER: get_jiritsu_area_filename @ 001064d0
+  FROM: 0013793c | TYPE: INDIRECTION | CALLER: (non-function)
+  FROM: 001385a8 | TYPE: DATA | CALLER: (non-function)
+
+----- DECOMPILATION -----
+
+char * get_jiritsu_area_filename(char param_1)
+
+{
+  char *pcVar1;
+  long lVar2;
+  
+  switch(param_1) {
+  case '\0':
+    pcVar1 = "/tmp/jiritsu/tmmc.jit";
+    break;
+  case '\x01':
+    pcVar1 = "/tmp/jiritsu/DIAC.csv";
+    break;
+  case '\x02':
+    pcVar1 = "/tmp/jiritsu/libJit.so";
+    break;
+  case '\x03':
+    pcVar1 = "/tmp/jiritsu/jit.log";
+    break;
+  case '\x04':
+    pcVar1 = "/tmp/jiritsu/history.txt";
+    break;
+  default:
+    lVar2 = 0;
+    do {
+      if ((&DAT_0014aaf0)[lVar2 * 0x10] == param_1) {
+        return (&PTR_s__tmp_jiritsu_Cam_AdjustGuide_Fil_0014aaf8)[(long)(int)lVar2 * 2];
+      }
+      lVar2 = lVar2 + 1;
+    } while (lVar2 != 0x22);
+    pcVar1 = "";
+  }
+  return pcVar1;
+}
+
+
+
+----- ARM64 LISTING (first 150 instructions) -----
+  00109798 | and w0,w0,#0xff
+  0010979c | cmp w0,#0x4
+  001097a0 | b.hi 0x001097c8
+  001097a4 | adrp x1,0x113000
+  001097a8 | add x1,x1,#0xa18
+  001097ac | ldrb w0,[x1, w0, UXTW ]
+  001097b0 | adr x1,0x1097bc
+  001097b4 | add x0,x1,w0, SXTB  #0x2
+  001097b8 | br x0
+  001097bc | adrp x0,0x113000
+  001097c0 | add x0,x0,#0x9bc
+  001097c4 | ret
+  001097c8 | adrp x2,0x14a000
+  001097cc | add x2,x2,#0xaf0
+  001097d0 | mov x1,#0x0
+  001097d4 | lsl x4,x1,#0x4
+  001097d8 | ldrb w4,[x4, x2]
+  001097dc | cmp w4,w0
+  001097e0 | b.ne 0x001097f0
+  001097e4 | add x2,x2,w1, SXTW  #0x4
+  001097e8 | ldr x0,[x2, #0x8]
+  001097ec | b 0x001097c4
+  001097f0 | add x1,x1,#0x1
+  001097f4 | cmp x1,#0x22
+  001097f8 | b.ne 0x001097d4
+  001097fc | adrp x0,0x113000
+  00109800 | add x0,x0,#0x945
+  00109804 | b 0x001097c4
+  00109808 | adrp x0,0x113000
+  0010980c | add x0,x0,#0x9d2
+  00109810 | b 0x001097c4
+  00109814 | adrp x0,0x113000
+  00109818 | add x0,x0,#0x9e9
+  0010981c | b 0x001097c4
+  00109820 | adrp x0,0x113000
+  00109824 | add x0,x0,#0x9fe
+  00109828 | b 0x001097c4
+  0010982c | adrp x0,0x113000
+  00109830 | add x0,x0,#0x9a6
+  00109834 | b 0x001097c4
+
+----- OUTGOING CALLS -----
+
+==================================================
+FUNCTION: get_access_filename @ 00109f14
+SIZE: 316 bytes
+==================================================
+
+----- INCOMING REFERENCES -----
+  FROM: Entry Point | TYPE: EXTERNAL | CALLER: (non-function)
+  FROM: 0014b710 | TYPE: DATA | CALLER: (non-function)
+  FROM: 00106e3c | TYPE: COMPUTED_CALL | CALLER: get_access_filename @ 00106e30
+  FROM: 0013795c | TYPE: INDIRECTION | CALLER: (non-function)
+  FROM: 00138674 | TYPE: DATA | CALLER: (non-function)
+
+----- DECOMPILATION -----
+
+char * get_access_filename(byte param_1,char *param_2,char *param_3,int param_4)
+
+{
+  int iVar1;
+  size_t __n;
+  char *__s2;
+  char *pcVar2;
+  size_t __n_00;
+  
+  __n_00 = (size_t)param_4;
+  memset(param_3,0,__n_00);
+  __s2 = DAT_0014b848;
+  if (param_1 < 5) {
+    switch(param_1) {
+    case 1:
+      __s2 = "/tmp/jiritsu/DIAC.csv";
+      break;
+    case 2:
+      __s2 = "/tmp/jiritsu/libJit.so";
+      break;
+    case 3:
+      __s2 = "/tmp/jiritsu/jit.log";
+      break;
+    case 4:
+      __s2 = "/tmp/jiritsu/history.txt";
+      break;
+    default:
+      __s2 = "/tmp/jiritsu/tmmc.jit";
+    }
+  }
+  else {
+    if (param_1 != 0xff) {
+      return param_3;
+    }
+    if (DAT_0014b848 == (char *)0x0) {
+      return param_3;
+    }
+    __n = strlen(param_2);
+    iVar1 = strncmp(param_2,__s2,__n);
+    if (iVar1 != 0) {
+      if (*__s2 == '/') {
+        pcVar2 = "%s%s";
+      }
+      else {
+        pcVar2 = "%s/%s";
+      }
+      __snprintf_chk(param_3,__n_00,1,0xffffffffffffffff,pcVar2,param_2,__s2);
+      return param_3;
+    }
+  }
+  snprintf(param_3,__n_00,"%s",__s2);
+  return param_3;
+}
+
+
+
+----- ARM64 LISTING (first 150 instructions) -----
+  00109f14 | stp x29,x30,[sp, #-0x30]!
+  00109f18 | mov x29,sp
+  00109f1c | stp x19,x20,[sp, #0x10]
+  00109f20 | mov x19,x2
+  00109f24 | sxtw x20,w3
+  00109f28 | mov x2,x20
+  00109f2c | stp x21,x22,[sp, #0x20]
+  00109f30 | and w22,w0,#0xff
+  00109f34 | mov x21,x1
+  00109f38 | mov x0,x19
+  00109f3c | mov w1,#0x0
+  00109f40 | bl 0x00106460
+  00109f44 | cmp w22,#0x4
+  00109f48 | b.hi 0x00109f74
+  00109f4c | sub w22,w22,#0x1
+  00109f50 | adrp x2,0x113000
+  00109f54 | cmp w22,#0x3
+  00109f58 | b.hi 0x00109f90
+  00109f5c | adrp x0,0x113000
+  00109f60 | add x0,x0,#0xb68
+  00109f64 | ldrb w0,[x0, w22, UXTW ]
+  00109f68 | adr x1,0x109f74
+  00109f6c | add x0,x1,w0, SXTB  #0x2
+  00109f70 | br x0
+  00109f74 | cmp w22,#0xff
+  00109f78 | b.eq 0x00109fdc
+  00109f7c | mov x0,x19
+  00109f80 | ldp x19,x20,[sp, #0x10]
+  00109f84 | ldp x21,x22,[sp, #0x20]
+  00109f88 | ldp x29,x30,[sp], #0x30
+  00109f8c | ret
+  00109f90 | adrp x3,0x113000
+  00109f94 | add x3,x3,#0x9a6
+  00109f98 | add x2,x2,#0x2c8
+  00109f9c | mov x1,x20
+  00109fa0 | mov x0,x19
+  00109fa4 | bl 0x00106a70
+  00109fa8 | b 0x00109f7c
+  00109fac | adrp x3,0x113000
+  00109fb0 | add x3,x3,#0x9bc
+  00109fb4 | b 0x00109f98
+  00109fb8 | adrp x3,0x113000
+  00109fbc | add x3,x3,#0x9d2
+  00109fc0 | b 0x00109f98
+  00109fc4 | adrp x3,0x113000
+  00109fc8 | add x3,x3,#0x9e9
+  00109fcc | b 0x00109f98
+  00109fd0 | adrp x3,0x113000
+  00109fd4 | add x3,x3,#0x9fe
+  00109fd8 | b 0x00109f98
+  00109fdc | adrp x0,0x14b000
+  00109fe0 | ldr x22,[x0, #0x848]
+  00109fe4 | cbz x22,0x00109f7c
+  00109fe8 | mov x0,x21
+  00109fec | bl 0x00106220
+  00109ff0 | mov x1,x22
+  00109ff4 | mov x2,x0
+  00109ff8 | mov x0,x21
+  00109ffc | bl 0x001068b0
+  0010a000 | cbnz w0,0x0010a010
+  0010a004 | mov x3,x22
+  0010a008 | adrp x2,0x113000
+  0010a00c | b 0x00109f98
+  0010a010 | ldrb w0,[x22]
+  0010a014 | mov x6,x22
+  0010a018 | mov x5,x21
+  0010a01c | cmp w0,#0x2f
+  0010a020 | b.eq 0x0010a044
+  0010a024 | adrp x4,0x113000
+  0010a028 | add x4,x4,#0x26f
+  0010a02c | mov x1,x20
+  0010a030 | mov x0,x19
+  0010a034 | mov x3,#-0x1
+  0010a038 | mov w2,#0x1
+  0010a03c | bl 0x00106530
+  0010a040 | b 0x00109f7c
+  0010a044 | adrp x4,0x137000
+  0010a048 | add x4,x4,#0x5dc
+  0010a04c | b 0x0010a02c
+
+----- OUTGOING CALLS -----
+  00109f40 -> memset (00106460)
+  00109fa4 -> snprintf (00106a70)
+  00109fec -> strlen (00106220)
+  00109ffc -> strncmp (001068b0)
+  0010a03c -> __snprintf_chk (00106530)

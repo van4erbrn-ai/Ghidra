@@ -1,0 +1,7 @@
+строка:1 знак:437
++ ... = FUNCTION '+$t+' ==========';$a[$s..($e-1)]}else{'NOT FOUND: '+$t}}}
++                                                                         ~
+Непредвиденная лексема "}" в выражении или операторе.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+ 

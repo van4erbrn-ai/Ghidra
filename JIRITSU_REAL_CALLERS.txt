@@ -1,0 +1,544 @@
+========== CALL SITE 0010b9b8 : CALLER FUNCTION ==========
+48577: FUNCTION 339 / 565
+48578: ================================================================================
+48579: NAME: cmd_high_capacity_send_file
+48580: ENTRY: 0010b8ac
+48581: BODY: [[0010b8ac, 0010b9f3]]
+48582: SIGNATURE: undefined cmd_high_capacity_send_file(void)
+48583: RETURN TYPE: undefined
+48584: THUNK: false
+48585: CALLING CONVENTION: unknown
+48586: 
+48587: --- INCOMING REFERENCES ---
+48588: Entry Point -> 0010b8ac [EXTERNAL]
+48589: 0014b460 -> 0010b8ac [DATA]
+48590: 001068dc -> 0010b8ac [COMPUTED_CALL]
+48591: 001379ac -> 0010b8ac [INDIRECTION]
+48592: 001388e4 -> 0010b8ac [DATA]
+48593: 00139a88 -> 0010b8ac [DATA]
+48594: 00139a93 -> 0010b8ac [DATA]
+48595: 
+48596: --- DISASSEMBLY ---
+48597: 0010b8ac  stp x29,x30,[sp, #-0x30]!
+48598:        -> Stack[-0x30] [WRITE]
+48599: 0010b8b0  mov x29,sp
+48600: 0010b8b4  stp x19,x20,[sp, #0x10]
+48601:        -> Stack[-0x20] [WRITE]
+48602: 0010b8b8  mov x19,x0
+48603: 0010b8bc  adrp x20,0x14b000
+48604: 0010b8c0  str x21,[sp, #0x20]
+48605:        -> Stack[-0x10] [WRITE]
+48606: 0010b8c4  ldrb w1,[x0]
+48607: 0010b8c8  cmp w1,#0x1
+48608: 0010b8cc  b.eq 0x0010b8e8
+48609:        -> 0010b8e8 [CONDITIONAL_JUMP]
+48610: 0010b8d0  cmp w1,#0x4
+48611: 0010b8d4  b.eq 0x0010b94c
+48612:        -> 0010b94c [CONDITIONAL_JUMP]
+48613: 0010b8d8  mov x2,#0x0
+48614: 0010b8dc  mov w1,#0xffffff80
+48615: 0010b8e0  bl 0x00106e90
+48616:        -> 00106e90 [UNCONDITIONAL_CALL]
+48617: 0010b8e4  b 0x0010b980
+48618:        -> 0010b980 [UNCONDITIONAL_JUMP]
+48619: 0010b8e8  ldr x21,[x20, #0xc50]
+48620:        -> 0014bc50 [READ]
+48621: 0010b8ec  cbz x21,0x0010b900
+48622:        -> 0010b900 [CONDITIONAL_JUMP]
+48623: 0010b8f0  mov x0,x21
+48624: 0010b8f4  bl 0x00106c10
+48625:        -> 00106c10 [UNCONDITIONAL_CALL]
+48626: 0010b8f8  mov x0,x21
+48627: 0010b8fc  bl 0x00106840
+48628:        -> 00106840 [UNCONDITIONAL_CALL]
+48629: 0010b900  ldr w0,[x19, #0x4]
+48630: 0010b904  lsl w0,w0,#0x1
+48631: 0010b908  bl 0x001062a0
+48632:        -> 001062a0 [UNCONDITIONAL_CALL]
+48633: 0010b90c  mov w21,w0
+48634: 0010b910  mov x0,#0x20
+48635: 0010b914  bl 0x001068a0
+48636:        -> 001068a0 [UNCONDITIONAL_CALL]
+48637: 0010b918  mov x19,x0
+48638: 0010b91c  mov w1,w21
+48639: 0010b920  bl 0x00106060
+48640:        -> 00106060 [UNCONDITIONAL_CALL]
+48641: 0010b924  str x19,[x20, #0xc50]
+48642:        -> 0014bc50 [WRITE]
+48643: 0010b928  mov w0,#0x10
+48644: 0010b92c  ldr w19,[x19, #0x1c]
+48645: 0010b930  cmp w19,#0x0
+48646: 0010b934  csel w19,w19,w0,ne
+48647: 0010b938  mov w0,w19
+48648: 0010b93c  ldp x19,x20,[sp, #0x10]
+48649:        -> Stack[-0x20] [READ]
+48650: 0010b940  ldr x21,[sp, #0x20]
+48651:        -> Stack[-0x10] [READ]
+48652: 0010b944  ldp x29,x30,[sp], #0x30
+48653:        -> Stack[-0x30] [DATA]
+48654: 0010b948  ret
+48655: 0010b94c  ldrh w0,[x0, #0x26]
+48656: 0010b950  sub w0,w0,#0x6
+48657: 0010b954  cmp w0,#0xa
+48658: 0010b958  b.hi 0x0010b980
+48659:        -> 0010b980 [CONDITIONAL_JUMP]
+48660: 0010b95c  adrp x1,0x113000
+48661: 0010b960  add x1,x1,#0xfd8
+48662: 0010b964  ldrb w0,[x1, w0, UXTW ]
+48663:        -> 00113fd8 [DATA]
+48664: 0010b968  adr x1,0x10b974
+48665: 0010b96c  add x0,x1,w0, SXTB  #0x2
+48666: 0010b970  br x0
+48667:        -> 0010b974 [COMPUTED_JUMP]
+48668:        -> 0010b9b0 [COMPUTED_JUMP]
+48669:        -> 0010b980 [COMPUTED_JUMP]
+48670:        -> 0010b9c0 [COMPUTED_JUMP]
+48671:        -> 0010b9cc [COMPUTED_JUMP]
+48672:        -> 0010b9dc [COMPUTED_JUMP]
+48673: 0010b974  ldr x1,[x20, #0xc50]
+48674:        -> 0014bc50 [READ]
+48675: 0010b978  mov x0,x19
+48676: 0010b97c  bl 0x00106480
+48677:        -> 00106480 [UNCONDITIONAL_CALL]
+48678: 0010b980  ldr x0,[x20, #0xc50]
+48679:        -> 0014bc50 [READ]
+48680: 0010b984  cbz x0,0x0010b9ec
+48681:        -> 0010b9ec [CONDITIONAL_JUMP]
+48682: 0010b988  bl 0x00106b30
+48683:        -> 00106b30 [UNCONDITIONAL_CALL]
+48684: 0010b98c  ldr x21,[x20, #0xc50]
+48685:        -> 0014bc50 [READ]
+48686: 0010b990  ldr w19,[x21, #0x1c]
+48687: 0010b994  cbnz w19,0x0010b938
+48688:        -> 0010b938 [CONDITIONAL_JUMP]
+48689: 0010b998  mov x0,x21
+48690: 0010b99c  bl 0x00106c10
+48691:        -> 00106c10 [UNCONDITIONAL_CALL]
+48692: 0010b9a0  mov x0,x21
+48693: 0010b9a4  bl 0x00106840
+48694:        -> 00106840 [UNCONDITIONAL_CALL]
+48695: 0010b9a8  str xzr,[x20, #0xc50]
+48696:        -> 0014bc50 [WRITE]
+48697: 0010b9ac  b 0x0010b938
+48698:        -> 0010b938 [UNCONDITIONAL_JUMP]
+48699: 0010b9b0  ldr x1,[x20, #0xc50]
+48700:        -> 0014bc50 [READ]
+48701: 0010b9b4  mov x0,x19
+48702: 0010b9b8  bl 0x00106b00
+48703:        -> 00106b00 [UNCONDITIONAL_CALL]
+48704: 0010b9bc  b 0x0010b980
+48705:        -> 0010b980 [UNCONDITIONAL_JUMP]
+48706: 0010b9c0  mov x0,x19
+48707: 0010b9c4  bl 0x00106c30
+48708:        -> 00106c30 [UNCONDITIONAL_CALL]
+48709: 0010b9c8  b 0x0010b980
+48710:        -> 0010b980 [UNCONDITIONAL_JUMP]
+48711: 0010b9cc  ldr x1,[x20, #0xc50]
+48712:        -> 0014bc50 [READ]
+48713: 0010b9d0  mov x0,x19
+48714: 0010b9d4  bl 0x00106600
+48715:        -> 00106600 [UNCONDITIONAL_CALL]
+48716: 0010b9d8  b 0x0010b980
+48717:        -> 0010b980 [UNCONDITIONAL_JUMP]
+48718: 0010b9dc  ldr x1,[x20, #0xc50]
+48719:        -> 0014bc50 [READ]
+48720: 0010b9e0  mov x0,x19
+48721: 0010b9e4  bl 0x00106590
+48722:        -> 00106590 [UNCONDITIONAL_CALL]
+48723: 0010b9e8  b 0x0010b980
+48724:        -> 0010b980 [UNCONDITIONAL_JUMP]
+48725: 0010b9ec  mov w19,#0x0
+48726: 0010b9f0  b 0x0010b938
+48727:        -> 0010b938 [UNCONDITIONAL_JUMP]
+48728: 
+48729: --- DECOMPILED C ---
+48730: 
+48731: int cmd_high_capacity_send_file(char *param_1)
+48732: 
+48733: {
+48734:   uint uVar1;
+48735:   int iVar2;
+48736:   DmmMgr *pDVar3;
+48737:   
+48738:   pDVar3 = DAT_0014bc50;
+48739:   if (*param_1 == '\x01') {
+48740:     if (DAT_0014bc50 != (DmmMgr *)0x0) {
+48741:       DmmMgr::~DmmMgr(DAT_0014bc50);
+48742:       operator_delete(pDVar3);
+48743:     }
+48744:     uVar1 = DmmMgr::CheckUnitType((ulong)(uint)(*(int *)(param_1 + 4) << 1));
+48745:     pDVar3 = operator_new(0x20);
+48746:                     /* try { // try from 0010b920 to 0010b923 has its CatchHandler @ 0010b9f4 */
+48747:     DmmMgr::DmmMgr(pDVar3,uVar1);
+48748:     iVar2 = *(int *)(pDVar3 + 0x1c);
+48749:     if (iVar2 == 0) {
+48750:       iVar2 = 0x10;
+48751:     }
+48752:     DAT_0014bc50 = pDVar3;
+48753:   }
+48754:   else {
+48755:     if (*param_1 == '\x04') {
+48756:       switch(*(undefined2 *)(param_1 + 0x26)) {
+48757:       case 6:
+48758:         adj_cmd_set_firm(param_1,DAT_0014bc50);
+48759:         break;
+48760:       case 7:
+48761:         adj_cmd_set_file(param_1,DAT_0014bc50);
+48762:         break;
+48763:       case 0xc:
+48764:         adj_cmd_compare_media(param_1);
+48765:         break;
+48766:       case 0xf:
+48767:         adj_cmd_set_file_path(param_1,DAT_0014bc50);
+48768:         break;
+48769:       case 0x10:
+48770:         adj_cmd_set_file2(param_1,DAT_0014bc50);
+48771:       }
+48772:     }
+48773:     else {
+48774:       packet_set_error(param_1,0xffffff80,0);
+48775:     }
+48776:     if (DAT_0014bc50 == (DmmMgr *)0x0) {
+48777:       iVar2 = 0;
+48778:     }
+48779:     else {
+48780:       DmmMgr::dmm_free(DAT_0014bc50);
+48781:       pDVar3 = DAT_0014bc50;
+48782:       iVar2 = *(int *)(DAT_0014bc50 + 0x1c);
+48783:       if (iVar2 == 0) {
+48784:         DmmMgr::~DmmMgr(DAT_0014bc50);
+48785:         operator_delete(pDVar3);
+48786:         DAT_0014bc50 = (DmmMgr *)0x0;
+48787:       }
+48788:     }
+48789:   }
+48790:   return iVar2;
+48791: }
+48792: 
+48793: 
+48794: 
+48795: 
+48796: ================================================================================
+========== CALL SITE 0010bfac : CALLER FUNCTION ==========
+49371: FUNCTION 343 / 565
+49372: ================================================================================
+49373: NAME: cmd_high_capacity_get_file
+49374: ENTRY: 0010bdf8
+49375: BODY: [[0010bdf8, 0010c003]]
+49376: SIGNATURE: undefined cmd_high_capacity_get_file(void)
+49377: RETURN TYPE: undefined
+49378: THUNK: false
+49379: CALLING CONVENTION: unknown
+49380: 
+49381: --- INCOMING REFERENCES ---
+49382: Entry Point -> 0010bdf8 [EXTERNAL]
+49383: 0014b060 -> 0010bdf8 [DATA]
+49384: 001060dc -> 0010bdf8 [COMPUTED_CALL]
+49385: 001379cc -> 0010bdf8 [INDIRECTION]
+49386: 0013898c -> 0010bdf8 [DATA]
+49387: 00139aab -> 0010bdf8 [DATA]
+49388: 00139ab5 -> 0010bdf8 [DATA]
+49389: 00139ac1 -> 0010bdf8 [DATA]
+49390: 
+49391: --- DISASSEMBLY ---
+49392: 0010bdf8  stp x29,x30,[sp, #-0x30]!
+49393:        -> Stack[-0x30] [WRITE]
+49394: 0010bdfc  mov x29,sp
+49395: 0010be00  stp x19,x20,[sp, #0x10]
+49396:        -> Stack[-0x20] [WRITE]
+49397: 0010be04  mov x19,x0
+49398: 0010be08  str x21,[sp, #0x20]
+49399:        -> Stack[-0x10] [WRITE]
+49400: 0010be0c  ldrb w1,[x0]
+49401: 0010be10  cmp w1,#0x4
+49402: 0010be14  b.eq 0x0010beb8
+49403:        -> 0010beb8 [CONDITIONAL_JUMP]
+49404: 0010be18  cmp w1,#0x10
+49405: 0010be1c  b.eq 0x0010bfb4
+49406:        -> 0010bfb4 [CONDITIONAL_JUMP]
+49407: 0010be20  cmp w1,#0x1
+49408: 0010be24  b.ne 0x0010bfe8
+49409:        -> 0010bfe8 [CONDITIONAL_JUMP]
+49410: 0010be28  adrp x20,0x14b000
+49411: 0010be2c  ldr x21,[x20, #0xc50]
+49412:        -> 0014bc50 [READ]
+49413: 0010be30  cbz x21,0x0010be44
+49414:        -> 0010be44 [CONDITIONAL_JUMP]
+49415: 0010be34  mov x0,x21
+49416: 0010be38  bl 0x00106c10
+49417:        -> 00106c10 [UNCONDITIONAL_CALL]
+49418: 0010be3c  mov x0,x21
+49419: 0010be40  bl 0x00106840
+49420:        -> 00106840 [UNCONDITIONAL_CALL]
+49421: 0010be44  ldrh w0,[x19, #0x26]
+49422: 0010be48  cmp w0,#0x14
+49423: 0010be4c  b.ne 0x0010be68
+49424:        -> 0010be68 [CONDITIONAL_JUMP]
+49425: 0010be50  mov x0,#0x20
+49426: 0010be54  bl 0x001068a0
+49427:        -> 001068a0 [UNCONDITIONAL_CALL]
+49428: 0010be58  mov w1,#0x3c8
+49429: 0010be5c  mov x19,x0
+49430: 0010be60  bl 0x00106060
+49431:        -> 00106060 [UNCONDITIONAL_CALL]
+49432: 0010be64  b 0x0010be8c
+49433:        -> 0010be8c [UNCONDITIONAL_JUMP]
+49434: 0010be68  ldr w0,[x19, #0x4]
+49435: 0010be6c  lsl w0,w0,#0x1
+49436: 0010be70  bl 0x001062a0
+49437:        -> 001062a0 [UNCONDITIONAL_CALL]
+49438: 0010be74  mov w21,w0
+49439: 0010be78  mov x0,#0x20
+49440: 0010be7c  bl 0x001068a0
+49441:        -> 001068a0 [UNCONDITIONAL_CALL]
+49442: 0010be80  mov x19,x0
+49443: 0010be84  mov w1,w21
+49444: 0010be88  bl 0x00106060
+49445:        -> 00106060 [UNCONDITIONAL_CALL]
+49446: 0010be8c  str x19,[x20, #0xc50]
+49447:        -> 0014bc50 [WRITE]
+49448: 0010be90  ldr x0,[x20, #0xc50]
+49449:        -> 0014bc50 [READ]
+49450: 0010be94  ldr w1,[x0, #0x1c]
+49451: 0010be98  mov w0,#0x10
+49452: 0010be9c  cmp w1,#0x0
+49453: 0010bea0  csel w1,w1,w0,ne
+49454: 0010bea4  mov w0,w1
+49455: 0010bea8  ldp x19,x20,[sp, #0x10]
+49456:        -> Stack[-0x20] [READ]
+49457: 0010beac  ldr x21,[sp, #0x20]
+49458:        -> Stack[-0x10] [READ]
+49459: 0010beb0  ldp x29,x30,[sp], #0x30
+49460:        -> Stack[-0x30] [DATA]
+49461: 0010beb4  ret
+49462: 0010beb8  ldrh w0,[x0, #0x26]
+49463: 0010bebc  sub w0,w0,#0x8
+49464: 0010bec0  cmp w0,#0xc
+49465: 0010bec4  b.hi 0x0010bffc
+49466:        -> 0010bffc [CONDITIONAL_JUMP]
+49467: 0010bec8  adrp x1,0x114000
+49468: 0010becc  add x1,x1,#0xc0
+49469: 0010bed0  ldrb w0,[x1, w0, UXTW ]
+49470:        -> 001140c0 [DATA]
+49471: 0010bed4  adr x1,0x10bee0
+49472: 0010bed8  add x0,x1,w0, SXTB  #0x2
+49473: 0010bedc  br x0
+49474:        -> 0010bee0 [COMPUTED_JUMP]
+49475:        -> 0010bffc [COMPUTED_JUMP]
+49476:        -> 0010bf34 [COMPUTED_JUMP]
+49477:        -> 0010bf50 [COMPUTED_JUMP]
+49478:        -> 0010bf6c [COMPUTED_JUMP]
+49479:        -> 0010bf88 [COMPUTED_JUMP]
+49480: 0010bee0  adrp x0,0x14b000
+49481: 0010bee4  adrp x2,0x14a000
+49482: 0010bee8  ldr x1,[x0, #0xc50]
+49483:        -> 0014bc50 [READ]
+49484: 0010beec  mov x0,x19
+49485: 0010bef0  ldr x2,[x2, #0xfa8]
+49486:        -> 0014afa8 [READ]
+49487:        -> 0014bc68 [PARAM]
+49488: 0010bef4  bl 0x00106f20
+49489:        -> 00106f20 [UNCONDITIONAL_CALL]
+49490: 0010bef8  mov w19,w0
+49491: 0010befc  tbz w0,#0x1f,0x0010bffc
+49492:        -> 0010bffc [CONDITIONAL_JUMP]
+49493: 0010bf00  adrp x20,0x14b000
+49494: 0010bf04  ldr x0,[x20, #0xc50]
+49495:        -> 0014bc50 [READ]
+49496: 0010bf08  bl 0x00106b30
+49497:        -> 00106b30 [UNCONDITIONAL_CALL]
+49498: 0010bf0c  ldr x21,[x20, #0xc50]
+49499:        -> 0014bc50 [READ]
+49500: 0010bf10  ldr w1,[x21, #0x1c]
+49501: 0010bf14  cbnz w1,0x0010bea4
+49502:        -> 0010bea4 [CONDITIONAL_JUMP]
+49503: 0010bf18  mov x0,x21
+49504: 0010bf1c  bl 0x00106c10
+49505:        -> 00106c10 [UNCONDITIONAL_CALL]
+49506: 0010bf20  mov x0,x21
+49507: 0010bf24  bl 0x00106840
+49508:        -> 00106840 [UNCONDITIONAL_CALL]
+49509: 0010bf28  mov w1,w19
+49510: 0010bf2c  str xzr,[x20, #0xc50]
+49511:        -> 0014bc50 [WRITE]
+49512: 0010bf30  b 0x0010bea4
+49513:        -> 0010bea4 [UNCONDITIONAL_JUMP]
+49514: 0010bf34  adrp x0,0x14b000
+49515: 0010bf38  adrp x2,0x14a000
+49516: 0010bf3c  ldr x1,[x0, #0xc50]
+49517:        -> 0014bc50 [READ]
+49518: 0010bf40  mov x0,x19
+49519: 0010bf44  ldr x2,[x2, #0xfa8]
+49520:        -> 0014afa8 [READ]
+49521:        -> 0014bc68 [PARAM]
+49522: 0010bf48  bl 0x00107020
+49523:        -> 00107020 [UNCONDITIONAL_CALL]
+49524: 0010bf4c  b 0x0010bef8
+49525:        -> 0010bef8 [UNCONDITIONAL_JUMP]
+49526: 0010bf50  adrp x0,0x14b000
+49527: 0010bf54  adrp x2,0x14a000
+49528: 0010bf58  ldr x1,[x0, #0xc50]
+49529:        -> 0014bc50 [READ]
+49530: 0010bf5c  mov x0,x19
+49531: 0010bf60  ldr x2,[x2, #0xfa8]
+49532:        -> 0014afa8 [READ]
+49533:        -> 0014bc68 [PARAM]
+49534: 0010bf64  bl 0x00106550
+49535:        -> 00106550 [UNCONDITIONAL_CALL]
+49536: 0010bf68  b 0x0010bef8
+49537:        -> 0010bef8 [UNCONDITIONAL_JUMP]
+49538: 0010bf6c  adrp x0,0x14b000
+49539: 0010bf70  adrp x2,0x14a000
+49540: 0010bf74  ldr x1,[x0, #0xc50]
+49541:        -> 0014bc50 [READ]
+49542: 0010bf78  mov x0,x19
+49543: 0010bf7c  ldr x2,[x2, #0xfa8]
+49544:        -> 0014afa8 [READ]
+49545:        -> 0014bc68 [PARAM]
+49546: 0010bf80  bl 0x001061d0
+49547:        -> 001061d0 [UNCONDITIONAL_CALL]
+49548: 0010bf84  b 0x0010bef8
+49549:        -> 0010bef8 [UNCONDITIONAL_JUMP]
+49550: 0010bf88  mov w0,#0xffffff84
+49551: 0010bf8c  adrp x1,0x114000
+49552: 0010bf90  add x1,x1,#0xa8
+49553:        -> 001140a8 [PARAM]
+49554: 0010bf94  bl 0x00106750
+49555:        -> 00106750 [UNCONDITIONAL_CALL]
+49556: 0010bf98  adrp x0,0x14b000
+49557: 0010bf9c  adrp x2,0x14a000
+49558: 0010bfa0  ldr x1,[x0, #0xc50]
+49559:        -> 0014bc50 [READ]
+49560: 0010bfa4  mov x0,x19
+49561: 0010bfa8  ldr x2,[x2, #0xfa8]
+49562:        -> 0014afa8 [READ]
+49563:        -> 0014bc68 [PARAM]
+49564: 0010bfac  bl 0x001067e0
+49565:        -> 001067e0 [UNCONDITIONAL_CALL]
+49566: 0010bfb0  b 0x0010bef8
+49567:        -> 0010bef8 [UNCONDITIONAL_JUMP]
+49568: 0010bfb4  adrp x19,0x14b000
+49569: 0010bfb8  ldr x0,[x19, #0xc50]
+49570:        -> 0014bc50 [READ]
+49571: 0010bfbc  bl 0x00106b30
+49572:        -> 00106b30 [UNCONDITIONAL_CALL]
+49573: 0010bfc0  ldr x20,[x19, #0xc50]
+49574:        -> 0014bc50 [READ]
+49575: 0010bfc4  ldr w1,[x20, #0x1c]
+49576: 0010bfc8  cbnz w1,0x0010bea4
+49577:        -> 0010bea4 [CONDITIONAL_JUMP]
+49578: 0010bfcc  mov x0,x20
+49579: 0010bfd0  bl 0x00106c10
+49580:        -> 00106c10 [UNCONDITIONAL_CALL]
+49581: 0010bfd4  mov x0,x20
+49582: 0010bfd8  bl 0x00106840
+49583:        -> 00106840 [UNCONDITIONAL_CALL]
+49584: 0010bfdc  mov w1,#0x12
+49585: 0010bfe0  str xzr,[x19, #0xc50]
+49586:        -> 0014bc50 [WRITE]
+49587: 0010bfe4  b 0x0010bea4
+49588:        -> 0010bea4 [UNCONDITIONAL_JUMP]
+49589: 0010bfe8  mov w1,#0xffffff80
+49590: 0010bfec  mov x2,#0x0
+49591: 0010bff0  bl 0x00106e90
+49592:        -> 00106e90 [UNCONDITIONAL_CALL]
+49593: 0010bff4  mov w1,#0x0
+49594: 0010bff8  b 0x0010bea4
+49595:        -> 0010bea4 [UNCONDITIONAL_JUMP]
+49596: 0010bffc  mov w1,#0x11
+49597: 0010c000  b 0x0010bea4
+49598:        -> 0010bea4 [UNCONDITIONAL_JUMP]
+49599: 
+49600: --- DECOMPILED C ---
+49601: 
+49602: int cmd_high_capacity_get_file(OsalPacket *param_1)
+49603: 
+49604: {
+49605:   OsalPacket OVar1;
+49606:   uint uVar2;
+49607:   int iVar3;
+49608:   DmmMgr *pDVar4;
+49609:   int iVar5;
+49610:   
+49611:   pDVar4 = DAT_0014bc50;
+49612:   OVar1 = *param_1;
+49613:   if (OVar1 != (OsalPacket)0x4) {
+49614:     if (OVar1 == (OsalPacket)0x10) {
+49615:       DmmMgr::dmm_free(DAT_0014bc50);
+49616:       pDVar4 = DAT_0014bc50;
+49617:       if (*(int *)(DAT_0014bc50 + 0x1c) == 0) {
+49618:         DmmMgr::~DmmMgr(DAT_0014bc50);
+49619:         operator_delete(pDVar4);
+49620:         DAT_0014bc50 = (DmmMgr *)0x0;
+49621:         return 0x12;
+49622:       }
+49623:       return *(int *)(DAT_0014bc50 + 0x1c);
+49624:     }
+49625:     if (OVar1 != (OsalPacket)0x1) {
+49626:       packet_set_error(param_1,0xffffff80,0);
+49627:       return 0;
+49628:     }
+49629:     if (DAT_0014bc50 != (DmmMgr *)0x0) {
+49630:       DmmMgr::~DmmMgr(DAT_0014bc50);
+49631:       operator_delete(pDVar4);
+49632:     }
+49633:     if (*(short *)(param_1 + 0x26) == 0x14) {
+49634:       pDVar4 = operator_new(0x20);
+49635:                     /* try { // try from 0010be60 to 0010be63 has its CatchHandler @ 0010c004 */
+49636:       DmmMgr::DmmMgr(pDVar4,0x3c8);
+49637:     }
+49638:     else {
+49639:       uVar2 = DmmMgr::CheckUnitType((ulong)(uint)(*(int *)(param_1 + 4) << 1));
+49640:       pDVar4 = operator_new(0x20);
+49641:                     /* try { // try from 0010be88 to 0010be8b has its CatchHandler @ 0010c018 */
+49642:       DmmMgr::DmmMgr(pDVar4,uVar2);
+49643:     }
+49644:     iVar3 = *(int *)(pDVar4 + 0x1c);
+49645:     if (iVar3 == 0) {
+49646:       iVar3 = 0x10;
+49647:     }
+49648:     DAT_0014bc50 = pDVar4;
+49649:     return iVar3;
+49650:   }
+49651:   switch(*(undefined2 *)(param_1 + 0x26)) {
+49652:   case 8:
+49653:     iVar3 = adj_cmd_get_file(param_1,DAT_0014bc50,PTR_g_raw_res_size_0014afa8);
+49654:     break;
+49655:   default:
+49656:     goto switchD_0010bedc_caseD_9;
+49657:   case 10:
+49658:     iVar3 = adj_cmd_get_file_list(param_1,DAT_0014bc50,PTR_g_raw_res_size_0014afa8);
+49659:     break;
+49660:   case 0xb:
+49661:     iVar3 = adj_cmd_get_file_hash(param_1,DAT_0014bc50,PTR_g_raw_res_size_0014afa8);
+49662:     break;
+49663:   case 0x11:
+49664:     iVar3 = adj_cmd_get_file2(param_1,DAT_0014bc50,PTR_g_raw_res_size_0014afa8);
+49665:     break;
+49666:   case 0x14:
+49667:     jiritsu_cpp_logrec(0x84,"JIRISTU_PARSER_CONTROL");
+49668:     iVar3 = Jiritsu::CParserControl::ExecuteSenserCommand
+49669:                       (param_1,DAT_0014bc50,(uint *)PTR_g_raw_res_size_0014afa8);
+49670:   }
+49671:   if (iVar3 < 0) {
+49672:     DmmMgr::dmm_free(DAT_0014bc50);
+49673:     pDVar4 = DAT_0014bc50;
+49674:     iVar5 = *(int *)(DAT_0014bc50 + 0x1c);
+49675:     if (*(int *)(DAT_0014bc50 + 0x1c) == 0) {
+49676:       DmmMgr::~DmmMgr(DAT_0014bc50);
+49677:       operator_delete(pDVar4);
+49678:       DAT_0014bc50 = (DmmMgr *)0x0;
+49679:       iVar5 = iVar3;
+49680:     }
+49681:   }
+49682:   else {
+49683: switchD_0010bedc_caseD_9:
+49684:     iVar5 = 0x11;
+49685:   }
+49686:   return iVar5;
+49687: }
+49688: 
+49689: 
+49690: 
+49691: 
+49692: ================================================================================

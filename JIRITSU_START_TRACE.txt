@@ -1,0 +1,665 @@
+========== JIRITSU_START ==========
+2368: 00114063 | Label | s_adj_cmd_get_file_hash:_file_00114063
+2369: 0011407f | Label | s_adj_cmd_get_file_hash:_read_err_r_0011407f
+2370: 001140a8 | Label | s_JIRISTU_PARSER_CONTROL_001140a8
+2371: 001140c0 | Label | switchdataD_001140c0
+2372: 001140cd | Label | s_JIRITSU_MODE_001140cd
+2373: 001140da | Label | s_JIRITSU_MOUNT_001140da
+2374: 001140e8 | Label | s_JIRITSU_FORMAT_001140e8
+2375: 001140f7 | Label | s_JIRITSU_START_001140f7
+2376: 00114105 | Label | s_JIRITSU_DEBUG_00114105
+2377: 00114113 | Label | s_JIRITSU_FIRMUP_00114113
+2378: 00114122 | Label | s_JIRITSU_SET_FILE_00114122
+2379: 00114133 | Label | s_JIRITSU_GET_FILE_00114133
+2380: 00114144 | Label | s_JIRISTU_FILE_DELETE_00114144
+2381: 00114158 | Label | s_JIRISTU_GET_FILELIST_00114158
+2382: 0011416d | Label | s_JIRISTU_GET_FILE_HASH_0011416d
+2383: 00114183 | Label | s_JIRITSU_COMPARE_MEDIA_00114183
+2384: 00114199 | Label | s_JIRISTU_GET_VERSION_00114199
+2385: 001141ad | Label | s_JIRITSU_FACTORY_001141ad
+2386: 001141bd | Label | s_JIRITSU_SET_FILE_PATH_001141bd
+2387: 001141d3 | Label | s_JIRITSU_SET_FILE2_001141d3
+2388: 001141e5 | Label | s_JIRITSU_GET_FILE2_001141e5
+---
+6856: ADDRESS: 001140e8
+6857: TYPE: string
+6858: VALUE: JIRITSU_FORMAT
+6859:     XREF FROM: 0010c0e0 | TYPE: PARAM
+6860: 
+6861: ADDRESS: 001140f7
+6862: TYPE: string
+6863: VALUE: JIRITSU_START
+6864:     XREF FROM: 0010c0fc | TYPE: PARAM
+6865: 
+6866: ADDRESS: 00114105
+6867: TYPE: string
+6868: VALUE: JIRITSU_DEBUG
+6869:     XREF FROM: 0010c118 | TYPE: PARAM
+6870: 
+6871: ADDRESS: 00114113
+6872: TYPE: string
+6873: VALUE: JIRITSU_FIRMUP
+6874:     XREF FROM: 0010c134 | TYPE: PARAM
+6875: 
+6876: ADDRESS: 00114122
+---
+13334: 
+13335: ADDRESS: 0013209f
+13336: TYPE: string
+13337: VALUE: @JIRITSU_FORMAT
+13338: 
+13339: ADDRESS: 001320e7
+13340: TYPE: string
+13341: VALUE: @JIRITSU_START
+13342: 
+13343: ADDRESS: 0013212f
+13344: TYPE: string
+13345: VALUE: @JIRITSU_DEBUG
+13346: 
+13347: ADDRESS: 00132177
+13348: TYPE: string
+13349: VALUE: @JIRITSU_FIRMUP
+13350: 
+13351: ADDRESS: 001321bf
+13352: TYPE: string
+13353: VALUE: @JIRITSU_SET_FILE
+13354: 
+---
+========== /tmp/jiritsu/jinit ==========
+2422: 0013688d | Label | s_packet_failed._0013688d
+2423: 0013689c | Label | s_[JIT]_libJit_so_load_B._0013689c
+2424: 001368b5 | Label | s_jmode_open_fail._001368b5
+2425: 001368c6 | Label | s_[JIT]_sys_mount_B._001368c6
+2426: 001368da | Label | s_not_dir_001368da
+2427: 001368e2 | Label | s_mount_dir_001368e2
+2428: 001368ec | Label | s_[JIT]_sys_mount_E._001368ec
+2429: 00136900 | Label | s_/tmp/jiritsu/jinit_00136900
+2430: 00136913 | Label | s_libJit.so_crashed._00136913
+2431: 00136926 | Label | s_Recovery_mode_execute._00136926
+2432: 0013693d | Label | s_Recovery_file_extract_error._0013693d
+2433: 0013695b | Label | s_Recovery_error.(extract_failed)_0013695b
+2434: 0013697b | Label | s_Recovery_error.(backup_delete_fa_0013697b
+2435: 001369a1 | Label | s_[JIT]_ramdisk_mount_B._001369a1
+2436: 001369b9 | Label | s_RAM_DISK_mount_error._001369b9
+2437: 001369cf | Label | s_[JIT]_ramdisk_mount_E._001369cf
+2438: 001369e7 | Label | s_[JIT]_libJit_so_copy_B._001369e7
+2439: 00136a00 | Label | s_/tmp/jiritsu/ramdsk_libJit/libJi_00136a00
+2440: 00136a25 | Label | s_libJit.so_copy_error._00136a25
+2441: 00136a3b | Label | s_[JIT]_libJit_so_copy_E._00136a3b
+2442: 00136a54 | Label | s_[JIT]_libJit_so_load_E._00136a54
+---
+14422: ADDRESS: 001368ec
+14423: TYPE: string
+14424: VALUE: [JIT] sys_mount E. 
+14425:     XREF FROM: 0010c91c | TYPE: PARAM
+14426: 
+14427: ADDRESS: 00136900
+14428: TYPE: string
+14429: VALUE: /tmp/jiritsu/jinit
+14430:     XREF FROM: 0010c92c | TYPE: PARAM
+14431: 
+14432: ADDRESS: 00136913
+14433: TYPE: string
+14434: VALUE: libJit.so crashed.
+14435:     XREF FROM: 0010c93c | TYPE: PARAM
+14436: 
+14437: ADDRESS: 00136926
+14438: TYPE: string
+14439: VALUE: Recovery mode execute.
+14440:     XREF FROM: 0010c9cc | TYPE: DATA
+14441:     XREF FROM: 0010c9c4 | TYPE: PARAM
+14442:     XREF FROM: 0010c9c0 | TYPE: PARAM
+---
+51818:             if (iVar4 != 0) {
+51819:               jiritsu_cppdump_logrec(0x81,"mount dir","/tmp/jiritsu",0xc);
+51820: LAB_0010c980:
+51821:               uVar5 = 0xb;
+51822:               goto LAB_0010c960;
+51823:             }
+51824:             FUN_0010c2a4(1,"[JIT] sys_mount E. ");
+51825:             iVar4 = FUN_00113148("/tmp/jiritsu/jinit",auStack_2a88);
+51826:             if (iVar4 == 0) {
+51827:               pcVar13 = "libJit.so crashed.";
+51828:               goto LAB_0010c898;
+51829:             }
+51830:             release(this);
+51831:             iVar4 = sys_file_chk_exist("/tmp/jiritsu.bak.tar");
+51832:             if (iVar4 == 0) {
+51833:               iVar4 = sys_file_chk_exist("/tmp/jiritsu.bak.hash");
+51834:               if (iVar4 == 0) {
+51835:                 jiritsu_cpp_logrec(0x84,"Recovery mode execute.");
+51836:                 UI_PrintString(0,0x80ff00ff,"Recovery mode execute.");
+51837:                 iVar4 = sys_tar_extract("/tmp/jiritsu.bak.tar",&DAT_00113485);
+51838:                 if (iVar4 != 0) {
+---
+========== get_jiritsu_area_filename ==========
+267: 00106460 | Function | memset
+268: 00106470 | Function | cmd_jiritsu_get_version
+269: 00106480 | Function | adj_cmd_set_firm
+270: 00106490 | Function | EVP_DigestFinal_ex
+271: 001064a0 | Function | EVP_DecryptFinal_ex
+272: 001064b0 | Function | strchr
+273: 001064c0 | Function | osal_snd_msg
+274: 001064d0 | Function | get_jiritsu_area_filename
+275: 001064e0 | Function | __fprintf_chk
+276: 001064f0 | Function | sys_file_create3
+277: 00106500 | Function | dlerror
+278: 00106510 | Function | qsort
+279: 00106520 | Function | __cxa_finalize
+280: 00106530 | Function | __snprintf_chk
+281: 00106540 | Function | libCommuTalk
+282: 00106550 | Function | adj_cmd_get_file_hash
+283: 00106560 | Function | stop
+284: 00106570 | Function | res
+285: 00106580 | Function | osal_rcv_msg_tmo
+286: 00106590 | Function | adj_cmd_set_file2
+287: 001065a0 | Function | mkdir
+---
+785: 00109700 | Label | LAB_00109700
+786: 00109710 | Function | ramdisk_umount
+787: 0010973c | Label | LAB_0010973c
+788: 00109764 | Label | LAB_00109764
+789: 00109770 | Label | LAB_00109770
+790: 0010977c | Label | LAB_0010977c
+791: 00109790 | Label | LAB_00109790
+792: 00109798 | Function | get_jiritsu_area_filename
+793: 001097b8 | Label | switchD
+794: 001097bc | Label | caseD_1
+795: 001097c4 | Label | LAB_001097c4
+796: 001097c8 | Label | default
+797: 001097d4 | Label | LAB_001097d4
+798: 001097f0 | Label | LAB_001097f0
+799: 00109808 | Label | caseD_2
+800: 00109814 | Label | caseD_3
+801: 00109820 | Label | caseD_4
+802: 0010982c | Label | caseD_0
+803: 00109838 | Function | cmd_file_delete
+804: 00109850 | Label | LAB_00109850
+805: 00109854 | Label | LAB_00109854
+---
+2907: 0014b228 | Label | PTR_memset_0014b228
+2908: 0014b230 | Label | PTR_cmd_jiritsu_get_version_0014b230
+2909: 0014b238 | Label | PTR_adj_cmd_set_firm_0014b238
+2910: 0014b240 | Label | PTR_EVP_DigestFinal_ex_0014b240
+2911: 0014b248 | Label | PTR_EVP_DecryptFinal_ex_0014b248
+2912: 0014b250 | Label | PTR_strchr_0014b250
+2913: 0014b258 | Label | PTR_osal_snd_msg_0014b258
+2914: 0014b260 | Label | PTR_get_jiritsu_area_filename_0014b260
+2915: 0014b268 | Label | PTR___fprintf_chk_0014b268
+2916: 0014b270 | Label | PTR_sys_file_create3_0014b270
+2917: 0014b278 | Label | PTR_dlerror_0014b278
+2918: 0014b280 | Label | PTR_qsort_0014b280
+2919: 0014b288 | Label | PTR___cxa_finalize_0014b288
+2920: 0014b290 | Label | PTR___snprintf_chk_0014b290
+2921: 0014b298 | Label | PTR_libCommuTalk_0014b298
+2922: 0014b2a0 | Label | PTR_adj_cmd_get_file_hash_0014b2a0
+2923: 0014b2a8 | Label | PTR_stop_0014b2a8
+2924: 0014b2b0 | Label | PTR_res_0014b2b0
+2925: 0014b2b8 | Label | PTR_osal_rcv_msg_tmo_0014b2b8
+2926: 0014b2c0 | Label | PTR_adj_cmd_set_file2_0014b2c0
+2927: 0014b2c8 | Label | PTR_mkdir_0014b2c8
+---
+3770: 
+3771: ADDRESS: 00102e16
+3772: TYPE: string-utf8
+3773: VALUE: umount2
+3774: 
+3775: ADDRESS: 00102e1e
+3776: TYPE: string-utf8
+3777: VALUE: get_jiritsu_area_filename
+3778: 
+3779: ADDRESS: 00102e38
+3780: TYPE: string-utf8
+3781: VALUE: cmd_file_delete
+3782: 
+3783: ADDRESS: 00102e48
+3784: TYPE: string-utf8
+3785: VALUE: adj_cmd_set_file
+3786: 
+3787: ADDRESS: 00102e59
+3788: TYPE: string-utf8
+3789: VALUE: strcmp
+3790: 
+---
+29222: 
+29223: 
+29224: 
+29225: 
+29226: ================================================================================
+29227: FUNCTION 79 / 565
+29228: ================================================================================
+29229: NAME: get_jiritsu_area_filename
+29230: ENTRY: 001064d0
+29231: BODY: [[001064d0, 001064df]]
+29232: SIGNATURE: undefined get_jiritsu_area_filename(void)
+29233: RETURN TYPE: undefined
+29234: THUNK: true
+29235: CALLING CONVENTION: unknown
+29236: 
+29237: --- INCOMING REFERENCES ---
+29238: 00109c8c -> 001064d0 [UNCONDITIONAL_CALL]
+29239: 0010bb14 -> 001064d0 [UNCONDITIONAL_CALL]
+29240: 00109878 -> 001064d0 [UNCONDITIONAL_CALL]
+29241: 00109924 -> 001064d0 [UNCONDITIONAL_CALL]
+29242: 
+---
+29225: 
+29226: ================================================================================
+29227: FUNCTION 79 / 565
+29228: ================================================================================
+29229: NAME: get_jiritsu_area_filename
+29230: ENTRY: 001064d0
+29231: BODY: [[001064d0, 001064df]]
+29232: SIGNATURE: undefined get_jiritsu_area_filename(void)
+29233: RETURN TYPE: undefined
+29234: THUNK: true
+29235: CALLING CONVENTION: unknown
+29236: 
+29237: --- INCOMING REFERENCES ---
+29238: 00109c8c -> 001064d0 [UNCONDITIONAL_CALL]
+29239: 0010bb14 -> 001064d0 [UNCONDITIONAL_CALL]
+29240: 00109878 -> 001064d0 [UNCONDITIONAL_CALL]
+29241: 00109924 -> 001064d0 [UNCONDITIONAL_CALL]
+29242: 
+29243: --- DISASSEMBLY ---
+29244: 001064d0  adrp x16,0x14b000
+29245: 001064d4  ldr x17,[x16, #0x260]
+---
+29246:        -> 0014b260 [READ]
+29247: 001064d8  add x16,x16,#0x260
+29248: 001064dc  br x17
+29249:        -> 00109798 [COMPUTED_CALL]
+29250: 
+29251: --- DECOMPILED C ---
+29252: 
+29253: void get_jiritsu_area_filename(void)
+29254: 
+29255: {
+29256:   (*(code *)PTR_get_jiritsu_area_filename_0014b260)();
+29257:   return;
+29258: }
+29259: 
+29260: 
+29261: 
+29262: 
+29263: ================================================================================
+29264: FUNCTION 80 / 565
+29265: ================================================================================
+29266: NAME: __fprintf_chk
+---
+29249:        -> 00109798 [COMPUTED_CALL]
+29250: 
+29251: --- DECOMPILED C ---
+29252: 
+29253: void get_jiritsu_area_filename(void)
+29254: 
+29255: {
+29256:   (*(code *)PTR_get_jiritsu_area_filename_0014b260)();
+29257:   return;
+29258: }
+29259: 
+29260: 
+29261: 
+29262: 
+29263: ================================================================================
+29264: FUNCTION 80 / 565
+29265: ================================================================================
+29266: NAME: __fprintf_chk
+29267: ENTRY: 001064e0
+29268: BODY: [[001064e0, 001064ef]]
+29269: SIGNATURE: undefined __fprintf_chk(void)
+---
+43739: 
+43740: 
+43741: 
+43742: 
+43743: ================================================================================
+43744: FUNCTION 325 / 565
+43745: ================================================================================
+43746: NAME: get_jiritsu_area_filename
+43747: ENTRY: 00109798
+43748: BODY: [[00109798, 00109837]]
+43749: SIGNATURE: undefined get_jiritsu_area_filename(void)
+43750: RETURN TYPE: undefined
+43751: THUNK: false
+43752: CALLING CONVENTION: unknown
+43753: 
+43754: --- INCOMING REFERENCES ---
+43755: Entry Point -> 00109798 [EXTERNAL]
+43756: 0014b260 -> 00109798 [DATA]
+43757: 001064dc -> 00109798 [COMPUTED_CALL]
+43758: 0013793c -> 00109798 [INDIRECTION]
+43759: 001385a8 -> 00109798 [DATA]
+---
+43742: 
+43743: ================================================================================
+43744: FUNCTION 325 / 565
+43745: ================================================================================
+43746: NAME: get_jiritsu_area_filename
+43747: ENTRY: 00109798
+43748: BODY: [[00109798, 00109837]]
+43749: SIGNATURE: undefined get_jiritsu_area_filename(void)
+43750: RETURN TYPE: undefined
+43751: THUNK: false
+43752: CALLING CONVENTION: unknown
+43753: 
+43754: --- INCOMING REFERENCES ---
+43755: Entry Point -> 00109798 [EXTERNAL]
+43756: 0014b260 -> 00109798 [DATA]
+43757: 001064dc -> 00109798 [COMPUTED_CALL]
+43758: 0013793c -> 00109798 [INDIRECTION]
+43759: 001385a8 -> 00109798 [DATA]
+43760: 
+43761: --- DISASSEMBLY ---
+43762: 00109798  and w0,w0,#0xff
+---
+43823: 00109830  add x0,x0,#0x9a6
+43824:        -> 001139a6 [DATA]
+43825: 00109834  b 0x001097c4
+43826:        -> 001097c4 [UNCONDITIONAL_JUMP]
+43827: 
+43828: --- DECOMPILED C ---
+43829: 
+43830: char * get_jiritsu_area_filename(char param_1)
+43831: 
+43832: {
+43833:   char *pcVar1;
+43834:   long lVar2;
+43835:   
+43836:   switch(param_1) {
+43837:   case '\0':
+43838:     pcVar1 = "/tmp/jiritsu/tmmc.jit";
+43839:     break;
+43840:   case '\x01':
+43841:     pcVar1 = "/tmp/jiritsu/DIAC.csv";
+43842:     break;
+43843:   case '\x02':
+---
+43938:   int iVar1;
+43939:   uint uVar2;
+43940:   char *pcVar3;
+43941:   
+43942:   if (*(char *)(param_1 + 0x28) == '\0') {
+43943:     iVar1 = sys_mount("/dev/nflasha6",&DAT_00113485);
+43944:     if (iVar1 == 0) {
+43945:       pcVar3 = (char *)get_jiritsu_area_filename(*(undefined1 *)(param_1 + 0x29));
+43946:       if (*pcVar3 != '\0') {
+43947:         iVar1 = sys_file_remove();
+43948:         uVar2 = 0;
+43949:         if (iVar1 != 0) {
+43950:           uVar2 = 0x1000000b;
+43951:         }
+43952:         goto LAB_00109898;
+43953:       }
+43954:       goto LAB_00109850;
+43955:     }
+43956:     uVar2 = 4;
+43957:   }
+43958:   else {
+---
+========== get_access_filename ==========
+417: 00106dc0 | Function | bsearch
+418: 00106dd0 | Function | Release
+419: 00106de0 | Function | EVP_EncryptInit_ex
+420: 00106df0 | Function | read
+421: 00106e00 | Function | __cxa_end_catch
+422: 00106e10 | Function | strcasecmp
+423: 00106e20 | Function | __gxx_personality_v0
+424: 00106e30 | Function | get_access_filename
+425: 00106e40 | Function | __memcpy_chk
+426: 00106e50 | Function | UnmountMedia
+427: 00106e60 | Function | EVP_sha256
+428: 00106e70 | Function | search_dir
+429: 00106e80 | Function | mountInfoDelete
+430: 00106e90 | Function | packet_set_error
+431: 00106ea0 | Function | Fsys_Mkdir
+432: 00106eb0 | Function | close
+433: 00106ec0 | Function | osal_reg_sync_msg_queue_cb
+434: 00106ed0 | Function | __cxa_throw
+435: 00106ee0 | Function | osal_snd_sync_msg
+436: 00106ef0 | Function | write
+437: 00106f00 | Function | _Unwind_Resume
+---
+850: 00109eb8 | Label | LAB_00109eb8
+851: 00109ec0 | Label | LAB_00109ec0
+852: 00109ec8 | Label | LAB_00109ec8
+853: 00109ed0 | Label | LAB_00109ed0
+854: 00109ed8 | Label | LAB_00109ed8
+855: 00109ee8 | Label | LAB_00109ee8
+856: 00109eec | Label | LAB_00109eec
+857: 00109f14 | Function | get_access_filename
+858: 00109f70 | Label | switchD
+859: 00109f74 | Label | LAB_00109f74
+860: 00109f7c | Label | LAB_00109f7c
+861: 00109f90 | Label | default
+862: 00109f98 | Label | LAB_00109f98
+863: 00109fa4 | Label | prt_109fa4_10eed3a7
+864: 00109fac | Label | caseD_1
+865: 00109fb8 | Label | caseD_2
+866: 00109fc4 | Label | caseD_3
+867: 00109fd0 | Label | caseD_4
+868: 00109fdc | Label | LAB_00109fdc
+869: 0010a010 | Label | LAB_0010a010
+870: 0010a02c | Label | LAB_0010a02c
+---
+3057: 0014b6d8 | Label | PTR_bsearch_0014b6d8
+3058: 0014b6e0 | Label | PTR_Release_0014b6e0
+3059: 0014b6e8 | Label | PTR_EVP_EncryptInit_ex_0014b6e8
+3060: 0014b6f0 | Label | PTR_read_0014b6f0
+3061: 0014b6f8 | Label | PTR___cxa_end_catch_0014b6f8
+3062: 0014b700 | Label | PTR_strcasecmp_0014b700
+3063: 0014b708 | Label | PTR___gxx_personality_v0_0014b708
+3064: 0014b710 | Label | PTR_get_access_filename_0014b710
+3065: 0014b718 | Label | PTR___memcpy_chk_0014b718
+3066: 0014b720 | Label | PTR_UnmountMedia_0014b720
+3067: 0014b728 | Label | PTR_EVP_sha256_0014b728
+3068: 0014b730 | Label | PTR_search_dir_0014b730
+3069: 0014b738 | Label | PTR_mountInfoDelete_0014b738
+3070: 0014b740 | Label | PTR_packet_set_error_0014b740
+3071: 0014b748 | Label | PTR_Fsys_Mkdir_0014b748
+3072: 0014b750 | Label | PTR_close_0014b750
+3073: 0014b758 | Label | PTR_osal_reg_sync_msg_queue_cb_0014b758
+3074: 0014b760 | Label | PTR___cxa_throw_0014b760
+3075: 0014b768 | Label | PTR_osal_snd_sync_msg_0014b768
+3076: 0014b770 | Label | PTR_write_0014b770
+3077: 0014b778 | Label | PTR__Unwind_Resume_0014b778
+---
+3818: 
+3819: ADDRESS: 00102ea9
+3820: TYPE: string-utf8
+3821: VALUE: _ZN10libJiritsu11CFileAccess4readEPvm
+3822: 
+3823: ADDRESS: 00102ecf
+3824: TYPE: string-utf8
+3825: VALUE: get_access_filename
+3826: 
+3827: ADDRESS: 00102ee3
+3828: TYPE: string-utf8
+3829: VALUE: snprintf
+3830: 
+3831: ADDRESS: 00102eec
+3832: TYPE: string-utf8
+3833: VALUE: adj_cmd_get_file2
+3834: 
+3835: ADDRESS: 00102efe
+3836: TYPE: string-utf8
+3837: VALUE: cmd_file_delete2
+3838: 
+---
+35095: 
+35096: 
+35097: 
+35098: 
+35099: ================================================================================
+35100: FUNCTION 229 / 565
+35101: ================================================================================
+35102: NAME: get_access_filename
+35103: ENTRY: 00106e30
+35104: BODY: [[00106e30, 00106e3f]]
+35105: SIGNATURE: undefined get_access_filename(void)
+35106: RETURN TYPE: undefined
+35107: THUNK: true
+35108: CALLING CONVENTION: unknown
+35109: 
+35110: --- INCOMING REFERENCES ---
+35111: 0010a128 -> 00106e30 [UNCONDITIONAL_CALL]
+35112: 0010a858 -> 00106e30 [UNCONDITIONAL_CALL]
+35113: 0010a514 -> 00106e30 [UNCONDITIONAL_CALL]
+35114: 
+35115: --- DISASSEMBLY ---
+---
+35098: 
+35099: ================================================================================
+35100: FUNCTION 229 / 565
+35101: ================================================================================
+35102: NAME: get_access_filename
+35103: ENTRY: 00106e30
+35104: BODY: [[00106e30, 00106e3f]]
+35105: SIGNATURE: undefined get_access_filename(void)
+35106: RETURN TYPE: undefined
+35107: THUNK: true
+35108: CALLING CONVENTION: unknown
+35109: 
+35110: --- INCOMING REFERENCES ---
+35111: 0010a128 -> 00106e30 [UNCONDITIONAL_CALL]
+35112: 0010a858 -> 00106e30 [UNCONDITIONAL_CALL]
+35113: 0010a514 -> 00106e30 [UNCONDITIONAL_CALL]
+35114: 
+35115: --- DISASSEMBLY ---
+35116: 00106e30  adrp x16,0x14b000
+35117: 00106e34  ldr x17,[x16, #0x710]
+35118:        -> 0014b710 [READ]
+---
+35118:        -> 0014b710 [READ]
+35119: 00106e38  add x16,x16,#0x710
+35120: 00106e3c  br x17
+35121:        -> 00109f14 [COMPUTED_CALL]
+35122: 
+35123: --- DECOMPILED C ---
+35124: 
+35125: void get_access_filename(void)
+35126: 
+35127: {
+35128:   (*(code *)PTR_get_access_filename_0014b710)();
+35129:   return;
+35130: }
+35131: 
+35132: 
+35133: 
+35134: 
+35135: ================================================================================
+35136: FUNCTION 230 / 565
+35137: ================================================================================
+35138: NAME: __memcpy_chk
+---
+35121:        -> 00109f14 [COMPUTED_CALL]
+35122: 
+35123: --- DECOMPILED C ---
+35124: 
+35125: void get_access_filename(void)
+35126: 
+35127: {
+35128:   (*(code *)PTR_get_access_filename_0014b710)();
+35129:   return;
+35130: }
+35131: 
+35132: 
+35133: 
+35134: 
+35135: ================================================================================
+35136: FUNCTION 230 / 565
+35137: ================================================================================
+35138: NAME: __memcpy_chk
+35139: ENTRY: 00106e40
+35140: BODY: [[00106e40, 00106e4f]]
+35141: SIGNATURE: undefined __memcpy_chk(void)
+---
+44854: 
+44855: 
+44856: 
+44857: 
+44858: ================================================================================
+44859: FUNCTION 329 / 565
+44860: ================================================================================
+44861: NAME: get_access_filename
+44862: ENTRY: 00109f14
+44863: BODY: [[00109f14, 0010a04f]]
+44864: SIGNATURE: undefined get_access_filename(void)
+44865: RETURN TYPE: undefined
+44866: THUNK: false
+44867: CALLING CONVENTION: unknown
+44868: 
+44869: --- INCOMING REFERENCES ---
+44870: Entry Point -> 00109f14 [EXTERNAL]
+44871: 0014b710 -> 00109f14 [DATA]
+44872: 00106e3c -> 00109f14 [COMPUTED_CALL]
+44873: 0013795c -> 00109f14 [INDIRECTION]
+44874: 00138674 -> 00109f14 [DATA]
+---
+44857: 
+44858: ================================================================================
+44859: FUNCTION 329 / 565
+44860: ================================================================================
+44861: NAME: get_access_filename
+44862: ENTRY: 00109f14
+44863: BODY: [[00109f14, 0010a04f]]
+44864: SIGNATURE: undefined get_access_filename(void)
+44865: RETURN TYPE: undefined
+44866: THUNK: false
+44867: CALLING CONVENTION: unknown
+44868: 
+44869: --- INCOMING REFERENCES ---
+44870: Entry Point -> 00109f14 [EXTERNAL]
+44871: 0014b710 -> 00109f14 [DATA]
+44872: 00106e3c -> 00109f14 [COMPUTED_CALL]
+44873: 0013795c -> 00109f14 [INDIRECTION]
+44874: 00138674 -> 00109f14 [DATA]
+44875: 
+44876: --- DISASSEMBLY ---
+44877: 00109f14  stp x29,x30,[sp, #-0x30]!
+---
+44991: 0010a048  add x4,x4,#0x5dc
+44992:        -> 001375dc [PARAM]
+44993: 0010a04c  b 0x0010a02c
+44994:        -> 0010a02c [UNCONDITIONAL_JUMP]
+44995: 
+44996: --- DECOMPILED C ---
+44997: 
+44998: char * get_access_filename(byte param_1,char *param_2,char *param_3,int param_4)
+44999: 
+45000: {
+45001:   int iVar1;
+45002:   size_t __n;
+45003:   char *__s2;
+45004:   char *pcVar2;
+45005:   size_t __n_00;
+45006:   
+45007:   __n_00 = (size_t)param_4;
+45008:   memset(param_3,0,__n_00);
+45009:   __s2 = DAT_0014b848;
+45010:   if (param_1 < 5) {
+45011:     switch(param_1) {
+---
+45482:   *param_3 = 4;
+45483:   cVar1 = *(char *)(param_1 + 0x28);
+45484:   if (cVar1 == '\x01') {
+45485:     puVar9 = &DAT_00113754;
+45486:     *(undefined1 *)(param_1 + 0x29) = 0xff;
+45487: LAB_0010a110:
+45488:     if ((*(byte *)(param_1 + 0x2a) < 2) &&
+45489:        (get_access_filename(*(undefined1 *)(param_1 + 0x29),puVar9,local_1008,0x1000),
+45490:        plVar2 = DAT_0014bc58, local_1008[0] != '\0')) {
+45491:       if (*(short *)(param_1 + 0x28) == 0x300) {
+45492:         lVar6 = *DAT_0014bc58;
+45493:         if (((lVar6 != 0) && (*(long *)(lVar6 + 0x1828) != 0)) && (*(long *)(lVar6 + 0x1830) != 0))
+45494:         {
+45495:           libJiritsu::CFileAccess::CFileAccess(aCStack_1840);
+45496:                     /* try { // try from 0010a244 to 0010a28b has its CatchHandler @ 0010a460 */
+45497:           iVar3 = libJiritsu::CFileAccess::open(aCStack_1840,(char *)(*plVar2 + 0x1840),0x441);
+45498:           if (-1 < iVar3) {
+45499:             uVar7 = libJiritsu::CFileAccess::write
+45500:                               (aCStack_1840,*(void **)(*DAT_0014bc58 + 0x1828),
+45501:                                *(ulong *)(*DAT_0014bc58 + 0x1830));
+45502:             if (*(ulong *)(*DAT_0014bc58 + 0x1830) == (uVar7 & 0xffffffff)) {
+---
+========== JIRITSU INITIALIZATION FUNCTIONS ==========

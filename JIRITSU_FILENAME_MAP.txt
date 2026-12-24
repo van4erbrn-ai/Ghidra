@@ -1,0 +1,324 @@
+========== 00109798 ==========
+43744: FUNCTION 325 / 565
+43745: ================================================================================
+43746: NAME: get_jiritsu_area_filename
+43747: ENTRY: 00109798
+43748: BODY: [[00109798, 00109837]]
+43749: SIGNATURE: undefined get_jiritsu_area_filename(void)
+43750: RETURN TYPE: undefined
+43751: THUNK: false
+43752: CALLING CONVENTION: unknown
+43753: 
+43754: --- INCOMING REFERENCES ---
+43755: Entry Point -> 00109798 [EXTERNAL]
+43756: 0014b260 -> 00109798 [DATA]
+43757: 001064dc -> 00109798 [COMPUTED_CALL]
+43758: 0013793c -> 00109798 [INDIRECTION]
+43759: 001385a8 -> 00109798 [DATA]
+43760: 
+43761: --- DISASSEMBLY ---
+43762: 00109798  and w0,w0,#0xff
+43763: 0010979c  cmp w0,#0x4
+43764: 001097a0  b.hi 0x001097c8
+43765:        -> 001097c8 [CONDITIONAL_JUMP]
+43766: 001097a4  adrp x1,0x113000
+43767: 001097a8  add x1,x1,#0xa18
+43768: 001097ac  ldrb w0,[x1, w0, UXTW ]
+43769:        -> 00113a18 [DATA]
+43770: 001097b0  adr x1,0x1097bc
+43771: 001097b4  add x0,x1,w0, SXTB  #0x2
+43772: 001097b8  br x0
+43773:        -> 0010982c [COMPUTED_JUMP]
+43774:        -> 001097bc [COMPUTED_JUMP]
+43775:        -> 00109808 [COMPUTED_JUMP]
+43776:        -> 00109814 [COMPUTED_JUMP]
+43777:        -> 00109820 [COMPUTED_JUMP]
+43778: 001097bc  adrp x0,0x113000
+43779: 001097c0  add x0,x0,#0x9bc
+43780:        -> 001139bc [DATA]
+43781: 001097c4  ret
+43782: 001097c8  adrp x2,0x14a000
+43783: 001097cc  add x2,x2,#0xaf0
+43784: 001097d0  mov x1,#0x0
+43785: 001097d4  lsl x4,x1,#0x4
+43786: 001097d8  ldrb w4,[x4, x2]
+43787:        -> 0014aaf0 [READ]
+43788:        -> 0014ab00 [READ]
+43789: 001097dc  cmp w4,w0
+43790: 001097e0  b.ne 0x001097f0
+43791:        -> 001097f0 [CONDITIONAL_JUMP]
+43792: 001097e4  add x2,x2,w1, SXTW  #0x4
+43793: 001097e8  ldr x0,[x2, #0x8]
+43794:        -> 0014aaf8 [READ]
+43795:        -> 00114220 [DATA]
+43796: 001097ec  b 0x001097c4
+43797:        -> 001097c4 [UNCONDITIONAL_JUMP]
+43798: 001097f0  add x1,x1,#0x1
+43799: 001097f4  cmp x1,#0x22
+43800: 001097f8  b.ne 0x001097d4
+43801:        -> 001097d4 [CONDITIONAL_JUMP]
+43802: 001097fc  adrp x0,0x113000
+43803: 00109800  add x0,x0,#0x945
+43804:        -> 00113945 [DATA]
+43805: 00109804  b 0x001097c4
+43806:        -> 001097c4 [UNCONDITIONAL_JUMP]
+43807: 00109808  adrp x0,0x113000
+43808: 0010980c  add x0,x0,#0x9d2
+43809:        -> 001139d2 [DATA]
+43810: 00109810  b 0x001097c4
+43811:        -> 001097c4 [UNCONDITIONAL_JUMP]
+43812: 00109814  adrp x0,0x113000
+43813: 00109818  add x0,x0,#0x9e9
+43814:        -> 001139e9 [DATA]
+43815: 0010981c  b 0x001097c4
+43816:        -> 001097c4 [UNCONDITIONAL_JUMP]
+43817: 00109820  adrp x0,0x113000
+43818: 00109824  add x0,x0,#0x9fe
+43819:        -> 001139fe [DATA]
+43820: 00109828  b 0x001097c4
+43821:        -> 001097c4 [UNCONDITIONAL_JUMP]
+43822: 0010982c  adrp x0,0x113000
+43823: 00109830  add x0,x0,#0x9a6
+43824:        -> 001139a6 [DATA]
+43825: 00109834  b 0x001097c4
+43826:        -> 001097c4 [UNCONDITIONAL_JUMP]
+43827: 
+43828: --- DECOMPILED C ---
+43829: 
+43830: char * get_jiritsu_area_filename(char param_1)
+43831: 
+43832: {
+43833:   char *pcVar1;
+43834:   long lVar2;
+43835:   
+43836:   switch(param_1) {
+43837:   case '\0':
+43838:     pcVar1 = "/tmp/jiritsu/tmmc.jit";
+43839:     break;
+43840:   case '\x01':
+43841:     pcVar1 = "/tmp/jiritsu/DIAC.csv";
+43842:     break;
+43843:   case '\x02':
+43844:     pcVar1 = "/tmp/jiritsu/libJit.so";
+43845:     break;
+43846:   case '\x03':
+43847:     pcVar1 = "/tmp/jiritsu/jit.log";
+43848:     break;
+43849:   case '\x04':
+43850:     pcVar1 = "/tmp/jiritsu/history.txt";
+43851:     break;
+43852:   default:
+43853:     lVar2 = 0;
+43854:     do {
+43855:       if ((&DAT_0014aaf0)[lVar2 * 0x10] == param_1) {
+43856:         return (&PTR_s__tmp_jiritsu_Cam_AdjustGuide_Fil_0014aaf8)[(long)(int)lVar2 * 2];
+43857:       }
+43858:       lVar2 = lVar2 + 1;
+43859:     } while (lVar2 != 0x22);
+43860:     pcVar1 = "";
+43861:   }
+43862:   return pcVar1;
+43863: }
+43864: 
+43865: 
+43866: 
+43867: 
+43868: ================================================================================
+========== 00109f14 ==========
+44859: FUNCTION 329 / 565
+44860: ================================================================================
+44861: NAME: get_access_filename
+44862: ENTRY: 00109f14
+44863: BODY: [[00109f14, 0010a04f]]
+44864: SIGNATURE: undefined get_access_filename(void)
+44865: RETURN TYPE: undefined
+44866: THUNK: false
+44867: CALLING CONVENTION: unknown
+44868: 
+44869: --- INCOMING REFERENCES ---
+44870: Entry Point -> 00109f14 [EXTERNAL]
+44871: 0014b710 -> 00109f14 [DATA]
+44872: 00106e3c -> 00109f14 [COMPUTED_CALL]
+44873: 0013795c -> 00109f14 [INDIRECTION]
+44874: 00138674 -> 00109f14 [DATA]
+44875: 
+44876: --- DISASSEMBLY ---
+44877: 00109f14  stp x29,x30,[sp, #-0x30]!
+44878:        -> Stack[-0x30] [WRITE]
+44879: 00109f18  mov x29,sp
+44880: 00109f1c  stp x19,x20,[sp, #0x10]
+44881:        -> Stack[-0x20] [WRITE]
+44882: 00109f20  mov x19,x2
+44883: 00109f24  sxtw x20,w3
+44884: 00109f28  mov x2,x20
+44885: 00109f2c  stp x21,x22,[sp, #0x20]
+44886:        -> Stack[-0x10] [WRITE]
+44887: 00109f30  and w22,w0,#0xff
+44888: 00109f34  mov x21,x1
+44889: 00109f38  mov x0,x19
+44890: 00109f3c  mov w1,#0x0
+44891: 00109f40  bl 0x00106460
+44892:        -> 00106460 [UNCONDITIONAL_CALL]
+44893: 00109f44  cmp w22,#0x4
+44894: 00109f48  b.hi 0x00109f74
+44895:        -> 00109f74 [CONDITIONAL_JUMP]
+44896: 00109f4c  sub w22,w22,#0x1
+44897: 00109f50  adrp x2,0x113000
+44898: 00109f54  cmp w22,#0x3
+44899: 00109f58  b.hi 0x00109f90
+44900:        -> 00109f90 [CONDITIONAL_JUMP]
+44901: 00109f5c  adrp x0,0x113000
+44902: 00109f60  add x0,x0,#0xb68
+44903: 00109f64  ldrb w0,[x0, w22, UXTW ]
+44904:        -> 00113b68 [DATA]
+44905: 00109f68  adr x1,0x109f74
+44906: 00109f6c  add x0,x1,w0, SXTB  #0x2
+44907: 00109f70  br x0
+44908:        -> 00109fac [COMPUTED_JUMP]
+44909:        -> 00109fb8 [COMPUTED_JUMP]
+44910:        -> 00109fc4 [COMPUTED_JUMP]
+44911:        -> 00109fd0 [COMPUTED_JUMP]
+44912: 00109f74  cmp w22,#0xff
+44913: 00109f78  b.eq 0x00109fdc
+44914:        -> 00109fdc [CONDITIONAL_JUMP]
+44915: 00109f7c  mov x0,x19
+44916: 00109f80  ldp x19,x20,[sp, #0x10]
+44917:        -> Stack[-0x20] [READ]
+44918: 00109f84  ldp x21,x22,[sp, #0x20]
+44919:        -> Stack[-0x10] [READ]
+44920: 00109f88  ldp x29,x30,[sp], #0x30
+44921:        -> Stack[-0x30] [DATA]
+44922: 00109f8c  ret
+44923: 00109f90  adrp x3,0x113000
+44924: 00109f94  add x3,x3,#0x9a6
+44925:        -> 001139a6 [PARAM]
+44926: 00109f98  add x2,x2,#0x2c8
+44927:        -> 001132c8 [PARAM]
+44928: 00109f9c  mov x1,x20
+44929: 00109fa0  mov x0,x19
+44930: 00109fa4  bl 0x00106a70
+44931:        -> 00106a70 [UNCONDITIONAL_CALL]
+44932: 00109fa8  b 0x00109f7c
+44933:        -> 00109f7c [UNCONDITIONAL_JUMP]
+44934: 00109fac  adrp x3,0x113000
+44935: 00109fb0  add x3,x3,#0x9bc
+44936:        -> 001139bc [PARAM]
+44937: 00109fb4  b 0x00109f98
+44938:        -> 00109f98 [UNCONDITIONAL_JUMP]
+44939: 00109fb8  adrp x3,0x113000
+44940: 00109fbc  add x3,x3,#0x9d2
+44941:        -> 001139d2 [PARAM]
+44942: 00109fc0  b 0x00109f98
+44943:        -> 00109f98 [UNCONDITIONAL_JUMP]
+44944: 00109fc4  adrp x3,0x113000
+44945: 00109fc8  add x3,x3,#0x9e9
+44946:        -> 001139e9 [PARAM]
+44947: 00109fcc  b 0x00109f98
+44948:        -> 00109f98 [UNCONDITIONAL_JUMP]
+44949: 00109fd0  adrp x3,0x113000
+44950: 00109fd4  add x3,x3,#0x9fe
+44951:        -> 001139fe [PARAM]
+44952: 00109fd8  b 0x00109f98
+44953:        -> 00109f98 [UNCONDITIONAL_JUMP]
+44954: 00109fdc  adrp x0,0x14b000
+44955: 00109fe0  ldr x22,[x0, #0x848]
+44956:        -> 0014b848 [READ]
+44957: 00109fe4  cbz x22,0x00109f7c
+44958:        -> 00109f7c [CONDITIONAL_JUMP]
+44959: 00109fe8  mov x0,x21
+44960: 00109fec  bl 0x00106220
+44961:        -> 00106220 [UNCONDITIONAL_CALL]
+44962: 00109ff0  mov x1,x22
+44963: 00109ff4  mov x2,x0
+44964: 00109ff8  mov x0,x21
+44965: 00109ffc  bl 0x001068b0
+44966:        -> 001068b0 [UNCONDITIONAL_CALL]
+44967: 0010a000  cbnz w0,0x0010a010
+44968:        -> 0010a010 [CONDITIONAL_JUMP]
+44969: 0010a004  mov x3,x22
+44970: 0010a008  adrp x2,0x113000
+44971: 0010a00c  b 0x00109f98
+44972:        -> 00109f98 [UNCONDITIONAL_JUMP]
+44973: 0010a010  ldrb w0,[x22]
+44974: 0010a014  mov x6,x22
+44975: 0010a018  mov x5,x21
+44976: 0010a01c  cmp w0,#0x2f
+44977: 0010a020  b.eq 0x0010a044
+44978:        -> 0010a044 [CONDITIONAL_JUMP]
+44979: 0010a024  adrp x4,0x113000
+44980: 0010a028  add x4,x4,#0x26f
+44981:        -> 0011326f [PARAM]
+44982: 0010a02c  mov x1,x20
+44983: 0010a030  mov x0,x19
+44984: 0010a034  mov x3,#-0x1
+44985: 0010a038  mov w2,#0x1
+44986: 0010a03c  bl 0x00106530
+44987:        -> 00106530 [UNCONDITIONAL_CALL]
+44988: 0010a040  b 0x00109f7c
+44989:        -> 00109f7c [UNCONDITIONAL_JUMP]
+44990: 0010a044  adrp x4,0x137000
+44991: 0010a048  add x4,x4,#0x5dc
+44992:        -> 001375dc [PARAM]
+44993: 0010a04c  b 0x0010a02c
+44994:        -> 0010a02c [UNCONDITIONAL_JUMP]
+44995: 
+44996: --- DECOMPILED C ---
+44997: 
+44998: char * get_access_filename(byte param_1,char *param_2,char *param_3,int param_4)
+44999: 
+45000: {
+45001:   int iVar1;
+45002:   size_t __n;
+45003:   char *__s2;
+45004:   char *pcVar2;
+45005:   size_t __n_00;
+45006:   
+45007:   __n_00 = (size_t)param_4;
+45008:   memset(param_3,0,__n_00);
+45009:   __s2 = DAT_0014b848;
+45010:   if (param_1 < 5) {
+45011:     switch(param_1) {
+45012:     case 1:
+45013:       __s2 = "/tmp/jiritsu/DIAC.csv";
+45014:       break;
+45015:     case 2:
+45016:       __s2 = "/tmp/jiritsu/libJit.so";
+45017:       break;
+45018:     case 3:
+45019:       __s2 = "/tmp/jiritsu/jit.log";
+45020:       break;
+45021:     case 4:
+45022:       __s2 = "/tmp/jiritsu/history.txt";
+45023:       break;
+45024:     default:
+45025:       __s2 = "/tmp/jiritsu/tmmc.jit";
+45026:     }
+45027:   }
+45028:   else {
+45029:     if (param_1 != 0xff) {
+45030:       return param_3;
+45031:     }
+45032:     if (DAT_0014b848 == (char *)0x0) {
+45033:       return param_3;
+45034:     }
+45035:     __n = strlen(param_2);
+45036:     iVar1 = strncmp(param_2,__s2,__n);
+45037:     if (iVar1 != 0) {
+45038:       if (*__s2 == '/') {
+45039:         pcVar2 = "%s%s";
+45040:       }
+45041:       else {
+45042:         pcVar2 = "%s/%s";
+45043:       }
+45044:       __snprintf_chk(param_3,__n_00,1,0xffffffffffffffff,pcVar2,param_2,__s2);
+45045:       return param_3;
+45046:     }
+45047:   }
+45048:   snprintf(param_3,__n_00,"%s",__s2);
+45049:   return param_3;
+45050: }
+45051: 
+45052: 
+45053: 
+45054: 
+45055: ================================================================================
