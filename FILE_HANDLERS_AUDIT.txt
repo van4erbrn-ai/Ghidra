@@ -1,0 +1,1334 @@
+==================================================
+STEP 2: FILE HANDLERS AUDIT
+==================================================
+
+### 1. ALL adj_cmd FUNCTIONS (COMMAND TABLE) ###
+ADDRESS      NAME                                         SIZE
+------------------------------------------------------------
+001061d0     adj_cmd_get_file2                              16
+00106480     adj_cmd_set_firm                               16
+00106550     adj_cmd_get_file_hash                          16
+00106590     adj_cmd_set_file2                              16
+00106600     adj_cmd_set_file_path                          16
+00106b00     adj_cmd_set_file                               16
+00106c30     adj_cmd_compare_media                          16
+00106da0     cmd_factory                                    16
+00106f20     adj_cmd_get_file                               16
+00107020     adj_cmd_get_file_list                          16
+0010911c     adj_cmd_get_file_list                         252
+00109400     cmd_factory                                   368
+00109570     adj_cmd_set_file_path                         296
+001098b4     adj_cmd_set_file                              804
+00109bd8     adj_cmd_get_file                              808
+0010a050     adj_cmd_get_file2                            1080
+0010a744     adj_cmd_set_file2                            1160
+0010aea4     adj_cmd_compare_media                         664
+0010b49c     adj_cmd_set_firm                             1040
+0010ba60     adj_cmd_get_file_hash                         900
+TOTAL adj-related functions: 20
+
+### 2. DEEP ANALYSIS OF TARGET FUNCTIONS ###
+
+==================================================
+FUNCTION: adj_cmd_set_file @ 00106b00
+SIZE: 16 bytes
+SIGNATURE: undefined adj_cmd_set_file(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: 0010b9b8 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: cmd_high_capacity_send_file @ 0010b8ac
+
+----- DECOMPILATION -----
+
+void adj_cmd_set_file(void)
+
+{
+  (*(code *)PTR_adj_cmd_set_file_0014b578)();
+  return;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  00106b00 | adrp x16,0x14b000
+  00106b04 | ldr x17,[x16, #0x578]
+  00106b08 | add x16,x16,#0x578
+  00106b0c | br x17
+
+----- OUTGOING CALLS -----
+  00106b0c -> adj_cmd_set_file (001098b4)
+
+==================================================
+FUNCTION: adj_cmd_set_file2 @ 00106590
+SIZE: 16 bytes
+SIGNATURE: undefined adj_cmd_set_file2(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: 0010b9e4 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: cmd_high_capacity_send_file @ 0010b8ac
+
+----- DECOMPILATION -----
+
+void adj_cmd_set_file2(void)
+
+{
+  (*(code *)PTR_adj_cmd_set_file2_0014b2c0)();
+  return;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  00106590 | adrp x16,0x14b000
+  00106594 | ldr x17,[x16, #0x2c0]
+  00106598 | add x16,x16,#0x2c0
+  0010659c | br x17
+
+----- OUTGOING CALLS -----
+  0010659c -> adj_cmd_set_file2 (0010a744)
+
+==================================================
+FUNCTION: adj_cmd_set_firm @ 00106480
+SIZE: 16 bytes
+SIGNATURE: undefined adj_cmd_set_firm(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: 0010b97c | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: cmd_high_capacity_send_file @ 0010b8ac
+
+----- DECOMPILATION -----
+
+void adj_cmd_set_firm(void)
+
+{
+  (*(code *)PTR_adj_cmd_set_firm_0014b238)();
+  return;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  00106480 | adrp x16,0x14b000
+  00106484 | ldr x17,[x16, #0x238]
+  00106488 | add x16,x16,#0x238
+  0010648c | br x17
+
+----- OUTGOING CALLS -----
+  0010648c -> adj_cmd_set_firm (0010b49c)
+
+[MISSING] adj_cmd_start
+
+[MISSING] adj_cmd_stop
+
+==================================================
+FUNCTION: get_jiritsu_area_filename @ 001064d0
+SIZE: 16 bytes
+SIGNATURE: undefined get_jiritsu_area_filename(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: 00109c8c | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: adj_cmd_get_file @ 00109bd8
+  FROM: 0010bb14 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: adj_cmd_get_file_hash @ 0010ba60
+  FROM: 00109878 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: cmd_file_delete @ 00109838
+  FROM: 00109924 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: adj_cmd_set_file @ 001098b4
+
+----- DECOMPILATION -----
+
+void get_jiritsu_area_filename(void)
+
+{
+  (*(code *)PTR_get_jiritsu_area_filename_0014b260)();
+  return;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  001064d0 | adrp x16,0x14b000
+  001064d4 | ldr x17,[x16, #0x260]
+  001064d8 | add x16,x16,#0x260
+  001064dc | br x17
+
+----- OUTGOING CALLS -----
+  001064dc -> get_jiritsu_area_filename (00109798)
+
+==================================================
+FUNCTION: get_access_filename @ 00106e30
+SIZE: 16 bytes
+SIGNATURE: undefined get_access_filename(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: 0010a128 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: adj_cmd_get_file2 @ 0010a050
+  FROM: 0010a858 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: adj_cmd_set_file2 @ 0010a744
+  FROM: 0010a514 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: cmd_file_delete2 @ 0010a4ac
+
+----- DECOMPILATION -----
+
+void get_access_filename(void)
+
+{
+  (*(code *)PTR_get_access_filename_0014b710)();
+  return;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  00106e30 | adrp x16,0x14b000
+  00106e34 | ldr x17,[x16, #0x710]
+  00106e38 | add x16,x16,#0x710
+  00106e3c | br x17
+
+----- OUTGOING CALLS -----
+  00106e3c -> get_access_filename (00109f14)
+
+==================================================
+FUNCTION: cmd_start @ 001063a0
+SIZE: 16 bytes
+SIGNATURE: undefined cmd_start(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: 0010c10c | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: (data/non-function)
+
+----- DECOMPILATION -----
+
+void cmd_start(void)
+
+{
+  (*(code *)PTR_cmd_start_0014b1c8)();
+  return;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  001063a0 | adrp x16,0x14b000
+  001063a4 | ldr x17,[x16, #0x1c8]
+  001063a8 | add x16,x16,#0x1c8
+  001063ac | br x17
+
+----- OUTGOING CALLS -----
+  001063ac -> cmd_start (00108b90)
+
+==================================================
+FUNCTION: cmd_format @ 00106f60
+SIZE: 16 bytes
+SIGNATURE: undefined cmd_format(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: 0010c0f0 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: (data/non-function)
+
+----- DECOMPILATION -----
+
+void cmd_format(void)
+
+{
+  (*(code *)PTR_cmd_format_0014b7a8)();
+  return;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  00106f60 | adrp x16,0x14b000
+  00106f64 | ldr x17,[x16, #0x7a8]
+  00106f68 | add x16,x16,#0x7a8
+  00106f6c | br x17
+
+----- OUTGOING CALLS -----
+  00106f6c -> cmd_format (00108860)
+
+==================================================
+FUNCTION: cmd_mode @ 00106720
+SIZE: 16 bytes
+SIGNATURE: undefined cmd_mode(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: 0010c084 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: (data/non-function)
+
+----- DECOMPILATION -----
+
+void cmd_mode(void)
+
+{
+  (*(code *)PTR_cmd_mode_0014b388)();
+  return;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  00106720 | adrp x16,0x14b000
+  00106724 | ldr x17,[x16, #0x388]
+  00106728 | add x16,x16,#0x388
+  0010672c | br x17
+
+----- OUTGOING CALLS -----
+  0010672c -> cmd_mode (00108610)
+
+==================================================
+FUNCTION: jiritsu_init @ 001074f0
+SIZE: 324 bytes
+SIGNATURE: undefined jiritsu_init(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: Entry Point | REF_TYPE: EXTERNAL | BLOCK: unknown | CALLER: (data/non-function)
+  FROM: 001377bc | REF_TYPE: INDIRECTION | BLOCK: .eh_frame_hdr | CALLER: (data/non-function)
+  FROM: 00137e54 | REF_TYPE: DATA | BLOCK: .eh_frame | CALLER: (data/non-function)
+  FROM: 001399f7 | REF_TYPE: DATA | BLOCK: .gcc_except_table | CALLER: (data/non-function)
+  FROM: 00139a02 | REF_TYPE: DATA | BLOCK: .gcc_except_table | CALLER: (data/non-function)
+
+----- DECOMPILATION -----
+
+void jiritsu_init(void)
+
+{
+  uint uVar1;
+  int iVar2;
+  CImJiritsu *this;
+  char *pcVar3;
+  undefined8 local_b0;
+  undefined8 uStack_a8;
+  undefined8 local_a0;
+  undefined8 uStack_98;
+  undefined8 local_90;
+  undefined1 auStack_88 [128];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  jiritsu_cpp_logrec(0x84,"jiritsu_init:");
+  jiritsu_cpp_logrec(0x84,"begin");
+  osal_reg_sync_msg_queue_cb(0x16f0480,PTR_g_cbHandle_0014afb8,&LAB_0010c01c,0);
+  memset(&DAT_0014b850,0,0x400);
+  local_b0 = 0;
+  uStack_a8 = 0;
+  local_a0 = 0;
+  uStack_98 = 0;
+  local_90 = 0;
+  uVar1 = FUN_00107154(&local_b0);
+  if (uVar1 == 0) {
+    if (local_a0._4_4_ != 2) goto LAB_001075ec;
+    iVar2 = FUN_00113148("/tmp/jmode",auStack_88);
+    if (iVar2 == 0) {
+      pcVar3 = "have jmode";
+    }
+    else {
+      pcVar3 = "not jmode";
+    }
+  }
+  else {
+    jiritsu_cpp_logrec(0x81,"upm_get_boot_factor l_errUpm=",uVar1);
+LAB_001075ec:
+    if (DAT_0014bc58 != (CImJiritsu *)0x0) goto LAB_001075b0;
+    this = operator_new(0x68);
+                    /* try { // try from 00107608 to 0010760b has its CatchHandler @ 00107624 */
+    IM_JIRITSU::CImJiritsu::CImJiritsu(this);
+    DAT_0014bc58 = this;
+    IM_JIRITSU::CImJiritsu::init(this);
+    pcVar3 = "done";
+  }
+  jiritsu_cpp_logrec(0x84,pcVar3);
+LAB_001075b0:
+  if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_0014af90,
+                     local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+  }
+  return;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  001074f0 | stp x29,x30,[sp, #-0xe0]!
+  001074f4 | mov x29,sp
+  001074f8 | str x21,[sp, #0x20]
+  001074fc | adrp x21,0x14a000
+  00107500 | stp x19,x20,[sp, #0x10]
+  00107504 | ldr x0,[x21, #0xf90]
+  00107508 | ldr x1,[x0]
+  0010750c | str x1,[sp, #0xd8]
+  00107510 | mov x1,#0x0
+  00107514 | mov w0,#0xffffff84
+  00107518 | adrp x1,0x113000
+  0010751c | add x1,x1,#0x183
+  00107520 | bl 0x00106750
+  00107524 | mov w0,#0xffffff84
+  00107528 | adrp x1,0x113000
+  0010752c | add x1,x1,#0x191
+  00107530 | bl 0x00106750
+  00107534 | adrp x1,0x14a000
+  00107538 | mov w0,#0x480
+  0010753c | mov x3,#0x0
+  00107540 | adrp x2,0x10c000
+  00107544 | ldr x1,[x1, #0xfb8]
+  00107548 | add x2,x2,#0x1c
+  0010754c | movk w0,#0x16f, LSL #16
+  00107550 | bl 0x00106ec0
+  00107554 | mov x2,#0x400
+  00107558 | mov w1,#0x0
+  0010755c | adrp x0,0x14b000
+  00107560 | add x0,x0,#0x850
+  00107564 | bl 0x00106460
+  00107568 | stp xzr,xzr,[sp, #0x30]
+  0010756c | add x0,sp,#0x30
+  00107570 | stp xzr,xzr,[sp, #0x40]
+  00107574 | str xzr,[sp, #0x50]
+  00107578 | bl 0x00107154
+  0010757c | cbnz w0,0x001075d8
+  00107580 | ldr w0,[sp, #0x44]
+  00107584 | cmp w0,#0x2
+  00107588 | b.ne 0x001075ec
+  0010758c | adrp x0,0x113000
+  00107590 | add x1,sp,#0x58
+  00107594 | add x0,x0,#0x197
+  00107598 | bl 0x00113148
+  0010759c | cbz w0,0x001075cc
+  001075a0 | adrp x1,0x113000
+  001075a4 | add x1,x1,#0x1a2
+  001075a8 | mov w0,#0xffffff84
+  001075ac | bl 0x00106750
+  001075b0 | ldr x0,[x21, #0xf90]
+  001075b4 | ldr x1,[sp, #0xd8]
+  001075b8 | ldr x2,[x0]
+  001075bc | subs x1,x1,x2
+  001075c0 | mov x2,#0x0
+  001075c4 | b.eq 0x00107638
+  001075c8 | bl 0x00106260
+  001075cc | adrp x1,0x113000
+  001075d0 | add x1,x1,#0x1ac
+  001075d4 | b 0x001075a8
+  001075d8 | mov w2,w0
+  001075dc | adrp x1,0x113000
+  001075e0 | mov w0,#0xffffff81
+  001075e4 | add x1,x1,#0x1b7
+  001075e8 | bl 0x00106150
+  001075ec | adrp x0,0x14b000
+  001075f0 | mov x20,x0
+  001075f4 | ldr x1,[x0, #0xc58]
+  001075f8 | cbnz x1,0x001075b0
+  001075fc | mov x0,#0x68
+  00107600 | bl 0x001068a0
+  00107604 | mov x19,x0
+  00107608 | bl 0x00106fd0
+  0010760c | mov x0,x19
+  00107610 | str x19,[x20, #0xc58]
+  00107614 | bl 0x00106d30
+  00107618 | adrp x1,0x136000
+  0010761c | add x1,x1,#0xd49
+  00107620 | b 0x001075a8
+  00107638 | ldp x19,x20,[sp, #0x10]
+  0010763c | ldr x21,[sp, #0x20]
+  00107640 | ldp x29,x30,[sp], #0xe0
+  ... (truncated)
+
+----- OUTGOING CALLS -----
+  0010751c -> STRING "jiritsu_init:" (00113183)
+  00107520 -> jiritsu_cpp_logrec (00106750)
+  0010752c -> STRING "begin" (00113191)
+  00107530 -> jiritsu_cpp_logrec (00106750)
+  00107550 -> osal_reg_sync_msg_queue_cb (00106ec0)
+  00107564 -> memset (00106460)
+  00107578 -> FUN_00107154 (00107154)
+  00107594 -> STRING "/tmp/jmode" (00113197)
+  00107598 -> FUN_00113148 (00113148)
+  001075a4 -> STRING "not jmode" (001131a2)
+  001075ac -> jiritsu_cpp_logrec (00106750)
+  001075c8 -> __stack_chk_fail (00106260)
+  001075d0 -> STRING "have jmode" (001131ac)
+  001075e4 -> STRING "upm_get_boot_factor l_errUpm=" (001131b7)
+  001075e8 -> jiritsu_cpp_logrec (00106150)
+  00107600 -> operator.new (001068a0)
+  00107608 -> CImJiritsu (00106fd0)
+  00107614 -> init (00106d30)
+
+==================================================
+FUNCTION: jiritsu_res @ 001076f8
+SIZE: 236 bytes
+SIGNATURE: undefined jiritsu_res(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: Entry Point | REF_TYPE: EXTERNAL | BLOCK: unknown | CALLER: (data/non-function)
+  FROM: 001377d4 | REF_TYPE: INDIRECTION | BLOCK: .eh_frame_hdr | CALLER: (data/non-function)
+  FROM: 00137ed0 | REF_TYPE: DATA | BLOCK: .eh_frame | CALLER: (data/non-function)
+
+----- DECOMPILATION -----
+
+void jiritsu_res(void)
+
+{
+  uint uVar1;
+  int iVar2;
+  char *pcVar3;
+  undefined8 local_b0;
+  undefined8 uStack_a8;
+  undefined8 local_a0;
+  undefined8 uStack_98;
+  undefined8 local_90;
+  undefined1 auStack_88 [128];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0014af90;
+  jiritsu_cpp_logrec(0x84,"jiritsu_res");
+  jiritsu_cpp_logrec(0x84,"begin");
+  local_b0 = 0;
+  uStack_a8 = 0;
+  local_a0 = 0;
+  uStack_98 = 0;
+  local_90 = 0;
+  uVar1 = FUN_00107154(&local_b0);
+  if (uVar1 == 0) {
+    if (local_a0._4_4_ != 2) goto LAB_001077bc;
+    iVar2 = FUN_00113148("/tmp/jmode",auStack_88);
+    if (iVar2 == 0) {
+      pcVar3 = "have jmode";
+    }
+    else {
+      pcVar3 = "not jmode";
+    }
+  }
+  else {
+    jiritsu_cpp_logrec(0x81,"upm_get_boot_factor err l_errUpm= ",uVar1);
+LAB_001077bc:
+    if (DAT_0014bc58 == (CImJiritsu *)0x0) goto LAB_00107780;
+    IM_JIRITSU::CImJiritsu::res(DAT_0014bc58);
+    pcVar3 = "done";
+  }
+  jiritsu_cpp_logrec(0x84,pcVar3);
+LAB_00107780:
+  if (local_8 - *(long *)PTR___stack_chk_guard_0014af90 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_0014af90,
+                     local_8 - *(long *)PTR___stack_chk_guard_0014af90,0);
+  }
+  return;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  001076f8 | stp x29,x30,[sp, #-0xd0]!
+  001076fc | mov x29,sp
+  00107700 | str x19,[sp, #0x10]
+  00107704 | adrp x19,0x14a000
+  00107708 | ldr x0,[x19, #0xf90]
+  0010770c | ldr x1,[x0]
+  00107710 | str x1,[sp, #0xc8]
+  00107714 | mov x1,#0x0
+  00107718 | mov w0,#0xffffff84
+  0010771c | adrp x1,0x113000
+  00107720 | add x1,x1,#0x1e2
+  00107724 | bl 0x00106750
+  00107728 | adrp x1,0x113000
+  0010772c | add x1,x1,#0x191
+  00107730 | mov w0,#0xffffff84
+  00107734 | bl 0x00106750
+  00107738 | add x0,sp,#0x20
+  0010773c | stp xzr,xzr,[sp, #0x20]
+  00107740 | stp xzr,xzr,[sp, #0x30]
+  00107744 | str xzr,[sp, #0x40]
+  00107748 | bl 0x00107154
+  0010774c | cbnz w0,0x001077a8
+  00107750 | ldr w0,[sp, #0x34]
+  00107754 | cmp w0,#0x2
+  00107758 | b.ne 0x001077bc
+  0010775c | adrp x0,0x113000
+  00107760 | add x1,sp,#0x48
+  00107764 | add x0,x0,#0x197
+  00107768 | bl 0x00113148
+  0010776c | cbz w0,0x0010779c
+  00107770 | adrp x1,0x113000
+  00107774 | add x1,x1,#0x1a2
+  00107778 | mov w0,#0xffffff84
+  0010777c | bl 0x00106750
+  00107780 | ldr x0,[x19, #0xf90]
+  00107784 | ldr x1,[sp, #0xc8]
+  00107788 | ldr x2,[x0]
+  0010778c | subs x1,x1,x2
+  00107790 | mov x2,#0x0
+  00107794 | b.eq 0x001077d8
+  00107798 | bl 0x00106260
+  0010779c | adrp x1,0x113000
+  001077a0 | add x1,x1,#0x1ac
+  001077a4 | b 0x00107778
+  001077a8 | mov w2,w0
+  001077ac | adrp x1,0x113000
+  001077b0 | mov w0,#0xffffff81
+  001077b4 | add x1,x1,#0x1ee
+  001077b8 | bl 0x00106150
+  001077bc | adrp x0,0x14b000
+  001077c0 | ldr x0,[x0, #0xc58]
+  001077c4 | cbz x0,0x00107780
+  001077c8 | bl 0x00106570
+  001077cc | adrp x1,0x136000
+  001077d0 | add x1,x1,#0xd49
+  001077d4 | b 0x00107778
+  001077d8 | ldr x19,[sp, #0x10]
+  001077dc | ldp x29,x30,[sp], #0xd0
+  001077e0 | ret
+
+----- OUTGOING CALLS -----
+  00107720 -> STRING "jiritsu_res" (001131e2)
+  00107724 -> jiritsu_cpp_logrec (00106750)
+  0010772c -> STRING "begin" (00113191)
+  00107734 -> jiritsu_cpp_logrec (00106750)
+  00107748 -> FUN_00107154 (00107154)
+  00107764 -> STRING "/tmp/jmode" (00113197)
+  00107768 -> FUN_00113148 (00113148)
+  00107774 -> STRING "not jmode" (001131a2)
+  0010777c -> jiritsu_cpp_logrec (00106750)
+  00107798 -> __stack_chk_fail (00106260)
+  001077a0 -> STRING "have jmode" (001131ac)
+  001077b4 -> STRING "upm_get_boot_factor err l_errUpm= " (001131ee)
+  001077b8 -> jiritsu_cpp_logrec (00106150)
+  001077c8 -> res (00106570)
+
+==================================================
+FUNCTION: FUN_00113148 @ 00113148
+SIZE: 16 bytes
+SIGNATURE: undefined FUN_00113148(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: 00137c8c | REF_TYPE: INDIRECTION | BLOCK: .eh_frame_hdr | CALLER: (data/non-function)
+  FROM: 001399c8 | REF_TYPE: DATA | BLOCK: .eh_frame | CALLER: (data/non-function)
+  FROM: 00111ed8 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: getFileList_POSIX @ 00111db0
+  FROM: 00111fc4 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: getFileList_POSIX @ 00111db0
+  FROM: 00107598 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: jiritsu_init @ 001074f0
+  FROM: 00107768 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: jiritsu_res @ 001076f8
+  FROM: 001088b8 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: cmd_format @ 00108860
+  FROM: 001088e4 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: cmd_format @ 00108860
+  FROM: 00108a18 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: cmd_format @ 00108860
+  FROM: 00108a2c | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: cmd_format @ 00108860
+  FROM: 00109b9c | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: adj_cmd_set_file @ 001098b4
+  FROM: 0010a6a0 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: sys_get_dir_size @ 0010a5f4
+  FROM: 0010c8d4 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: jit_thread @ 0010c73c
+  FROM: 0010c930 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: jit_thread @ 0010c73c
+  FROM: 0010cd88 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: jit_thread @ 0010c73c
+  FROM: 00110e7c | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: stat @ 00110d50
+
+----- DECOMPILATION -----
+
+int FUN_00113148(char *param_1,stat *param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = __xstat(0,param_1,param_2);
+  return iVar1;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  00113148 | mov x2,x1
+  0011314c | mov x1,x0
+  00113150 | mov w0,#0x0
+  00113154 | b 0x00106d00
+
+----- OUTGOING CALLS -----
+  00113154 -> __xstat (00106d00)
+
+==================================================
+FUNCTION: FUN_00113158 @ 00113158
+SIZE: 16 bytes
+SIGNATURE: undefined FUN_00113158(void)
+==================================================
+
+----- INCOMING REFERENCES (WHO CALLS IT) -----
+  FROM: 00137c94 | REF_TYPE: INDIRECTION | BLOCK: .eh_frame_hdr | CALLER: (data/non-function)
+  FROM: 001399e0 | REF_TYPE: DATA | BLOCK: .eh_frame | CALLER: (data/non-function)
+  FROM: 00107858 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: sys_file_md5hash @ 00107814
+  FROM: 00107a10 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: sys_file_copy @ 001079c8
+  FROM: 0010b1a0 | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: sens_list_update @ 0010b150
+  FROM: 0010c8ac | REF_TYPE: UNCONDITIONAL_CALL | BLOCK: .text | CALLER: jit_thread @ 0010c73c
+
+----- DECOMPILATION -----
+
+int FUN_00113158(int param_1,stat *param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = __fxstat(0,param_1,param_2);
+  return iVar1;
+}
+
+
+
+----- ARM64 LISTING (first 80 instructions) -----
+  00113158 | mov x2,x1
+  0011315c | mov w1,w0
+  00113160 | mov w0,#0x0
+  00113164 | b 0x00106030
+
+----- OUTGOING CALLS -----
+  00113164 -> __fxstat (00106030)
+
+### 3. POTENTIAL COMMAND TABLES (data -> adj_cmd) ###
+TABLE ENTRY: 0014b808 -> adj_cmd_get_file_list (in .got.plt)
+    [0014b7f8] = 0x108058 -> sys_umount
+    [0014b800] = 0x14c440 -> rmdir
+    [0014b808] = 0x10911c -> adj_cmd_get_file_list
+    [0014b810] = 0x10d6a4 -> jiritsu_logrec
+    [0014b818] = 0x10a5f4 -> sys_get_dir_size
+    [0014b820] = 0x14b820 -> (not a function)
+    [0014b828] = 0x14c3a8 -> __gxx_personality_v0
+TABLE ENTRY: 0014b2f8 -> adj_cmd_set_file_path (in .got.plt)
+    [0014b2e8] = 0x111294 -> mkdir_Fsys
+    [0014b2f0] = 0x109838 -> cmd_file_delete
+    [0014b2f8] = 0x109570 -> adj_cmd_set_file_path
+    [0014b300] = 0x107814 -> sys_file_md5hash
+    [0014b308] = 0x14c1a0 -> read
+    [0014b310] = 0x10c6a0 -> release
+    [0014b318] = 0x107810 -> sys_binary_md5hash
+TABLE ENTRY: 0014b578 -> adj_cmd_set_file (in .got.plt)
+    [0014b568] = 0x107964 -> sys_dir_create2
+    [0014b570] = 0x14c2c8 -> fflush
+    [0014b578] = 0x1098b4 -> adj_cmd_set_file
+    [0014b580] = 0x10d73c -> sync_free_dmm_buffer
+    [0014b588] = 0x14c2d0 -> Fsys_Mount
+    [0014b590] = 0x10d8fc -> dmm_free
+    [0014b598] = 0x14c2d8 -> usleep
+TABLE ENTRY: 0014b788 -> adj_cmd_get_file (in .got.plt)
+    [0014b778] = 0x14c3e8 -> _Unwind_Resume
+    [0014b780] = 0x1073d4 -> ExecShellNew
+    [0014b788] = 0x109bd8 -> adj_cmd_get_file
+    [0014b790] = 0x14c3f0 -> globfree
+    [0014b798] = 0x14c3f8 -> getpagesize
+    [0014b7a0] = 0x1082e0 -> sys_dir_remove
+    [0014b7a8] = 0x108860 -> cmd_format
+TABLE ENTRY: 0014b0e0 -> adj_cmd_get_file2 (in .got.plt)
+    [0014b0d0] = 0x1080b8 -> mode_file_write
+    [0014b0d8] = 0x14c058 -> Fsys_Stat
+    [0014b0e0] = 0x10a050 -> adj_cmd_get_file2
+    [0014b0e8] = 0x10c73c -> jit_thread
+    [0014b0f0] = 0x14c060 -> Fsys_Write
+    [0014b0f8] = 0x14c068 -> osal_snd_sync_direct
+    [0014b100] = 0x14c070 -> osal_stat_msgq
+TABLE ENTRY: 0014b2c0 -> adj_cmd_set_file2 (in .got.plt)
+    [0014b2b0] = 0x10c3b4 -> res
+    [0014b2b8] = 0x14c188 -> osal_rcv_msg_tmo
+    [0014b2c0] = 0x10a744 -> adj_cmd_set_file2
+    [0014b2c8] = 0x111618 -> mkdir
+    [0014b2d0] = 0x108ed4 -> packet_set_process_res_raw_data
+    [0014b2d8] = 0x14c190 -> _exit
+    [0014b2e0] = 0x14c198 -> Fsys_GetDriveInfo
+TABLE ENTRY: 0014b610 -> adj_cmd_compare_media (in .got.plt)
+    [0014b600] = 0x10d920 -> ~DmmMgr
+    [0014b608] = 0x14c320 -> strtoul
+    [0014b610] = 0x10aea4 -> adj_cmd_compare_media
+    [0014b618] = 0x110628 -> mountInfoSave
+    [0014b620] = 0x111954 -> push_back
+    [0014b628] = 0x14c328 -> what
+    [0014b630] = 0x14c330 -> fork
+TABLE ENTRY: 0014b238 -> adj_cmd_set_firm (in .got.plt)
+    [0014b228] = 0x14c138 -> memset
+    [0014b230] = 0x109218 -> cmd_jiritsu_get_version
+    [0014b238] = 0x10b49c -> adj_cmd_set_firm
+    [0014b240] = 0x14c140 -> EVP_DigestFinal_ex
+    [0014b248] = 0x14c148 -> EVP_DecryptFinal_ex
+    [0014b250] = 0x14c150 -> strchr
+    [0014b258] = 0x14c158 -> osal_snd_msg
+TABLE ENTRY: 0014b2a0 -> adj_cmd_get_file_hash (in .got.plt)
+    [0014b290] = 0x14c180 -> __snprintf_chk
+    [0014b298] = 0x112f18 -> libCommuTalk
+    [0014b2a0] = 0x10ba60 -> adj_cmd_get_file_hash
+    [0014b2a8] = 0x10d2e8 -> stop
+    [0014b2b0] = 0x10c3b4 -> res
+    [0014b2b8] = 0x14c188 -> osal_rcv_msg_tmo
+    [0014b2c0] = 0x10a744 -> adj_cmd_set_file2
+
+### 4. KEY STRINGS - DETAILED XREF CONTEXT ###
+
+STRING: 00113197 = "/tmp/jmode"
+  XREF: 001089c8 (in cmd_format @ 00108860)
+        001089bc | add x1,x1,#0x4ff
+        001089c0 | b 0x0010892c
+        001089c4 | adrp x0,0x113000
+    >>> 001089c8 | add x0,x0,#0x197
+        001089cc | bl 0x00106780
+        001089d0 | cbz w0,0x00108b68
+        001089d4 | bl 0x00106bb0
+  XREF: 00107594 (in jiritsu_init @ 001074f0)
+        00107588 | b.ne 0x001075ec
+        0010758c | adrp x0,0x113000
+        00107590 | add x1,sp,#0x58
+    >>> 00107594 | add x0,x0,#0x197
+        00107598 | bl 0x00113148
+        0010759c | cbz w0,0x001075cc
+        001075a0 | adrp x1,0x113000
+  XREF: 001087c8 (in cmd_mode @ 00108610)
+        001087bc | bl 0x00106530
+        001087c0 | mov x1,x23
+        001087c4 | adrp x0,0x113000
+    >>> 001087c8 | add x0,x0,#0x197
+        001087cc | bl 0x001061b0
+        001087d0 | cmp w0,#0x0
+        001087d4 | mov w0,#0x9
+  XREF: 00108754 (in cmd_mode @ 00108610)
+        00108748 | add x0,x1,w0, SXTB  #0x2
+        0010874c | br x0
+        00108750 | adrp x0,0x113000
+    >>> 00108754 | add x0,x0,#0x197
+        00108758 | bl 0x00106900
+        0010875c | cbnz w0,0x001086ac
+        00108760 | mov w19,#0x0
+  XREF: 0010868c (in cmd_mode @ 00108610)
+        00108680 | bl 0x00106260
+        00108684 | adrp x19,0x113000
+        00108688 | add x19,x19,#0x197
+    >>> 0010868c | mov x0,x19
+        00108690 | bl 0x00106170
+        00108694 | cbnz w0,0x00108760
+        00108698 | mov x1,x20
+  XREF: 0010869c (in cmd_mode @ 00108610)
+        00108690 | bl 0x00106170
+        00108694 | cbnz w0,0x00108760
+        00108698 | mov x1,x20
+    >>> 0010869c | mov x0,x19
+        001086a0 | mov w2,#0x80
+        001086a4 | bl 0x00106100
+        001086a8 | cbz w0,0x001086b4
+  XREF: 00107764 (in jiritsu_res @ 001076f8)
+        00107758 | b.ne 0x001077bc
+        0010775c | adrp x0,0x113000
+        00107760 | add x1,sp,#0x48
+    >>> 00107764 | add x0,x0,#0x197
+        00107768 | bl 0x00113148
+        0010776c | cbz w0,0x0010779c
+        00107770 | adrp x1,0x113000
+  XREF: 0010c880 (in jit_thread @ 0010c73c)
+        0010c874 | bl 0x0010c2a4
+        0010c878 | adrp x22,0x113000
+        0010c87c | mov w1,#0x0
+    >>> 0010c880 | add x0,x22,#0x197
+        0010c884 | bl 0x001062e0
+        0010c888 | mov w21,w0
+        0010c88c | tbz w0,#0x1f,0x0010c8a8
+  XREF: 0010ccc4 (in jit_thread @ 0010c73c)
+        0010ccb8 | adrp x1,0x136000
+        0010ccbc | add x1,x1,#0xc05
+        0010ccc0 | bl 0x0010c2a4
+    >>> 0010ccc4 | add x0,x22,#0x197
+        0010ccc8 | mov w1,#0x0
+        0010cccc | bl 0x001062e0
+        0010ccd0 | mov w27,w0
+  XREF: 0010cf64 (in jit_thread @ 0010c73c)
+        0010cf58 | ldrb w0,[x19, #0x29]
+        0010cf5c | cmp w0,#0x4a
+        0010cf60 | b.eq 0x0010cf6c
+    >>> 0010cf64 | add x0,x22,#0x197
+        0010cf68 | bl 0x00106780
+        0010cf6c | add x0,x19,#0x28
+        0010cf70 | mov w1,#0x3a
+  XREF: 00108bd0 (in cmd_start @ 00108b90)
+        00108bc4 | b.ne 0x00108c38
+        00108bc8 | adrp x0,0x113000
+        00108bcc | add x1,sp,#0x50
+    >>> 00108bd0 | add x0,x0,#0x197
+        00108bd4 | mov w2,#0x2
+        00108bd8 | bl 0x00106100
+        00108bdc | cbnz w0,0x00108c10
+
+STRING: 00113197 = "/tmp/jmode"
+  XREF: 001089c8 (in cmd_format @ 00108860)
+        001089bc | add x1,x1,#0x4ff
+        001089c0 | b 0x0010892c
+        001089c4 | adrp x0,0x113000
+    >>> 001089c8 | add x0,x0,#0x197
+        001089cc | bl 0x00106780
+        001089d0 | cbz w0,0x00108b68
+        001089d4 | bl 0x00106bb0
+  XREF: 00107594 (in jiritsu_init @ 001074f0)
+        00107588 | b.ne 0x001075ec
+        0010758c | adrp x0,0x113000
+        00107590 | add x1,sp,#0x58
+    >>> 00107594 | add x0,x0,#0x197
+        00107598 | bl 0x00113148
+        0010759c | cbz w0,0x001075cc
+        001075a0 | adrp x1,0x113000
+  XREF: 001087c8 (in cmd_mode @ 00108610)
+        001087bc | bl 0x00106530
+        001087c0 | mov x1,x23
+        001087c4 | adrp x0,0x113000
+    >>> 001087c8 | add x0,x0,#0x197
+        001087cc | bl 0x001061b0
+        001087d0 | cmp w0,#0x0
+        001087d4 | mov w0,#0x9
+  XREF: 00108754 (in cmd_mode @ 00108610)
+        00108748 | add x0,x1,w0, SXTB  #0x2
+        0010874c | br x0
+        00108750 | adrp x0,0x113000
+    >>> 00108754 | add x0,x0,#0x197
+        00108758 | bl 0x00106900
+        0010875c | cbnz w0,0x001086ac
+        00108760 | mov w19,#0x0
+  XREF: 0010868c (in cmd_mode @ 00108610)
+        00108680 | bl 0x00106260
+        00108684 | adrp x19,0x113000
+        00108688 | add x19,x19,#0x197
+    >>> 0010868c | mov x0,x19
+        00108690 | bl 0x00106170
+        00108694 | cbnz w0,0x00108760
+        00108698 | mov x1,x20
+  XREF: 0010869c (in cmd_mode @ 00108610)
+        00108690 | bl 0x00106170
+        00108694 | cbnz w0,0x00108760
+        00108698 | mov x1,x20
+    >>> 0010869c | mov x0,x19
+        001086a0 | mov w2,#0x80
+        001086a4 | bl 0x00106100
+        001086a8 | cbz w0,0x001086b4
+  XREF: 00107764 (in jiritsu_res @ 001076f8)
+        00107758 | b.ne 0x001077bc
+        0010775c | adrp x0,0x113000
+        00107760 | add x1,sp,#0x48
+    >>> 00107764 | add x0,x0,#0x197
+        00107768 | bl 0x00113148
+        0010776c | cbz w0,0x0010779c
+        00107770 | adrp x1,0x113000
+  XREF: 0010c880 (in jit_thread @ 0010c73c)
+        0010c874 | bl 0x0010c2a4
+        0010c878 | adrp x22,0x113000
+        0010c87c | mov w1,#0x0
+    >>> 0010c880 | add x0,x22,#0x197
+        0010c884 | bl 0x001062e0
+        0010c888 | mov w21,w0
+        0010c88c | tbz w0,#0x1f,0x0010c8a8
+  XREF: 0010ccc4 (in jit_thread @ 0010c73c)
+        0010ccb8 | adrp x1,0x136000
+        0010ccbc | add x1,x1,#0xc05
+        0010ccc0 | bl 0x0010c2a4
+    >>> 0010ccc4 | add x0,x22,#0x197
+        0010ccc8 | mov w1,#0x0
+        0010cccc | bl 0x001062e0
+        0010ccd0 | mov w27,w0
+  XREF: 0010cf64 (in jit_thread @ 0010c73c)
+        0010cf58 | ldrb w0,[x19, #0x29]
+        0010cf5c | cmp w0,#0x4a
+        0010cf60 | b.eq 0x0010cf6c
+    >>> 0010cf64 | add x0,x22,#0x197
+        0010cf68 | bl 0x00106780
+        0010cf6c | add x0,x19,#0x28
+        0010cf70 | mov w1,#0x3a
+  XREF: 00108bd0 (in cmd_start @ 00108b90)
+        00108bc4 | b.ne 0x00108c38
+        00108bc8 | adrp x0,0x113000
+        00108bcc | add x1,sp,#0x50
+    >>> 00108bd0 | add x0,x0,#0x197
+        00108bd4 | mov w2,#0x2
+        00108bd8 | bl 0x00106100
+        00108bdc | cbnz w0,0x00108c10
+
+STRING: 001131a2 = "not jmode"
+  XREF: 001075a4 (in jiritsu_init @ 001074f0)
+        00107598 | bl 0x00113148
+        0010759c | cbz w0,0x001075cc
+        001075a0 | adrp x1,0x113000
+    >>> 001075a4 | add x1,x1,#0x1a2
+        001075a8 | mov w0,#0xffffff84
+        001075ac | bl 0x00106750
+        001075b0 | ldr x0,[x21, #0xf90]
+  XREF: 00107774 (in jiritsu_res @ 001076f8)
+        00107768 | bl 0x00113148
+        0010776c | cbz w0,0x0010779c
+        00107770 | adrp x1,0x113000
+    >>> 00107774 | add x1,x1,#0x1a2
+        00107778 | mov w0,#0xffffff84
+        0010777c | bl 0x00106750
+        00107780 | ldr x0,[x19, #0xf90]
+  XREF: 0010c8b8 (in jit_thread @ 0010c73c)
+        0010c8ac | bl 0x00113158
+        0010c8b0 | cbz w0,0x0010c8c0
+        0010c8b4 | adrp x1,0x113000
+    >>> 0010c8b8 | add x1,x1,#0x1a2
+        0010c8bc | b 0x0010c898
+        0010c8c0 | mov w0,w21
+        0010c8c4 | bl 0x00106ca0
+
+STRING: 001131ac = "have jmode"
+  XREF: 001075d0 (in jiritsu_init @ 001074f0)
+        001075c4 | b.eq 0x00107638
+        001075c8 | bl 0x00106260
+        001075cc | adrp x1,0x113000
+    >>> 001075d0 | add x1,x1,#0x1ac
+        001075d4 | b 0x001075a8
+        001075d8 | mov w2,w0
+        001075dc | adrp x1,0x113000
+  XREF: 001077a0 (in jiritsu_res @ 001076f8)
+        00107794 | b.eq 0x001077d8
+        00107798 | bl 0x00106260
+        0010779c | adrp x1,0x113000
+    >>> 001077a0 | add x1,x1,#0x1ac
+        001077a4 | b 0x00107778
+        001077a8 | mov w2,w0
+        001077ac | adrp x1,0x113000
+
+STRING: 001134f4 = "/tmp/jbusy"
+  XREF: 00108b3c (in cmd_format @ 00108860)
+        00108b30 | bl 0x001066c0
+        00108b34 | adrp x0,0x113000
+        00108b38 | mov w1,#0x0
+    >>> 00108b3c | add x0,x0,#0x4f4
+        00108b40 | bl 0x001062e0
+        00108b44 | tbz w0,#0x1f,0x00108b64
+        00108b48 | bl 0x00106bb0
+  XREF: 00108998 (in cmd_format @ 00108860)
+        0010898c | bl 0x00106750
+        00108990 | b 0x001088a0
+        00108994 | adrp x0,0x113000
+    >>> 00108998 | add x0,x0,#0x4f4
+        0010899c | bl 0x00106780
+        001089a0 | cbz w0,0x001089c4
+        001089a4 | bl 0x00106bb0
+  XREF: 0010b510 (in adj_cmd_set_firm @ 0010b49c)
+        0010b504 | b 0x0010b5a4
+        0010b508 | adrp x0,0x113000
+        0010b50c | ldrb w21,[x22, #0x28]
+    >>> 0010b510 | add x0,x0,#0x4f4
+        0010b514 | bl 0x00106170
+        0010b518 | cbnz w0,0x0010b534
+        0010b51c | adrp x1,0x113000
+  XREF: 00109970 (in adj_cmd_set_file @ 001098b4)
+        00109964 | bl 0x00106cd0
+        00109968 | cbnz w0,0x00109b4c
+        0010996c | adrp x0,0x113000
+    >>> 00109970 | add x0,x0,#0x4f4
+        00109974 | bl 0x00106170
+        00109978 | mov w19,w0
+        0010997c | cbnz w0,0x00109b4c
+  XREF: 0010cd2c (in jit_thread @ 0010c73c)
+        0010cd20 | bl 0x0010c2a4
+        0010cd24 | mov w1,#0x0
+        0010cd28 | adrp x0,0x113000
+    >>> 0010cd2c | add x0,x0,#0x4f4
+        0010cd30 | bl 0x001062e0
+        0010cd34 | mov w27,w0
+        0010cd38 | tbnz w0,#0x1f,0x0010cd40
+  XREF: 0010a99c (in adj_cmd_set_file2 @ 0010a744)
+        0010a990 | bl 0x00106cd0
+        0010a994 | cbnz w0,0x0010a9b4
+        0010a998 | adrp x0,0x113000
+    >>> 0010a99c | add x0,x0,#0x4f4
+        0010a9a0 | bl 0x00106170
+        0010a9a4 | mov w19,w0
+        0010a9a8 | cbnz w0,0x0010a9b8
+  XREF: 0010d0a4 (in jit_thread @ 0010c73c)
+        0010d098 | str w0,[x19, #0x8]
+        0010d09c | adrp x21,0x113000
+        0010d0a0 | add x21,x21,#0x4f4
+    >>> 0010d0a4 | mov x0,x21
+        0010d0a8 | mov w2,#0x1ed
+        0010d0ac | mov w1,#0x41
+        0010d0b0 | bl 0x001062e0
+  XREF: 0010d0f4 (in jit_thread @ 0010c73c)
+        0010d0e8 | mov x1,x23
+        0010d0ec | ldr x0,[x19, #0x20]
+        0010d0f0 | blr x22
+    >>> 0010d0f4 | mov x0,x21
+        0010d0f8 | bl 0x00106780
+        0010d0fc | str xzr,[x19]
+        0010d100 | ldr x20,[x20, #0x18]
+
+STRING: 001135aa = "cmd_start: jmode err not Manual"
+  XREF: 00108bfc (in cmd_start @ 00108b90)
+        00108bf0 | cmp w0,#0x20
+        00108bf4 | b.eq 0x00108c38
+        00108bf8 | adrp x1,0x113000
+    >>> 00108bfc | add x1,x1,#0x5aa
+        00108c00 | mov w0,#0xffffff81
+        00108c04 | bl 0x00106750
+        00108c08 | mov w1,#0x12
+
+STRING: 001139a6 = "/tmp/jiritsu/tmmc.jit"
+  XREF: 0010c5b4 (in init @ 0010c4c4)
+        0010c5a8 | adrp x4,0x113000
+        0010c5ac | adrp x3,0x113000
+        0010c5b0 | add x5,x5,#0x76f
+    >>> 0010c5b4 | add x4,x4,#0x9a6
+        0010c5b8 | add x3,x3,#0x9d2
+        0010c5bc | mov x0,x19
+        0010c5c0 | mov w1,w6
+  XREF: 0010d228 (in run @ 0010d1c8)
+        0010d21c | adrp x22,0x113000
+        0010d220 | adrp x21,0x113000
+        0010d224 | mov x5,x20
+    >>> 0010d228 | add x4,x22,#0x9a6
+        0010d22c | add x3,x21,#0x9d2
+        0010d230 | mov x0,x19
+        0010d234 | mov w1,w6
+  XREF: 0010d2c0 (in run @ 0010d1c8)
+        0010d2b4 | b 0x0010d1fc
+        0010d2b8 | ldr w6,[x19, #0xc]
+        0010d2bc | mov x5,x20
+    >>> 0010d2c0 | add x4,x22,#0x9a6
+        0010d2c4 | add x3,x21,#0x9d2
+        0010d2c8 | mov x0,x19
+        0010d2cc | mov w1,w6
+  XREF: 0010d2fc (in stop @ 0010d2e8)
+        0010d2f0 | adrp x3,0x113000
+        0010d2f4 | mov x29,sp
+        0010d2f8 | stp x19,x20,[sp, #0x10]
+    >>> 0010d2fc | add x4,x4,#0x9a6
+        0010d300 | mov x19,x0
+        0010d304 | str x21,[sp, #0x20]
+        0010d308 | add x3,x3,#0x9d2
+  XREF: 00109f94 (in get_access_filename @ 00109f14)
+        00109f88 | ldp x29,x30,[sp], #0x30
+        00109f8c | ret
+        00109f90 | adrp x3,0x113000
+    >>> 00109f94 | add x3,x3,#0x9a6
+        00109f98 | add x2,x2,#0x2c8
+        00109f9c | mov x1,x20
+        00109fa0 | mov x0,x19
+  XREF: 0010cd84 (in jit_thread @ 0010c73c)
+        0010cd78 | bl 0x00106a20
+        0010cd7c | add x20,x20,#0x9a6
+        0010cd80 | mov x1,x23
+    >>> 0010cd84 | mov x0,x20
+        0010cd88 | bl 0x00113148
+        0010cd8c | cbz w0,0x0010cd98
+        0010cd90 | mov w0,#0x11
+  XREF: 0010cd9c (in jit_thread @ 0010c73c)
+        0010cd90 | mov w0,#0x11
+        0010cd94 | b 0x0010c960
+        0010cd98 | ldr x0,[x19, #0x20]
+    >>> 0010cd9c | mov x1,x20
+        0010cda0 | blr x24
+        0010cda4 | tst w0,#0xff
+        0010cda8 | b.ne 0x0010ce58
+  XREF: 0010ce60 (in jit_thread @ 0010c73c)
+        0010ce54 | b 0x0010cd90
+        0010ce58 | ldr w6,[x19, #0xc]
+        0010ce5c | adrp x5,0x136000
+    >>> 0010ce60 | mov x4,x20
+        0010ce64 | add x5,x5,#0xcad
+        0010ce68 | add x3,x21,#0xa00
+        0010ce6c | mov x0,x19
+  XREF: 0010cf90 (in jit_thread @ 0010c73c)
+        0010cf84 | ldr w6,[x19, #0xc]
+        0010cf88 | adrp x4,0x113000
+        0010cf8c | ldr x5,[x20, #0x18]
+    >>> 0010cf90 | add x4,x4,#0x9a6
+        0010cf94 | add x3,x21,#0xa00
+        0010cf98 | mov x0,x19
+        0010cf9c | mov w1,w6
+  XREF: 00109830 (in get_jiritsu_area_filename @ 00109798)
+        00109824 | add x0,x0,#0x9fe
+        00109828 | b 0x001097c4
+        0010982c | adrp x0,0x113000
+    >>> 00109830 | add x0,x0,#0x9a6
+        00109834 | b 0x001097c4
+        00109838 | stp x29,x30,[sp, #-0x20]!
+        0010983c | mov x29,sp
+
+STRING: 001139d2 = "/tmp/jiritsu/libJit.so"
+  XREF: 00109960 (in adj_cmd_set_file @ 001098b4)
+        00109954 | cbz w0,0x001098f4
+        00109958 | adrp x24,0x113000
+        0010995c | mov x0,x21
+    >>> 00109960 | add x1,x24,#0x9d2
+        00109964 | bl 0x00106cd0
+        00109968 | cbnz w0,0x00109b4c
+        0010996c | adrp x0,0x113000
+  XREF: 00109ac0 (in adj_cmd_set_file @ 001098b4)
+        00109ab4 | b 0x00109a74
+        00109ab8 | add x24,x24,#0x9d2
+        00109abc | mov x0,x21
+    >>> 00109ac0 | mov x1,x24
+        00109ac4 | bl 0x00106cd0
+        00109ac8 | cbnz w0,0x00109b34
+        00109acc | mov x2,x24
+  XREF: 00109acc (in adj_cmd_set_file @ 001098b4)
+        00109ac0 | mov x1,x24
+        00109ac4 | bl 0x00106cd0
+        00109ac8 | cbnz w0,0x00109b34
+    >>> 00109acc | mov x2,x24
+        00109ad0 | adrp x21,0x113000
+        00109ad4 | mov w3,#0x16
+        00109ad8 | add x21,x21,#0xa82
+  XREF: 0010c5b8 (in init @ 0010c4c4)
+        0010c5ac | adrp x3,0x113000
+        0010c5b0 | add x5,x5,#0x76f
+        0010c5b4 | add x4,x4,#0x9a6
+    >>> 0010c5b8 | add x3,x3,#0x9d2
+        0010c5bc | mov x0,x19
+        0010c5c0 | mov w1,w6
+        0010c5c4 | mov w2,#0x1
+  XREF: 00109ae8 (in adj_cmd_set_file @ 001098b4)
+        00109adc | mov x1,x21
+        00109ae0 | mov w0,#0xffffff84
+        00109ae4 | bl 0x00106a20
+    >>> 00109ae8 | mov x0,x24
+        00109aec | mov w1,#0x1
+        00109af0 | bl 0x00106740
+        00109af4 | cbnz x0,0x00109b30
+  XREF: 00109afc (in adj_cmd_set_file @ 001098b4)
+        00109af0 | bl 0x00106740
+        00109af4 | cbnz x0,0x00109b30
+        00109af8 | mov x1,x21
+    >>> 00109afc | mov x2,x24
+        00109b00 | mov w3,#0x16
+        00109b04 | mov w0,#0xffffff84
+        00109b08 | bl 0x00106a20
+  XREF: 0010d22c (in run @ 0010d1c8)
+        0010d220 | adrp x21,0x113000
+        0010d224 | mov x5,x20
+        0010d228 | add x4,x22,#0x9a6
+    >>> 0010d22c | add x3,x21,#0x9d2
+        0010d230 | mov x0,x19
+        0010d234 | mov w1,w6
+        0010d238 | mov w2,#0x1
+  XREF: 0010d2c4 (in run @ 0010d1c8)
+        0010d2b8 | ldr w6,[x19, #0xc]
+        0010d2bc | mov x5,x20
+        0010d2c0 | add x4,x22,#0x9a6
+    >>> 0010d2c4 | add x3,x21,#0x9d2
+        0010d2c8 | mov x0,x19
+        0010d2cc | mov w1,w6
+        0010d2d0 | mov w2,#0x2
+  XREF: 0010d308 (in stop @ 0010d2e8)
+        0010d2fc | add x4,x4,#0x9a6
+        0010d300 | mov x19,x0
+        0010d304 | str x21,[sp, #0x20]
+    >>> 0010d308 | add x3,x3,#0x9d2
+        0010d30c | mov x5,#0x0
+        0010d310 | mov w2,#0x3
+        0010d314 | ldr w6,[x0, #0xc]
+  XREF: 00109fbc (in get_access_filename @ 00109f14)
+        00109fb0 | add x3,x3,#0x9bc
+        00109fb4 | b 0x00109f98
+        00109fb8 | adrp x3,0x113000
+    >>> 00109fbc | add x3,x3,#0x9d2
+        00109fc0 | b 0x00109f98
+        00109fc4 | adrp x3,0x113000
+        00109fc8 | add x3,x3,#0x9e9
+  XREF: 0010a98c (in adj_cmd_set_file2 @ 0010a744)
+        0010a980 | cbz w0,0x0010a7d0
+        0010a984 | adrp x25,0x113000
+        0010a988 | mov x0,x23
+    >>> 0010a98c | add x1,x25,#0x9d2
+        0010a990 | bl 0x00106cd0
+        0010a994 | cbnz w0,0x0010a9b4
+        0010a998 | adrp x0,0x113000
+  XREF: 0010ab10 (in adj_cmd_set_file2 @ 0010a744)
+        0010ab04 | b 0x0010ab98
+        0010ab08 | add x24,x25,#0x9d2
+        0010ab0c | mov x0,x23
+    >>> 0010ab10 | mov x1,x24
+        0010ab14 | bl 0x00106cd0
+        0010ab18 | cbnz w0,0x0010a94c
+        0010ab1c | adrp x21,0x113000
+  XREF: 0010ab20 (in adj_cmd_set_file2 @ 0010a744)
+        0010ab14 | bl 0x00106cd0
+        0010ab18 | cbnz w0,0x0010a94c
+        0010ab1c | adrp x21,0x113000
+    >>> 0010ab20 | mov x2,x24
+        0010ab24 | add x1,x21,#0xc3f
+        0010ab28 | mov w3,#0x16
+        0010ab2c | mov w0,#0xffffff84
+  XREF: 0010ab34 (in adj_cmd_set_file2 @ 0010a744)
+        0010ab28 | mov w3,#0x16
+        0010ab2c | mov w0,#0xffffff84
+        0010ab30 | bl 0x00106a20
+    >>> 0010ab34 | mov x0,x24
+        0010ab38 | mov w1,#0x1
+        0010ab3c | bl 0x00106740
+        0010ab40 | cbnz x0,0x0010ab5c
+  XREF: 0010ab44 (in adj_cmd_set_file2 @ 0010a744)
+        0010ab38 | mov w1,#0x1
+        0010ab3c | bl 0x00106740
+        0010ab40 | cbnz x0,0x0010ab5c
+    >>> 0010ab44 | mov x2,x24
+        0010ab48 | add x1,x21,#0xc3f
+        0010ab4c | mov w3,#0x16
+        0010ab50 | mov w0,#0xffffff84
+  XREF: 0010980c (in get_jiritsu_area_filename @ 00109798)
+        00109800 | add x0,x0,#0x945
+        00109804 | b 0x001097c4
+        00109808 | adrp x0,0x113000
+    >>> 0010980c | add x0,x0,#0x9d2
+        00109810 | b 0x001097c4
+        00109814 | adrp x0,0x113000
+        00109818 | add x0,x0,#0x9e9
+
+STRING: 001368b5 = "jmode open fail."
+  XREF: 0010c894 (in jit_thread @ 0010c73c)
+        0010c888 | mov w21,w0
+        0010c88c | tbz w0,#0x1f,0x0010c8a8
+        0010c890 | adrp x1,0x136000
+    >>> 0010c894 | add x1,x1,#0x8b5
+        0010c898 | mov w0,#0xffffff84
+        0010c89c | bl 0x00106750
+        0010c8a0 | mov w0,#0x7
+
+STRING: 00136a00 = "/tmp/jiritsu/ramdsk_libJit/libJit.so"
+  XREF: 0010caf4 (in jit_thread @ 0010c73c)
+        0010cae8 | ldr x0,[x20, #0x8]
+        0010caec | adrp x21,0x136000
+        0010caf0 | add x24,x21,#0xa00
+    >>> 0010caf4 | mov x1,x24
+        0010caf8 | bl 0x00106320
+        0010cafc | cbz w0,0x0010cb18
+        0010cb00 | mov w0,#0xffffff81
+  XREF: 0010cb4c (in jit_thread @ 0010c73c)
+        0010cb40 | add x1,x1,#0xa6d
+        0010cb44 | bl 0x0010c2a4
+        0010cb48 | mov w1,#0x1
+    >>> 0010cb4c | mov x0,x24
+        0010cb50 | bl 0x00106740
+        0010cb54 | str x0,[x19, #0x18]
+        0010cb58 | bl 0x00106500
+  XREF: 0010ce68 (in jit_thread @ 0010c73c)
+        0010ce5c | adrp x5,0x136000
+        0010ce60 | mov x4,x20
+        0010ce64 | add x5,x5,#0xcad
+    >>> 0010ce68 | add x3,x21,#0xa00
+        0010ce6c | mov x0,x19
+        0010ce70 | mov w1,w6
+        0010ce74 | mov w2,#0x2
+  XREF: 0010cf94 (in jit_thread @ 0010c73c)
+        0010cf88 | adrp x4,0x113000
+        0010cf8c | ldr x5,[x20, #0x18]
+        0010cf90 | add x4,x4,#0x9a6
+    >>> 0010cf94 | add x3,x21,#0xa00
+        0010cf98 | mov x0,x19
+        0010cf9c | mov w1,w6
+        0010cfa0 | mov w2,#0x2
+
+STRING: 00136c05 = "[JIT] jmode open B. "
+  XREF: 0010ccbc (in jit_thread @ 0010c73c)
+        0010ccb0 | b.le 0x0010cd24
+        0010ccb4 | mov w0,#0x0
+        0010ccb8 | adrp x1,0x136000
+    >>> 0010ccbc | add x1,x1,#0xc05
+        0010ccc0 | bl 0x0010c2a4
+        0010ccc4 | add x0,x22,#0x197
+        0010ccc8 | mov w1,#0x0
+
+STRING: 00136c1a = "jmode open fail"
+  XREF: 0010cce0 (in jit_thread @ 0010c73c)
+        0010ccd4 | tbz w0,#0x1f,0x0010ccf0
+        0010ccd8 | mov w0,#0xffffff81
+        0010ccdc | adrp x1,0x136000
+    >>> 0010cce0 | add x1,x1,#0xc1a
+        0010cce4 | bl 0x00106750
+        0010cce8 | mov w0,#0xf
+        0010ccec | b 0x0010c960
+
+STRING: 00136c2a = "[JIT] jmode open E. "
+  XREF: 0010cd1c (in jit_thread @ 0010c73c)
+        0010cd10 | bl 0x00106ca0
+        0010cd14 | adrp x1,0x136000
+        0010cd18 | mov w0,#0x1
+    >>> 0010cd1c | add x1,x1,#0xc2a
+        0010cd20 | bl 0x0010c2a4
+        0010cd24 | mov w1,#0x0
+        0010cd28 | adrp x0,0x113000
